@@ -7,6 +7,8 @@ public sealed class AppSettings
 {
     public string Language { get; set; } = "";
     public bool EnableControlMenu { get; set; } = true;
+    public bool EnableNativeMenu { get; set; } = true;
+    public string SpotifyPath { get; set; } = "";
 }
 
 public static class SettingsStore
@@ -51,8 +53,15 @@ public static class Paths
     private static readonly string LocalAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
     private static readonly string AppData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
 
-    public static string SpotifyExe => Path.Combine(AppData, "Spotify", "Spotify.exe");
-    public static string SpotifyAppsDir => Path.Combine(AppData, "Spotify", "Apps");
+    private static string? _spotifyExe;
+    public static string DefaultSpotifyExe => Path.Combine(AppData, "Spotify", "Spotify.exe");
+    public static string SpotifyExe
+    {
+        get => _spotifyExe ?? DefaultSpotifyExe;
+        set => _spotifyExe = value;
+    }
+    public static string SpotifyDir => Path.GetDirectoryName(SpotifyExe) ?? Path.Combine(AppData, "Spotify");
+    public static string SpotifyAppsDir => Path.Combine(SpotifyDir, "Apps");
     public static string SpotifyXpuiDir => Path.Combine(SpotifyAppsDir, "xpui");
     public static string SpotifyXpuiSpa => Path.Combine(SpotifyAppsDir, "xpui.spa");
     public static string SpicetifyDir => Path.Combine(LocalAppData, "spicetify");
@@ -90,5 +99,6 @@ public sealed class StatusInfo
     public bool ExtensionInstalled { get; set; }
     public string InstalledLanguage { get; set; } = "";
     public bool? InstalledControlMenu { get; set; }
+    public bool? InstalledNativeMenu { get; set; }
     public bool CanUninstall { get; set; }
 }

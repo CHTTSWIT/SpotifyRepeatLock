@@ -30,11 +30,13 @@ A modern Windows desktop app that keeps Spotify's repeat-one and repeat-all mode
 - **Repeat mode lock**:
   - Repeat-one lock (enabled by default): restores repeat-one after track changes or UI resets
   - Repeat-all lock (optional): keeps playlist repeat after changing playlists or playback context
-- **Spotify native context menu**: right-click any track, playlist, album, or list and open the "Repeat mode lock" submenu; the two locks can be toggled independently
+- **Spotify native context menu**: right-click any track, playlist, album, or list and open the "Repeat mode lock" submenu; the two locks can be toggled independently; can be enabled or disabled separately from Features
 - **Bottom playback bar submenu**: right-click the repeat button in the playback bar; items have no leading icons and no "Lock" wording, while keeping the expand arrow and check mark to match Spotify's native menu style; can be enabled or disabled separately from Features
 - **One-click install**: automatically deploys Spicetify, writes the extension, registers and injects it into Spotify, and restarts Spotify
 - **One-click uninstall**: restores the Spotify client, removes Spicetify and the extension, and restarts Spotify
+- **All-drive Spotify search**: when Spotify is not in the default location, scans every drive for a desktop `Spotify.exe` and uses it; if still not found, opens Spotify's official desktop `.exe` installer download (`https://download.scdn.co/SpotifySetup.exe`) instead of the Microsoft Store
 - **Status and logs**: detects Spotify, Spicetify, extension status, and current settings, and streams step-by-step logs during install and uninstall
+- **Check for updates**: click Check for updates on the About page to query the latest GitHub Release; if a newer version exists, the latest release page opens automatically, otherwise the current version is reported as up to date
 - **Two release editions**:
   - **Lite**: single executable; when Spicetify is missing locally, follows the original script logic to download the latest official release from Spicetify's GitHub repository
   - **Offline Full**: embeds the complete official Spicetify 2.46.7 Windows x64 package, so install, uninstall, backup, and restore require no network at all
@@ -42,12 +44,12 @@ A modern Windows desktop app that keeps Spotify's repeat-one and repeat-all mode
 
 ## Download and Edition Comparison
 
-Get `v2.0.0` from [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases):
+Get `v2.1.0` from [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases):
 
 | Edition | File | Spicetify source | Network needed during install |
 | --- | --- | --- | --- |
-| Lite | `SpotifyRepeatLock-v2.0.0-Lite.zip` | Downloads from the official Spicetify GitHub repository only when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
-| Offline Full | `SpotifyRepeatLock-v2.0.0-Offline-Full.zip` | Embeds the official Spicetify 2.46.7 Windows x64 archive | **Not needed at all** |
+| Lite | `SpotifyRepeatLock-v2.1.0-Lite.zip` | Downloads from the official Spicetify GitHub repository only when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
+| Offline Full | `SpotifyRepeatLock-v2.1.0-Offline-Full.zip` | Embeds the official Spicetify 2.46.7 Windows x64 archive | **Not needed at all** |
 
 Both editions are self-contained single-file apps (win-x64) and do not require a separate .NET runtime. Extract the archive and run `SpotifyRepeatLock.exe`.
 
@@ -61,12 +63,13 @@ Both editions are self-contained single-file apps (win-x64) and do not require a
    - Creates a backup of the original Spotify files on first install
    - Writes the extension script configured with your current settings and registers it with Spicetify
    - Applies the injection and restarts Spotify
-4. To change the language or the bottom bar submenu, update them in Features and click **Apply now** (or **Apply settings** on Overview)
+4. To change the language, the bottom bar submenu, or the Spotify native context menu, update them in Features and click **Apply now** (or **Apply settings** on Overview)
 5. To remove everything, click **One-click uninstall**: restores the Spotify client, removes the Spicetify runtime and configuration plus this extension, and restarts Spotify
+6. On the About page, click **Check for updates** to query the latest GitHub Release; when a newer version is available, the latest release page opens automatically
 
 ### Using It in Spotify
 
-- **Native context menu**: right-click any track, playlist, album, or list → "Repeat mode lock" → enable or disable repeat-one or repeat lock
+- **Native context menu**: right-click any track, playlist, album, or list → "Repeat mode lock" → enable or disable repeat-one or repeat lock (the native context menu can be enabled or disabled in Features)
 - **Bottom playback bar menu**: right-click the repeat button in the playback bar → "Repeat mode" → choose Repeat one or Repeat; left-clicking the repeat button still cycles Spotify's native repeat modes
 - A check mark indicates whether the corresponding lock is enabled; every change shows a native Spotify notification
 
@@ -83,7 +86,7 @@ Both editions are self-contained single-file apps (win-x64) and do not require a
 
 **Spotify was not detected**
 
-Install Spotify for Windows desktop, sign in once, and reopen the app to refresh the status.
+The app automatically scans every drive for Spotify for Windows. If it is still not found, the official Spotify desktop `.exe` installer download opens (not the Microsoft Store version). Install it, sign in once, and click **Refresh status**.
 
 **Install failed. What should I do?**
 
@@ -96,6 +99,14 @@ Spotify updates may overwrite injected files. Reopen the app and click **Apply s
 **There is no submenu when right-clicking the repeat button in the playback bar**
 
 Make sure the bottom playback bar submenu is enabled in Features, click **Apply now**, and reopen Spotify.
+
+**There is no submenu in the Spotify native right-click menu**
+
+Make sure **Spotify native context menu** is enabled in Features, click **Apply now**, and reopen Spotify.
+
+**What if checking for updates fails?**
+
+Check for updates needs access to the GitHub API. Check your connection or proxy settings and retry; Offline Full installation and uninstallation still do not require any network.
 
 **Spotify menus still use the old language after switching**
 
@@ -121,7 +132,7 @@ The script will:
 
 1. Check the local cache `build\spicetify-2.46.7-windows-x64.zip`; if missing, download it from the official Spicetify GitHub release and verify its SHA-256
 2. Publish self-contained single-file builds with `BundleSpicetify=false` (Lite) and `BundleSpicetify=true` (Offline Full)
-3. Produce `dist\SpotifyRepeatLock-v2.0.0-Lite.zip` and `dist\SpotifyRepeatLock-v2.0.0-Offline-Full.zip`
+3. Produce `dist\SpotifyRepeatLock-v2.1.0-Lite.zip` and `dist\SpotifyRepeatLock-v2.1.0-Offline-Full.zip`
 
 The offline Spicetify package comes from the official repository release page: <https://github.com/spicetify/cli/releases/tag/v2.46.7>. Its SHA-256 is `C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E`.
 
@@ -137,7 +148,9 @@ SpotifyRepeatLock/
 │     ├─ Services/
 │     │  ├─ InstallerService.cs  # install/uninstall, Spicetify bootstrap, injection, restore
 │     │  ├─ Localization.cs      # SZH / TZH / EN strings
-│     │  └─ Models.cs            # settings, paths, status models
+│     │  ├─ Models.cs            # settings, paths, status models
+│     │  ├─ SpotifyLocator.cs    # all-drive Spotify lookup and official desktop installer URL
+│     │  └─ UpdateService.cs     # latest GitHub Release check and version comparison
 │     └─ SpotifyRepeatLock.App.csproj
 ├─ extension/
 │  └─ repeat-lock.js             # Spicetify extension source
@@ -160,6 +173,8 @@ SpotifyRepeatLock/
 - The extension runs entirely locally: no network requests, no data collection, no uploads, and no access to account credentials
 - The app uploads no data and contains no telemetry or automatic update requests
 - Lite contacts `api.github.com` and `github.com` only when Spicetify is missing locally, to download the official Spicetify release; Offline Full needs no network for install or uninstall
+- Check for updates contacts `api.github.com` only when you click it to read the latest Release metadata
+- When Spotify is not found on this computer, the official desktop `.exe` installer download link (`https://download.scdn.co/SpotifySetup.exe`) is opened once
 - GitHub links in the sidebar and About page only open your default browser when you click them
 - All settings are saved locally at `%APPDATA%\SpotifyRepeatLock\settings.json`
 
@@ -170,6 +185,15 @@ SpotifyRepeatLock/
 - Verified on Windows 10, Spotify 1.3.13, and Spicetify 2.46.7; other versions have not been individually tested.
 
 ## Changelog
+
+### v2.1.0 (2026-12-17)
+
+- Changed the Spotify native context menu from always-on to a dedicated toggle on the Features page; the choice is written into the injected extension
+- Added a Check for updates button on the About page that queries the latest GitHub Release, opens the latest release page when a newer version exists, and otherwise reports the current version as up to date
+- When Spotify is not detected, the app now scans all drives for the desktop client, supports non-default install locations, and configures Spicetify's Spotify path automatically
+- If Spotify is still not found, the app opens Spotify's official desktop `.exe` installer download link instead of the Microsoft Store version
+- Status cards now report the native context menu state plus the all-drive search and official download guidance in SZH, TZH, and EN
+- Updated both Lite and Offline Full editions to v2.1.0
 
 ### v2.0.0 (2026-12-17)
 

@@ -21,7 +21,7 @@ public static class InstallerService
     private static HttpClient CreateHttpClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("SpotifyRepeatLock/2.0.0");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("SpotifyRepeatLock/2.1.0");
         return client;
     }
 
@@ -56,6 +56,8 @@ public static class InstallerService
                 if (langMatch.Success) status.InstalledLanguage = langMatch.Groups[1].Value;
                 var controlMatch = Regex.Match(text, "CONTROL_MENU_ENABLED\\s*=\\s*\"(true|false)\"");
                 if (controlMatch.Success) status.InstalledControlMenu = controlMatch.Groups[1].Value == "true";
+                var nativeMatch = Regex.Match(text, "NATIVE_MENU_ENABLED\\s*=\\s*\"(true|false)\"");
+                if (nativeMatch.Success) status.InstalledNativeMenu = nativeMatch.Groups[1].Value == "true";
             }
             catch
             {
@@ -68,14 +70,15 @@ public static class InstallerService
     public static async Task InstallAsync(AppSettings settings, IProgress<ProgressUpdate> progress, CancellationToken ct = default)
     {
         progress.Report(new ProgressUpdate { StatusKey = "step.precheck" });
-        if (!File.Exists(Paths.SpotifyExe))
+        if (!SpotifyLocator.IsValidInstall(Paths.SpotifyExe))
         {
-            throw new InstallerException("error.spotify_missing", "Spotify.exe was not found in %APPDATA%\\Spotify.");
+            throw new InstallerException("error.spotify_missing", "Spotify.exe was not found on this computer.");
         }
 
         string template = ReadExtensionTemplate();
         string lang = NormalizeLanguage(settings.Language);
         string control = settings.EnableControlMenu ? "true" : "false";
+        string native = settings.EnableNativeMenu ? "true" : "false";
 
         progress.Report(new ProgressUpdate { StatusKey = "step.closing" });
         KillSpotify();
@@ -108,6 +111,13 @@ public static class InstallerService
                 EmitLog(progress, "Spicetify runtime found: " + spicetify);
             }
 
+            if (!string.Equals(Path.GetFullPath(Paths.SpotifyExe), Path.GetFullPath(Paths.DefaultSpotifyExe), StringComparison.OrdinalIgnoreCase))
+            {
+                EmitLog(progress, "Configuring Spicetify for Spotify at " + Paths.SpotifyDir);
+                RunProcess(spicetify, SpicetifyArgs("config", "spotify_path", Paths.SpotifyDir), 60000);
+                RunProcess(spicetify, SpicetifyArgs("config", "prefs_path", Path.Combine(Paths.SpotifyDir, "prefs")), 60000);
+            }
+
             if (!File.Exists(Paths.BackupPath))
             {
                 progress.Report(new ProgressUpdate { StatusKey = "step.backup" });
@@ -129,7 +139,7 @@ public static class InstallerService
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(Paths.ExtensionConfigPath)!);
-                string content = template.Replace("__SRL_LANG__", lang).Replace("__SRL_CONTROL_MENU__", control);
+                string content = template.Replace("__SRL_LANG__", lang).Replace("__SRL_CONTROL_MENU__", control).Replace("__SRL_NATIVE_MENU__", native);
                 File.WriteAllText(Paths.ExtensionConfigPath, content, new UTF8Encoding(false));
             }
             catch (Exception ex)

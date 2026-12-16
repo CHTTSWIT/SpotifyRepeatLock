@@ -377,9 +377,10 @@
                                                 <TextBlock x:Name="FeaturesNativeDesc" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
                                             </StackPanel>
                                         </Grid>
-                                        <Border Grid.Column="1" Background="#11201A" BorderBrush="#1E402C" BorderThickness="1" CornerRadius="7" Padding="9,3" VerticalAlignment="Top" Margin="0,4,0,0">
-                                            <TextBlock x:Name="FeaturesNativeBadge" Foreground="{StaticResource AccentBrush}" FontSize="10.5" FontWeight="SemiBold"/>
-                                        </Border>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock x:Name="NativeToggleState" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <ToggleButton x:Name="NativeToggle" Style="{StaticResource SwitchToggle}" Checked="NativeToggle_Changed" Unchecked="NativeToggle_Changed"/>
+                                        </StackPanel>
                                     </Grid>
                                     <Grid Margin="0,14,0,0">
                                         <Grid.ColumnDefinitions>
@@ -434,7 +435,9 @@
                                         <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
                                             <Button x:Name="AboutRepoButton" Style="{StaticResource SecondaryButton}" Click="AboutRepoButton_Click"/>
                                             <Button x:Name="AboutReleasesButton" Style="{StaticResource SecondaryButton}" Click="AboutReleasesButton_Click" Margin="8,0,0,0"/>
+                                            <Button x:Name="AboutCheckUpdateButton" Style="{StaticResource PrimaryButton}" Height="38" Padding="16,0" Click="AboutCheckUpdateButton_Click" Margin="8,0,0,0"/>
                                         </StackPanel>
+                                        <TextBlock x:Name="AboutUpdateStatusText" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,10,0,0" Visibility="Collapsed"/>
                                     </StackPanel>
                                 </Grid>
                             </Border>

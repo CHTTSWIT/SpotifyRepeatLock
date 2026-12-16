@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,7 +13,7 @@ namespace SpotifyRepeatLock;
 
 public partial class MainWindow : Window
 {
-    private const string AppVersion = "v2.0.0";
+    private const string AppVersion = "v2.1.0";
     private readonly AppSettings _settings;
     private readonly DispatcherTimer _busyTimer;
     private readonly SolidColorBrush _greenBrush = new(Color.FromRgb(30, 215, 96));
@@ -25,6 +26,10 @@ public partial class MainWindow : Window
     private string _selectedOnboardLang = "";
     private bool _suppressEvents;
     private bool _busy;
+    private bool _checkingUpdate;
+    private bool _spotifySearching;
+    private bool _spotifyDownloadOpened;
+    private Task<string?>? _spotifySearchTask;
     private double _busyX = -180;
 
     [DllImport("dwmapi.dll")]
@@ -46,6 +51,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         _settings = SettingsStore.Load();
+        SpotifyLocator.ApplyCached(_settings.SpotifyPath);
         L.Current = string.IsNullOrEmpty(_settings.Language) ? "SZH" : _settings.Language;
         _busyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(16) };
         _busyTimer.Tick += BusyTimer_Tick;
@@ -82,6 +88,7 @@ public partial class MainWindow : Window
         ApplyLanguage();
         Navigate("overview");
         RefreshStatus();
+        if (!_status.SpotifyInstalled) _ = EnsureSpotifyFoundAsync(true);
     }
 
     private void ShowOnboarding()
@@ -144,7 +151,6 @@ public partial class MainWindow : Window
         FeaturesControlDesc.Text = L.T("features.control.desc");
         FeaturesNativeTitle.Text = L.T("features.native.title");
         FeaturesNativeDesc.Text = L.T("features.native.desc");
-        FeaturesNativeBadge.Text = L.T("features.native.badge");
         LockOneTitle.Text = L.T("features.lockOne.title");
         LockOneDesc.Text = L.T("features.lockOne.desc");
         LockContextTitle.Text = L.T("features.lockContext.title");
@@ -158,6 +164,8 @@ public partial class MainWindow : Window
         AboutEditionValue.Text = L.T(editionKey);
         AboutRepoButton.Content = L.T("about.repo");
         AboutReleasesButton.Content = L.T("about.releases");
+        AboutCheckUpdateButton.Content = L.T(_checkingUpdate ? "about.checkingUpdate" : "about.checkUpdate");
+        if (!_checkingUpdate) AboutUpdateStatusText.Visibility = Visibility.Collapsed;
         AboutNetworkTitle.Text = L.T("about.network.title");
         AboutNetworkText.Text = L.T(OfflineEdition ? "about.network.full" : "about.network.lite");
         AboutEditionCardTitle.Text = L.T(editionKey);
@@ -171,8 +179,10 @@ public partial class MainWindow : Window
         SegTzh.IsChecked = _settings.Language == "TZH";
         SegEn.IsChecked = _settings.Language == "EN";
         ControlToggle.IsChecked = _settings.EnableControlMenu;
+        NativeToggle.IsChecked = _settings.EnableNativeMenu;
         _suppressEvents = false;
         ControlToggleState.Text = L.T(_settings.EnableControlMenu ? "state.onSentence" : "state.offSentence");
+        NativeToggleState.Text = L.T(_settings.EnableNativeMenu ? "state.onSentence" : "state.offSentence");
         UpdateActionTexts();
     }
 
@@ -181,9 +191,25 @@ public partial class MainWindow : Window
         _status = InstallerService.GetStatus();
         string lang = InstallerService.NormalizeLanguage(_settings.Language);
 
-        SpotifyStatus.Text = L.T(_status.SpotifyInstalled ? "status.spotify.ok" : "status.spotify.missing");
-        SpotifyDetail.Text = L.T(_status.SpotifyInstalled ? "status.spotify.okDetail" : "status.spotify.missingDetail");
-        SpotifyDot.Fill = _status.SpotifyInstalled ? _greenBrush : _errorBrush;
+        if (_status.SpotifyInstalled)
+        {
+            SpotifyStatus.Text = L.T("status.spotify.ok");
+            bool customPath = !string.Equals(Path.GetFullPath(Paths.SpotifyExe), Path.GetFullPath(Paths.DefaultSpotifyExe), StringComparison.OrdinalIgnoreCase);
+            SpotifyDetail.Text = L.T(customPath ? "status.spotify.foundDetail" : "status.spotify.okDetail");
+            SpotifyDot.Fill = _greenBrush;
+        }
+        else if (_spotifySearching)
+        {
+            SpotifyStatus.Text = L.T("status.spotify.searching");
+            SpotifyDetail.Text = L.T("status.spotify.searchingDetail");
+            SpotifyDot.Fill = _amberBrush;
+        }
+        else
+        {
+            SpotifyStatus.Text = L.T("status.spotify.missing");
+            SpotifyDetail.Text = L.T(_spotifyDownloadOpened ? "status.spotify.missingDownloadDetail" : "status.spotify.missingDetail");
+            SpotifyDot.Fill = _errorBrush;
+        }
 
         SpicetifyStatus.Text = L.T(_status.SpicetifyReady ? "status.spicetify.ok" : "status.spicetify.missing");
         SpicetifyDetail.Text = L.T(_status.SpicetifyReady ? "status.spicetify.okDetail" : "status.spicetify.missingDetail");
@@ -193,8 +219,9 @@ public partial class MainWindow : Window
         if (_status.ExtensionInstalled)
         {
             string installedLang = string.IsNullOrEmpty(_status.InstalledLanguage) ? lang : _status.InstalledLanguage;
-            string control = L.T(_status.InstalledControlMenu == true ? "state.on" : "state.off");
-            ExtensionDetail.Text = L.F("status.extension.current", installedLang, control);
+            string control = L.T(_status.InstalledControlMenu == true ? "state.on" : _status.InstalledControlMenu == false ? "state.off" : "state.unknown");
+            string native = L.T(_status.InstalledNativeMenu == true ? "state.on" : _status.InstalledNativeMenu == false ? "state.off" : "state.unknown");
+            ExtensionDetail.Text = L.F("status.extension.current", installedLang, control, native);
             ExtensionDot.Fill = _greenBrush;
         }
         else
@@ -204,9 +231,10 @@ public partial class MainWindow : Window
         }
 
         ConfigStatus.Text = L.LanguageDisplay(lang);
-        string currentControl = L.T(_settings.EnableControlMenu ? "state.on" : "state.off");
+        string currentControl = L.T(_settings.EnableControlMenu ? "state.onSentence" : "state.offSentence");
+        string currentNative = L.T(_settings.EnableNativeMenu ? "state.onSentence" : "state.offSentence");
         string configSuffix;
-        bool pending = _status.ExtensionInstalled && (_status.InstalledLanguage != lang || _status.InstalledControlMenu != _settings.EnableControlMenu);
+        bool pending = _status.ExtensionInstalled && (_status.InstalledLanguage != lang || _status.InstalledControlMenu != _settings.EnableControlMenu || _status.InstalledNativeMenu != _settings.EnableNativeMenu);
         if (!_status.ExtensionInstalled)
         {
             configSuffix = L.T("status.config.notInstalled");
@@ -225,7 +253,7 @@ public partial class MainWindow : Window
             ApplyHintText.Text = L.T("features.applyHint.synced");
             ApplyNowButton.Visibility = Visibility.Collapsed;
         }
-        ConfigDetail.Text = currentControl + " · " + configSuffix;
+        ConfigDetail.Text = L.F("status.config.summary", currentControl, currentNative) + " · " + configSuffix;
         ConfigDot.Fill = _blueBrush;
 
         UpdateActionTexts();
@@ -252,6 +280,8 @@ public partial class MainWindow : Window
         SegTzh.IsEnabled = !_busy;
         SegEn.IsEnabled = !_busy;
         ControlToggle.IsEnabled = !_busy;
+        NativeToggle.IsEnabled = !_busy;
+        AboutCheckUpdateButton.IsEnabled = !_busy && !_checkingUpdate;
     }
 
     private void SetBusy(bool busy)
@@ -318,6 +348,7 @@ public partial class MainWindow : Window
         ApplyLanguage();
         Navigate("overview");
         RefreshStatus();
+        if (!_status.SpotifyInstalled) _ = EnsureSpotifyFoundAsync(true);
     }
 
     private void Nav_Checked(object sender, RoutedEventArgs e)
@@ -355,8 +386,98 @@ public partial class MainWindow : Window
         RefreshStatus();
     }
 
+    private void NativeToggle_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents || !IsLoaded || _busy) return;
+        bool value = NativeToggle.IsChecked == true;
+        if (_settings.EnableNativeMenu == value) return;
+        _settings.EnableNativeMenu = value;
+        SettingsStore.Save(_settings);
+        NativeToggleState.Text = L.T(value ? "state.onSentence" : "state.offSentence");
+        RefreshStatus();
+    }
+
+    private Task<string?> EnsureSpotifyFoundAsync(bool openDownloadIfMissing)
+    {
+        if (SpotifyLocator.IsValidInstall(Paths.SpotifyExe))
+        {
+            _status = InstallerService.GetStatus();
+            return Task.FromResult<string?>(Paths.SpotifyExe);
+        }
+        if (_spotifySearchTask != null && !_spotifySearchTask.IsCompleted) return _spotifySearchTask;
+        _spotifySearchTask = RunSpotifySearchAsync(openDownloadIfMissing);
+        return _spotifySearchTask;
+    }
+
+    private async Task<string?> RunSpotifySearchAsync(bool openDownloadIfMissing)
+    {
+        _spotifySearching = true;
+        RefreshStatus();
+        try
+        {
+            string? found = await SpotifyLocator.FindInstalledAsync();
+            if (!string.IsNullOrEmpty(found))
+            {
+                Paths.SpotifyExe = found;
+                _settings.SpotifyPath = found;
+                SettingsStore.Save(_settings);
+            }
+            else if (openDownloadIfMissing)
+            {
+                OpenSpotifyInstallerDownload();
+            }
+            return found;
+        }
+        catch
+        {
+            if (openDownloadIfMissing) OpenSpotifyInstallerDownload();
+            return null;
+        }
+        finally
+        {
+            _spotifySearching = false;
+            RefreshStatus();
+        }
+    }
+
+    private void OpenSpotifyInstallerDownload()
+    {
+        if (_spotifyDownloadOpened) return;
+        _spotifyDownloadOpened = true;
+        OpenUrl(SpotifyLocator.OfficialInstallerUrl);
+    }
+
     private async void InstallButton_Click(object sender, RoutedEventArgs e)
     {
+        if (_busy) return;
+        if (!SpotifyLocator.IsValidInstall(Paths.SpotifyExe))
+        {
+            string? found;
+            if (_spotifySearchTask != null && !_spotifySearchTask.IsCompleted)
+            {
+                found = await _spotifySearchTask;
+            }
+            else
+            {
+                found = SpotifyLocator.FindQuick();
+                if (!string.IsNullOrEmpty(found))
+                {
+                    Paths.SpotifyExe = found;
+                    _settings.SpotifyPath = found;
+                    SettingsStore.Save(_settings);
+                }
+            }
+            if (string.IsNullOrEmpty(found))
+            {
+                OpenSpotifyInstallerDownload();
+                RefreshStatus();
+                OperationPanel.Visibility = Visibility.Visible;
+                OperationStatusText.Foreground = _errorBrush;
+                OperationStatusText.Text = L.T("error.title") + " · " + L.T("error.spotify_missing_download");
+                return;
+            }
+            RefreshStatus();
+        }
         await RunOperationAsync(true);
     }
 
@@ -370,10 +491,14 @@ public partial class MainWindow : Window
         await RunOperationAsync(false);
     }
 
-    private void RefreshButton_Click(object sender, RoutedEventArgs e)
+    private async void RefreshButton_Click(object sender, RoutedEventArgs e)
     {
         if (_busy) return;
         RefreshStatus();
+        if (!_status.SpotifyInstalled && !_spotifySearching)
+        {
+            await EnsureSpotifyFoundAsync(false);
+        }
     }
 
     private async Task RunOperationAsync(bool install)
@@ -399,7 +524,7 @@ public partial class MainWindow : Window
                 Dispatcher.BeginInvoke(new Action(() => LogBox.ScrollToEnd()), DispatcherPriority.Background);
             }
         });
-        var snapshot = new AppSettings { Language = InstallerService.NormalizeLanguage(_settings.Language), EnableControlMenu = _settings.EnableControlMenu };
+        var snapshot = new AppSettings { Language = InstallerService.NormalizeLanguage(_settings.Language), EnableControlMenu = _settings.EnableControlMenu, EnableNativeMenu = _settings.EnableNativeMenu };
         try
         {
             if (install)
@@ -510,6 +635,49 @@ public partial class MainWindow : Window
     private void AboutReleasesButton_Click(object sender, RoutedEventArgs e)
     {
         OpenUrl("https://github.com/CHTTSWIT/SpotifyRepeatLock/releases");
+    }
+
+    private async void AboutCheckUpdateButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_checkingUpdate || _busy) return;
+        _checkingUpdate = true;
+        AboutCheckUpdateButton.Content = L.T("about.checkingUpdate");
+        UpdateControlsEnabled();
+        AboutUpdateStatusText.Visibility = Visibility.Visible;
+        AboutUpdateStatusText.Foreground = _secondaryBrush;
+        AboutUpdateStatusText.Text = L.T("about.update.checking");
+        try
+        {
+            var result = await UpdateService.CheckLatestAsync();
+            if (!result.Success)
+            {
+                AboutUpdateStatusText.Foreground = _errorBrush;
+                AboutUpdateStatusText.Text = L.T("about.update.error");
+                return;
+            }
+            if (UpdateService.IsNewer(result.LatestVersion, AppVersion))
+            {
+                AboutUpdateStatusText.Foreground = _greenBrush;
+                AboutUpdateStatusText.Text = L.F("about.update.available", result.LatestVersion);
+                OpenUrl(string.IsNullOrWhiteSpace(result.ReleaseUrl) ? "https://github.com/CHTTSWIT/SpotifyRepeatLock/releases/latest" : result.ReleaseUrl);
+            }
+            else
+            {
+                AboutUpdateStatusText.Foreground = _greenBrush;
+                AboutUpdateStatusText.Text = L.F("about.update.latest", AppVersion);
+            }
+        }
+        catch
+        {
+            AboutUpdateStatusText.Foreground = _errorBrush;
+            AboutUpdateStatusText.Text = L.T("about.update.error");
+        }
+        finally
+        {
+            _checkingUpdate = false;
+            AboutCheckUpdateButton.Content = L.T("about.checkUpdate");
+            UpdateControlsEnabled();
+        }
     }
 
     private void OpenUrl(string url)

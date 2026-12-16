@@ -12,6 +12,7 @@
   var STORE_CTX = "repeat-lock.lockContext";
   var INSTALL_LANG = "__SRL_LANG__";
   var CONTROL_MENU_ENABLED = "__SRL_CONTROL_MENU__";
+  var NATIVE_MENU_ENABLED = "__SRL_NATIVE_MENU__";
   var STRINGS = {
     SZH: {
       menuTitle: "循环模式锁定",
@@ -56,6 +57,7 @@
   var LANG = resolveLang();
   var T = STRINGS[LANG] || STRINGS.SZH;
   var CONTROL_MENU_ON = CONTROL_MENU_ENABLED !== "false";
+  var NATIVE_MENU_ON = NATIVE_MENU_ENABLED !== "false";
   var lockOne = true;
   var lockContext = false;
   var lockedMode = REPEAT_OFF;
@@ -526,7 +528,7 @@
     hookClick();
     if (CONTROL_MENU_ON) hookControlMenu();
     hookEvents();
-    registerMenu();
+    if (NATIVE_MENU_ON) registerMenu();
     evaluate();
     setInterval(evaluate, POLL_MS);
   }
