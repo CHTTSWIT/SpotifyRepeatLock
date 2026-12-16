@@ -21,7 +21,10 @@
       offOne: "已关闭：单曲循环锁定",
       onContext: "已开启：切换列表后保持循环播放",
       offContext: "已关闭：循环播放锁定",
-      controlSubLabel: "循环模式锁定选项"
+      controlTitle: "循环模式",
+      controlOne: "单曲循环",
+      controlContext: "循环播放",
+      controlSubLabel: "循环模式选项"
     },
     TZH: {
       menuTitle: "重複播放模式鎖定",
@@ -31,7 +34,10 @@
       offOne: "已關閉：單首重複播放鎖定",
       onContext: "已開啟：切換清單後保持重複播放",
       offContext: "已關閉：重複播放鎖定",
-      controlSubLabel: "重複播放模式鎖定選項"
+      controlTitle: "重複播放模式",
+      controlOne: "單首重複播放",
+      controlContext: "重複播放",
+      controlSubLabel: "重複播放模式選項"
     },
     EN: {
       menuTitle: "Repeat mode lock",
@@ -41,7 +47,10 @@
       offOne: "Disabled: repeat one lock",
       onContext: "Enabled: keep repeat after changing playlists",
       offContext: "Disabled: repeat lock",
-      controlSubLabel: "Repeat mode lock options"
+      controlTitle: "Repeat mode",
+      controlOne: "Repeat one",
+      controlContext: "Repeat",
+      controlSubLabel: "Repeat mode options"
     }
   };
   var LANG = resolveLang();
@@ -283,15 +292,11 @@
     document.head.appendChild(style);
   }
 
-  function createControlRow(iconName, text, kind) {
+  function createControlRow(text, kind) {
     var row = document.createElement("div");
     row.className = "srl-control-row";
     row.setAttribute("role", "menuitem");
     row.setAttribute("tabindex", "-1");
-    var ico = document.createElement("span");
-    ico.className = "srl-control-icon";
-    ico.appendChild(makeIcon(iconName));
-    row.appendChild(ico);
     var label = document.createElement("span");
     label.className = "srl-control-text";
     label.textContent = text;
@@ -376,9 +381,9 @@
     bottomMenuEl = document.createElement("div");
     bottomMenuEl.id = "repeat-lock-control-menu";
     bottomMenuEl.setAttribute("role", "menu");
-    bottomMenuEl.setAttribute("aria-label", T.menuTitle);
+    bottomMenuEl.setAttribute("aria-label", T.controlTitle);
     bottomMenuEl.style.width = "208px";
-    bottomRootRow = createControlRow("locked", T.menuTitle, "submenu");
+    bottomRootRow = createControlRow(T.controlTitle, "submenu");
     bottomMenuEl.appendChild(bottomRootRow);
     bottomSubEl = document.createElement("div");
     bottomSubEl.id = "repeat-lock-control-submenu";
@@ -386,8 +391,8 @@
     bottomSubEl.setAttribute("aria-label", T.controlSubLabel);
     bottomSubEl.style.width = "180px";
     bottomSubEl.style.display = "none";
-    bottomOneRow = createControlRow("repeat-once", T.lockOne, "one");
-    bottomContextRow = createControlRow("repeat", T.lockContext, "context");
+    bottomOneRow = createControlRow(T.controlOne, "one");
+    bottomContextRow = createControlRow(T.controlContext, "context");
     bottomSubEl.appendChild(bottomOneRow);
     bottomSubEl.appendChild(bottomContextRow);
     document.body.appendChild(bottomMenuEl);
