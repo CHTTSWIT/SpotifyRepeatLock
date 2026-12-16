@@ -10,6 +10,43 @@
   var POLL_MS = 200;
   var STORE_ONE = "repeat-lock.lockOne";
   var STORE_CTX = "repeat-lock.lockContext";
+  var INSTALL_LANG = "__SRL_LANG__";
+  var CONTROL_MENU_ENABLED = "__SRL_CONTROL_MENU__";
+  var STRINGS = {
+    SZH: {
+      menuTitle: "循环模式锁定",
+      lockOne: "锁定单曲循环",
+      lockContext: "锁定循环播放",
+      onOne: "已开启：切换歌曲后保持单曲循环",
+      offOne: "已关闭：单曲循环锁定",
+      onContext: "已开启：切换列表后保持循环播放",
+      offContext: "已关闭：循环播放锁定",
+      controlSubLabel: "循环模式锁定选项"
+    },
+    TZH: {
+      menuTitle: "重複播放模式鎖定",
+      lockOne: "鎖定單首重複播放",
+      lockContext: "鎖定重複播放",
+      onOne: "已開啟：切換歌曲後保持單首重複播放",
+      offOne: "已關閉：單首重複播放鎖定",
+      onContext: "已開啟：切換清單後保持重複播放",
+      offContext: "已關閉：重複播放鎖定",
+      controlSubLabel: "重複播放模式鎖定選項"
+    },
+    EN: {
+      menuTitle: "Repeat mode lock",
+      lockOne: "Lock repeat one",
+      lockContext: "Lock repeat",
+      onOne: "Enabled: keep repeat one after changing tracks",
+      offOne: "Disabled: repeat one lock",
+      onContext: "Enabled: keep repeat after changing playlists",
+      offContext: "Disabled: repeat lock",
+      controlSubLabel: "Repeat mode lock options"
+    }
+  };
+  var LANG = resolveLang();
+  var T = STRINGS[LANG] || STRINGS.SZH;
+  var CONTROL_MENU_ON = CONTROL_MENU_ENABLED !== "false";
   var lockOne = true;
   var lockContext = false;
   var lockedMode = REPEAT_OFF;
@@ -24,6 +61,27 @@
   var enforceTimers = [];
   var itemOne = null;
   var itemContext = null;
+  var bottomMenuEl = null;
+  var bottomSubEl = null;
+  var bottomRootRow = null;
+  var bottomOneRow = null;
+  var bottomContextRow = null;
+  var bottomCheckOne = null;
+  var bottomCheckContext = null;
+  var bottomSubTimer = 0;
+  var bottomStyleReady = false;
+
+  function resolveLang() {
+    var v = String(INSTALL_LANG || "").toUpperCase();
+    if (v === "SZH" || v === "TZH" || v === "EN") return v;
+    try {
+      var loc = "";
+      if (window.Spicetify && Spicetify.Locale && typeof Spicetify.Locale.getLocale === "function") loc = String(Spicetify.Locale.getLocale()).toLowerCase();
+      if (loc.indexOf("zh-cn") === 0 || loc.indexOf("zh-hans") === 0 || loc.indexOf("zh-sg") === 0) return "SZH";
+      if (loc.indexOf("zh") === 0) return "TZH";
+    } catch (e) { }
+    return "EN";
+  }
 
   function playerReady() {
     return !!(window.Spicetify && Spicetify.Player && typeof Spicetify.Player.getRepeat === "function" && typeof Spicetify.Player.setRepeat === "function");
@@ -201,6 +259,203 @@
     } catch (e) { }
   }
 
+  function iconMarkup(name) {
+    if (!window.Spicetify || !Spicetify.SVGIcons || !Spicetify.SVGIcons[name]) return "";
+    return Spicetify.SVGIcons[name];
+  }
+
+  function makeIcon(name) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    svg.innerHTML = iconMarkup(name);
+    return svg;
+  }
+
+  function ensureControlMenuStyle() {
+    if (bottomStyleReady) return;
+    bottomStyleReady = true;
+    if (document.getElementById("repeat-lock-control-style")) return;
+    var style = document.createElement("style");
+    style.id = "repeat-lock-control-style";
+    style.textContent = '#repeat-lock-control-menu,#repeat-lock-control-submenu{position:fixed;z-index:100000;box-sizing:border-box;background:var(--background-elevated-base,#1f1f1f);border-radius:8px;padding:8px;font-family:var(--encore-body-font-stack,"SpotifyMixUI","Helvetica Neue",Arial,"Microsoft YaHei",sans-serif);font-size:14px;font-weight:400;color:var(--text-base,#fff);letter-spacing:normal;overflow:auto;max-width:350px;}.srl-control-row{display:flex;align-items:center;gap:12px;box-sizing:border-box;height:32px;padding:8px 12px;border-radius:6px;color:var(--text-base,#fff);font-size:14px;font-weight:400;line-height:normal;cursor:pointer;white-space:nowrap;outline:none;user-select:none;}.srl-control-row:hover,.srl-control-row[aria-expanded="true"]{background:var(--background-elevated-highlight,#2a2a2a);}.srl-control-icon{display:flex;align-items:center;justify-content:center;flex:0 0 16px;width:16px;height:16px;}.srl-control-icon svg,.srl-control-chevron svg,.srl-control-check svg{display:block;width:16px;height:16px;fill:currentColor;}.srl-control-text{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;}.srl-control-chevron{display:flex;align-items:center;justify-content:center;flex:0 0 16px;width:16px;height:16px;color:var(--text-subdued,#b3b3b3);}.srl-control-check{display:flex;align-items:center;justify-content:center;flex:0 0 16px;width:16px;height:16px;color:var(--text-base,#fff);}';
+    document.head.appendChild(style);
+  }
+
+  function createControlRow(iconName, text, kind) {
+    var row = document.createElement("div");
+    row.className = "srl-control-row";
+    row.setAttribute("role", "menuitem");
+    row.setAttribute("tabindex", "-1");
+    var ico = document.createElement("span");
+    ico.className = "srl-control-icon";
+    ico.appendChild(makeIcon(iconName));
+    row.appendChild(ico);
+    var label = document.createElement("span");
+    label.className = "srl-control-text";
+    label.textContent = text;
+    row.appendChild(label);
+    if (kind === "submenu") {
+      row.setAttribute("aria-haspopup", "menu");
+      row.setAttribute("aria-expanded", "false");
+      var chevron = document.createElement("span");
+      chevron.className = "srl-control-chevron";
+      chevron.appendChild(makeIcon("chevron-right"));
+      row.appendChild(chevron);
+    } else {
+      var check = document.createElement("span");
+      check.className = "srl-control-check";
+      check.appendChild(makeIcon("check"));
+      row.appendChild(check);
+      if (kind === "one") bottomCheckOne = check;
+      else bottomCheckContext = check;
+    }
+    return row;
+  }
+
+  function updateControlChecks() {
+    if (bottomCheckOne) bottomCheckOne.style.visibility = lockOne ? "visible" : "hidden";
+    if (bottomCheckContext) bottomCheckContext.style.visibility = lockContext ? "visible" : "hidden";
+    if (bottomOneRow) bottomOneRow.setAttribute("data-checked", lockOne ? "true" : "false");
+    if (bottomContextRow) bottomContextRow.setAttribute("data-checked", lockContext ? "true" : "false");
+  }
+
+  function cancelBottomSubClose() {
+    if (bottomSubTimer) {
+      clearTimeout(bottomSubTimer);
+      bottomSubTimer = 0;
+    }
+  }
+
+  function closeBottomSubMenu() {
+    cancelBottomSubClose();
+    if (bottomSubEl) bottomSubEl.style.display = "none";
+    if (bottomRootRow) bottomRootRow.setAttribute("aria-expanded", "false");
+  }
+
+  function scheduleBottomSubClose() {
+    cancelBottomSubClose();
+    bottomSubTimer = setTimeout(closeBottomSubMenu, 160);
+  }
+
+  function openBottomSubMenu() {
+    if (!bottomSubEl || !bottomMenuEl || !bottomRootRow) return;
+    cancelBottomSubClose();
+    bottomSubEl.style.display = "block";
+    bottomRootRow.setAttribute("aria-expanded", "true");
+    var rootRect = bottomMenuEl.getBoundingClientRect();
+    var subRect = bottomSubEl.getBoundingClientRect();
+    var subW = subRect.width || 180;
+    var subH = subRect.height || 80;
+    var left = Math.round(rootRect.right + 3);
+    if (left + subW > window.innerWidth - 8) left = Math.round(rootRect.left - subW - 3);
+    if (left < 8) left = 8;
+    var top = Math.round(rootRect.top + 12);
+    if (top + subH > window.innerHeight - 8) top = Math.max(8, window.innerHeight - subH - 8);
+    bottomSubEl.style.left = left + "px";
+    bottomSubEl.style.top = top + "px";
+  }
+
+  function closeBottomMenu() {
+    cancelBottomSubClose();
+    if (bottomMenuEl && bottomMenuEl.parentNode) bottomMenuEl.parentNode.removeChild(bottomMenuEl);
+    if (bottomSubEl && bottomSubEl.parentNode) bottomSubEl.parentNode.removeChild(bottomSubEl);
+    bottomMenuEl = null;
+    bottomSubEl = null;
+    bottomRootRow = null;
+    bottomOneRow = null;
+    bottomContextRow = null;
+    bottomCheckOne = null;
+    bottomCheckContext = null;
+  }
+
+  function openBottomMenu(anchor) {
+    closeBottomMenu();
+    ensureControlMenuStyle();
+    bottomMenuEl = document.createElement("div");
+    bottomMenuEl.id = "repeat-lock-control-menu";
+    bottomMenuEl.setAttribute("role", "menu");
+    bottomMenuEl.setAttribute("aria-label", T.menuTitle);
+    bottomMenuEl.style.width = "208px";
+    bottomRootRow = createControlRow("locked", T.menuTitle, "submenu");
+    bottomMenuEl.appendChild(bottomRootRow);
+    bottomSubEl = document.createElement("div");
+    bottomSubEl.id = "repeat-lock-control-submenu";
+    bottomSubEl.setAttribute("role", "menu");
+    bottomSubEl.setAttribute("aria-label", T.controlSubLabel);
+    bottomSubEl.style.width = "180px";
+    bottomSubEl.style.display = "none";
+    bottomOneRow = createControlRow("repeat-once", T.lockOne, "one");
+    bottomContextRow = createControlRow("repeat", T.lockContext, "context");
+    bottomSubEl.appendChild(bottomOneRow);
+    bottomSubEl.appendChild(bottomContextRow);
+    document.body.appendChild(bottomMenuEl);
+    document.body.appendChild(bottomSubEl);
+    updateControlChecks();
+    var rect = anchor.getBoundingClientRect();
+    var menuW = 208;
+    var menuH = bottomMenuEl.getBoundingClientRect().height || 48;
+    var left = Math.round(rect.left + rect.width / 2 - menuW / 2);
+    if (left < 8) left = 8;
+    if (left + menuW > window.innerWidth - 8) left = window.innerWidth - menuW - 8;
+    var top = Math.round(rect.top - menuH - 10);
+    if (top < 8) top = Math.min(window.innerHeight - menuH - 8, Math.round(rect.bottom + 10));
+    bottomMenuEl.style.left = left + "px";
+    bottomMenuEl.style.top = top + "px";
+    bottomRootRow.addEventListener("mouseenter", openBottomSubMenu);
+    bottomRootRow.addEventListener("mouseleave", scheduleBottomSubClose);
+    bottomRootRow.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (bottomSubEl && bottomSubEl.style.display === "block") closeBottomSubMenu();
+      else openBottomSubMenu();
+    });
+    bottomSubEl.addEventListener("mouseenter", cancelBottomSubClose);
+    bottomSubEl.addEventListener("mouseleave", scheduleBottomSubClose);
+    bottomOneRow.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeBottomMenu();
+      toggleOne();
+    });
+    bottomContextRow.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeBottomMenu();
+      toggleContext();
+    });
+    bottomMenuEl.addEventListener("mouseleave", function () {
+      if (bottomSubEl && bottomSubEl.style.display === "block") scheduleBottomSubClose();
+    });
+  }
+
+  function hookControlMenu() {
+    try {
+      document.addEventListener("contextmenu", function (e) {
+        var t = e.target;
+        var anchor = t && t.closest ? t.closest('[data-testid="control-button-repeat"]') : null;
+        if (anchor) {
+          e.preventDefault();
+          e.stopPropagation();
+          openBottomMenu(anchor);
+          return;
+        }
+        closeBottomMenu();
+      }, true);
+      document.addEventListener("mousedown", function (e) {
+        if (!bottomMenuEl) return;
+        var t = e.target;
+        if (bottomMenuEl.contains(t) || (bottomSubEl && bottomSubEl.contains(t))) return;
+        closeBottomMenu();
+      }, true);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" || e.key === "Esc") closeBottomMenu();
+      }, true);
+      window.addEventListener("resize", closeBottomMenu);
+    } catch (e) { }
+  }
+
   function hookEvents() {
     try {
       Spicetify.Player.addEventListener("songchange", function () { evaluate(); });
@@ -220,6 +475,7 @@
   function updateMenu() {
     if (itemOne) itemOne.trailingIcon = lockOne ? "check" : undefined;
     if (itemContext) itemContext.trailingIcon = lockContext ? "check" : undefined;
+    updateControlChecks();
   }
 
   function applySettings() {
@@ -235,7 +491,7 @@
     saveSettings();
     applySettings();
     updateMenu();
-    notify(lockOne ? "已开启：切换歌曲后保持单曲循环" : "已关闭：单曲循环锁定");
+    notify(lockOne ? T.onOne : T.offOne);
   }
 
   function toggleContext() {
@@ -243,16 +499,16 @@
     saveSettings();
     applySettings();
     updateMenu();
-    notify(lockContext ? "已开启：切换列表后保持列表循环" : "已关闭：列表循环锁定");
+    notify(lockContext ? T.onContext : T.offContext);
   }
 
   function registerMenu() {
     if (!window.Spicetify || !Spicetify.ContextMenu || !Spicetify.ContextMenu.SubMenu || !Spicetify.ContextMenu.Item) return;
     try {
-      itemOne = new Spicetify.ContextMenu.Item("锁定单曲循环", toggleOne, function () { return true; }, "repeat-once");
-      itemContext = new Spicetify.ContextMenu.Item("锁定列表循环", toggleContext, function () { return true; }, "repeat");
+      itemOne = new Spicetify.ContextMenu.Item(T.lockOne, toggleOne, function () { return true; }, "repeat-once");
+      itemContext = new Spicetify.ContextMenu.Item(T.lockContext, toggleContext, function () { return true; }, "repeat");
       updateMenu();
-      var sub = new Spicetify.ContextMenu.SubMenu("循环模式锁定", [itemOne, itemContext], function () { return true; }, false, "locked");
+      var sub = new Spicetify.ContextMenu.SubMenu(T.menuTitle, [itemOne, itemContext], function () { return true; }, false, "locked");
       try { sub.leadingIcon = "locked"; } catch (e) { }
       sub.register();
     } catch (e2) { }
@@ -263,6 +519,7 @@
     window.__spotifyRepeatLockStarted = true;
     loadSettings();
     hookClick();
+    if (CONTROL_MENU_ON) hookControlMenu();
     hookEvents();
     registerMenu();
     evaluate();
