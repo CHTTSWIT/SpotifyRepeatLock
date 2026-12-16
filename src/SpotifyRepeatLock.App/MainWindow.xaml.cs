@@ -1,0 +1,525 @@
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Threading;
+using SpotifyRepeatLock.Services;
+
+namespace SpotifyRepeatLock;
+
+public partial class MainWindow : Window
+{
+    private const string AppVersion = "v2.0.0";
+    private readonly AppSettings _settings;
+    private readonly DispatcherTimer _busyTimer;
+    private readonly SolidColorBrush _greenBrush = new(Color.FromRgb(30, 215, 96));
+    private readonly SolidColorBrush _blueBrush = new(Color.FromRgb(143, 215, 255));
+    private readonly SolidColorBrush _amberBrush = new(Color.FromRgb(255, 184, 107));
+    private readonly SolidColorBrush _mutedBrush = new(Color.FromRgb(78, 90, 104));
+    private readonly SolidColorBrush _errorBrush = new(Color.FromRgb(255, 123, 123));
+    private readonly SolidColorBrush _secondaryBrush = new(Color.FromRgb(154, 166, 178));
+    private StatusInfo _status = new();
+    private string _selectedOnboardLang = "";
+    private bool _suppressEvents;
+    private bool _busy;
+    private double _busyX = -180;
+
+    [DllImport("dwmapi.dll")]
+    private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
+
+    private static bool OfflineEdition
+    {
+        get
+        {
+#if OFFLINE_EDITION
+            return true;
+#else
+            return false;
+#endif
+        }
+    }
+
+    public MainWindow()
+    {
+        InitializeComponent();
+        _settings = SettingsStore.Load();
+        L.Current = string.IsNullOrEmpty(_settings.Language) ? "SZH" : _settings.Language;
+        _busyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(16) };
+        _busyTimer.Tick += BusyTimer_Tick;
+        SourceInitialized += (_, _) => ApplyWindowTheme();
+        Loaded += (_, _) => InitializeView();
+    }
+
+    private void ApplyWindowTheme()
+    {
+        try
+        {
+            IntPtr handle = new WindowInteropHelper(this).Handle;
+            int dark = 1;
+            DwmSetWindowAttribute(handle, 20, ref dark, sizeof(int));
+            int corner = 2;
+            DwmSetWindowAttribute(handle, 33, ref corner, sizeof(int));
+        }
+        catch
+        {
+        }
+    }
+
+    private void InitializeView()
+    {
+        if (string.IsNullOrEmpty(_settings.Language))
+        {
+            L.Current = "SZH";
+            ShowOnboarding();
+            ApplyLanguage();
+            return;
+        }
+        L.Current = _settings.Language;
+        ShowShell();
+        ApplyLanguage();
+        Navigate("overview");
+        RefreshStatus();
+    }
+
+    private void ShowOnboarding()
+    {
+        OnboardingGrid.Visibility = Visibility.Visible;
+        ShellGrid.Visibility = Visibility.Collapsed;
+        _selectedOnboardLang = "";
+        _suppressEvents = true;
+        OnboardSzh.IsChecked = false;
+        OnboardTzh.IsChecked = false;
+        OnboardEn.IsChecked = false;
+        _suppressEvents = false;
+        OnboardContinueButton.IsEnabled = false;
+    }
+
+    private void ShowShell()
+    {
+        OnboardingGrid.Visibility = Visibility.Collapsed;
+        ShellGrid.Visibility = Visibility.Visible;
+    }
+
+    private void ApplyLanguage()
+    {
+        L.Current = string.IsNullOrEmpty(_settings.Language) ? "SZH" : _settings.Language;
+        string editionKey = OfflineEdition ? "edition.full" : "edition.lite";
+        string editionShortKey = OfflineEdition ? "edition.full.short" : "edition.lite.short";
+
+        TitleEditionText.Text = L.T(editionKey);
+        OnboardBadge.Text = L.T("onboard.badge");
+        OnboardTitle.Text = L.T("onboard.title");
+        OnboardSubtitle.Text = L.T("onboard.subtitle");
+        OnboardContinueButton.Content = L.T("onboard.continue");
+        OnboardFootnote.Text = L.T("onboard.footnote");
+
+        BrandTagline.Text = L.T("brand.tagline");
+        NavOverviewText.Text = L.T("nav.overview");
+        NavFeaturesText.Text = L.T("nav.features");
+        NavAboutText.Text = L.T("nav.about");
+        SidebarEditionText.Text = L.T(editionKey);
+        SidebarEditionDesc.Text = L.T(editionShortKey);
+        SidebarVersionText.Text = "SpotifyRepeatLock " + AppVersion;
+        SidebarGithubButton.Content = L.T("about.repo") + " ↗";
+
+        OverviewTitle.Text = L.T("overview.title");
+        OverviewSubtitle.Text = L.T("overview.subtitle");
+        SpotifyLabel.Text = L.T("status.spotify");
+        SpicetifyLabel.Text = L.T("status.spicetify");
+        ExtensionLabel.Text = L.T("status.extension");
+        ConfigLabel.Text = L.T("status.config");
+        RefreshButton.Content = L.T("action.refresh");
+        UninstallButton.Content = L.T("action.uninstall");
+        UninstallDesc.Text = L.T("action.uninstallDesc");
+        LogTitle.Text = L.T("log.title");
+
+        FeaturesTitle.Text = L.T("features.title");
+        FeaturesSubtitle.Text = L.T("features.subtitle");
+        FeaturesLanguageTitle.Text = L.T("features.language.title");
+        FeaturesLanguageDesc.Text = L.T("features.language.desc");
+        FeaturesControlTitle.Text = L.T("features.control.title");
+        FeaturesControlDesc.Text = L.T("features.control.desc");
+        FeaturesNativeTitle.Text = L.T("features.native.title");
+        FeaturesNativeDesc.Text = L.T("features.native.desc");
+        FeaturesNativeBadge.Text = L.T("features.native.badge");
+        LockOneTitle.Text = L.T("features.lockOne.title");
+        LockOneDesc.Text = L.T("features.lockOne.desc");
+        LockContextTitle.Text = L.T("features.lockContext.title");
+        LockContextDesc.Text = L.T("features.lockContext.desc");
+        ApplyNowButton.Content = L.T("features.applyNow");
+
+        AboutTitle.Text = L.T("about.title");
+        AboutSubtitle.Text = L.T("about.subtitle");
+        AboutAppDesc.Text = L.T("about.desc");
+        AboutVersionValue.Text = AppVersion;
+        AboutEditionValue.Text = L.T(editionKey);
+        AboutRepoButton.Content = L.T("about.repo");
+        AboutReleasesButton.Content = L.T("about.releases");
+        AboutNetworkTitle.Text = L.T("about.network.title");
+        AboutNetworkText.Text = L.T(OfflineEdition ? "about.network.full" : "about.network.lite");
+        AboutEditionCardTitle.Text = L.T(editionKey);
+        AboutEditionCardText.Text = L.T(OfflineEdition ? "about.edition.full.desc" : "about.edition.lite.desc");
+        AboutThirdTitle.Text = L.T("about.third.title");
+        AboutThirdText.Text = L.T("about.third.desc");
+        AboutLicenseText.Text = "MIT License · SpotifyRepeatLock " + AppVersion;
+
+        _suppressEvents = true;
+        SegSzh.IsChecked = _settings.Language == "SZH";
+        SegTzh.IsChecked = _settings.Language == "TZH";
+        SegEn.IsChecked = _settings.Language == "EN";
+        ControlToggle.IsChecked = _settings.EnableControlMenu;
+        _suppressEvents = false;
+        ControlToggleState.Text = L.T(_settings.EnableControlMenu ? "state.onSentence" : "state.offSentence");
+        UpdateActionTexts();
+    }
+
+    private void RefreshStatus()
+    {
+        _status = InstallerService.GetStatus();
+        string lang = InstallerService.NormalizeLanguage(_settings.Language);
+
+        SpotifyStatus.Text = L.T(_status.SpotifyInstalled ? "status.spotify.ok" : "status.spotify.missing");
+        SpotifyDetail.Text = L.T(_status.SpotifyInstalled ? "status.spotify.okDetail" : "status.spotify.missingDetail");
+        SpotifyDot.Fill = _status.SpotifyInstalled ? _greenBrush : _errorBrush;
+
+        SpicetifyStatus.Text = L.T(_status.SpicetifyReady ? "status.spicetify.ok" : "status.spicetify.missing");
+        SpicetifyDetail.Text = L.T(_status.SpicetifyReady ? "status.spicetify.okDetail" : "status.spicetify.missingDetail");
+        SpicetifyDot.Fill = _status.SpicetifyReady ? _greenBrush : _amberBrush;
+
+        ExtensionStatus.Text = L.T(_status.ExtensionInstalled ? "status.extension.ok" : "status.extension.missing");
+        if (_status.ExtensionInstalled)
+        {
+            string installedLang = string.IsNullOrEmpty(_status.InstalledLanguage) ? lang : _status.InstalledLanguage;
+            string control = L.T(_status.InstalledControlMenu == true ? "state.on" : "state.off");
+            ExtensionDetail.Text = L.F("status.extension.current", installedLang, control);
+            ExtensionDot.Fill = _greenBrush;
+        }
+        else
+        {
+            ExtensionDetail.Text = L.T("status.extension.missingDetail");
+            ExtensionDot.Fill = _mutedBrush;
+        }
+
+        ConfigStatus.Text = L.LanguageDisplay(lang);
+        string currentControl = L.T(_settings.EnableControlMenu ? "state.on" : "state.off");
+        string configSuffix;
+        bool pending = _status.ExtensionInstalled && (_status.InstalledLanguage != lang || _status.InstalledControlMenu != _settings.EnableControlMenu);
+        if (!_status.ExtensionInstalled)
+        {
+            configSuffix = L.T("status.config.notInstalled");
+            ApplyHintText.Text = L.T("features.applyHint.notInstalled");
+            ApplyNowButton.Visibility = Visibility.Collapsed;
+        }
+        else if (pending)
+        {
+            configSuffix = L.T("status.config.pending");
+            ApplyHintText.Text = L.T("features.applyHint.pending");
+            ApplyNowButton.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            configSuffix = L.T("status.config.synced");
+            ApplyHintText.Text = L.T("features.applyHint.synced");
+            ApplyNowButton.Visibility = Visibility.Collapsed;
+        }
+        ConfigDetail.Text = currentControl + " · " + configSuffix;
+        ConfigDot.Fill = _blueBrush;
+
+        UpdateActionTexts();
+        UpdateControlsEnabled();
+    }
+
+    private void UpdateActionTexts()
+    {
+        bool installed = _status.ExtensionInstalled;
+        ActionTitle.Text = L.T(installed ? "action.title.apply" : "action.title.install");
+        ActionDesc.Text = L.T(installed ? "action.desc.apply" : "action.desc.install");
+        InstallButton.Content = L.T(installed ? "action.title.apply" : "action.title.install");
+        UninstallButton.Content = L.T("action.uninstall");
+        ApplyNowButton.Content = L.T("features.applyNow");
+    }
+
+    private void UpdateControlsEnabled()
+    {
+        InstallButton.IsEnabled = !_busy;
+        UninstallButton.IsEnabled = !_busy && _status.CanUninstall;
+        RefreshButton.IsEnabled = !_busy;
+        ApplyNowButton.IsEnabled = !_busy;
+        SegSzh.IsEnabled = !_busy;
+        SegTzh.IsEnabled = !_busy;
+        SegEn.IsEnabled = !_busy;
+        ControlToggle.IsEnabled = !_busy;
+    }
+
+    private void SetBusy(bool busy)
+    {
+        _busy = busy;
+        if (busy)
+        {
+            OperationPanel.Visibility = Visibility.Visible;
+            BusyTrack.Visibility = Visibility.Visible;
+            OperationStatusText.Foreground = _secondaryBrush;
+            OperationStatusText.Text = L.T("action.working");
+            _busyX = -180;
+            BusyTransform.X = _busyX;
+            _busyTimer.Start();
+        }
+        else
+        {
+            _busyTimer.Stop();
+            BusyTrack.Visibility = Visibility.Collapsed;
+        }
+        UpdateControlsEnabled();
+    }
+
+    private void BusyTimer_Tick(object? sender, EventArgs e)
+    {
+        if (!_busy) return;
+        double width = BusyTrack.ActualWidth > 0 ? BusyTrack.ActualWidth : 620;
+        _busyX += 9;
+        if (_busyX > width) _busyX = -180;
+        BusyTransform.X = _busyX;
+    }
+
+    private void Navigate(string page)
+    {
+        OverviewPage.Visibility = page == "overview" ? Visibility.Visible : Visibility.Collapsed;
+        FeaturesPage.Visibility = page == "features" ? Visibility.Visible : Visibility.Collapsed;
+        AboutPage.Visibility = page == "about" ? Visibility.Visible : Visibility.Collapsed;
+        _suppressEvents = true;
+        NavOverview.IsChecked = page == "overview";
+        NavFeatures.IsChecked = page == "features";
+        NavAbout.IsChecked = page == "about";
+        _suppressEvents = false;
+        PageScroll.ScrollToTop();
+        if (page == "overview") RefreshStatus();
+    }
+
+    private void OnboardLang_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents) return;
+        if (sender is RadioButton button && button.Tag is string code)
+        {
+            _selectedOnboardLang = code;
+            OnboardContinueButton.IsEnabled = true;
+        }
+    }
+
+    private void OnboardContinue_Click(object sender, RoutedEventArgs e)
+    {
+        if (_selectedOnboardLang != "SZH" && _selectedOnboardLang != "TZH" && _selectedOnboardLang != "EN") return;
+        _settings.Language = _selectedOnboardLang;
+        SettingsStore.Save(_settings);
+        L.Current = _settings.Language;
+        ShowShell();
+        ApplyLanguage();
+        Navigate("overview");
+        RefreshStatus();
+    }
+
+    private void Nav_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents || OverviewPage == null) return;
+        if (sender is RadioButton button && button.Tag is string page)
+        {
+            Navigate(page);
+        }
+    }
+
+    private void FeatureLang_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents || !IsLoaded || _busy) return;
+        if (sender is RadioButton button && button.Tag is string code)
+        {
+            if (code != "SZH" && code != "TZH" && code != "EN") return;
+            if (_settings.Language == code) return;
+            _settings.Language = code;
+            SettingsStore.Save(_settings);
+            L.Current = code;
+            ApplyLanguage();
+            RefreshStatus();
+        }
+    }
+
+    private void ControlToggle_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents || !IsLoaded || _busy) return;
+        bool value = ControlToggle.IsChecked == true;
+        if (_settings.EnableControlMenu == value) return;
+        _settings.EnableControlMenu = value;
+        SettingsStore.Save(_settings);
+        ControlToggleState.Text = L.T(value ? "state.onSentence" : "state.offSentence");
+        RefreshStatus();
+    }
+
+    private async void InstallButton_Click(object sender, RoutedEventArgs e)
+    {
+        await RunOperationAsync(true);
+    }
+
+    private async void ApplyNowButton_Click(object sender, RoutedEventArgs e)
+    {
+        await RunOperationAsync(true);
+    }
+
+    private async void UninstallButton_Click(object sender, RoutedEventArgs e)
+    {
+        await RunOperationAsync(false);
+    }
+
+    private void RefreshButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy) return;
+        RefreshStatus();
+    }
+
+    private async Task RunOperationAsync(bool install)
+    {
+        if (_busy) return;
+        SetBusy(true);
+        LogBox.Clear();
+        OperationStatusText.Foreground = _secondaryBrush;
+        OperationStatusText.Text = L.T("action.working");
+        var progress = new Progress<ProgressUpdate>(update =>
+        {
+            if (!string.IsNullOrEmpty(update.StatusKey))
+            {
+                OperationStatusText.Text = L.T(update.StatusKey);
+                if (update.StatusKey.StartsWith("done.", StringComparison.Ordinal))
+                {
+                    OperationStatusText.Foreground = _greenBrush;
+                }
+            }
+            if (!string.IsNullOrEmpty(update.LogLine))
+            {
+                LogBox.AppendText(update.LogLine + Environment.NewLine);
+                Dispatcher.BeginInvoke(new Action(() => LogBox.ScrollToEnd()), DispatcherPriority.Background);
+            }
+        });
+        var snapshot = new AppSettings { Language = InstallerService.NormalizeLanguage(_settings.Language), EnableControlMenu = _settings.EnableControlMenu };
+        try
+        {
+            if (install)
+            {
+                await Task.Run(() => InstallerService.InstallAsync(snapshot, progress));
+                OperationStatusText.Foreground = _greenBrush;
+                OperationStatusText.Text = L.T("done.install");
+            }
+            else
+            {
+                await Task.Run(() => InstallerService.UninstallAsync(progress));
+                OperationStatusText.Foreground = _greenBrush;
+                OperationStatusText.Text = L.T("done.uninstall");
+            }
+            RefreshStatus();
+        }
+        catch (InstallerException ex)
+        {
+            OperationStatusText.Foreground = _errorBrush;
+            OperationStatusText.Text = L.T("error.title") + " · " + L.T(ex.ErrorKey);
+            if (!string.IsNullOrWhiteSpace(ex.Detail))
+            {
+                LogBox.AppendText("[error] " + ex.Detail + Environment.NewLine);
+                LogBox.ScrollToEnd();
+            }
+            RefreshStatus();
+        }
+        catch (Exception ex)
+        {
+            OperationStatusText.Foreground = _errorBrush;
+            OperationStatusText.Text = L.T("error.title") + " · " + L.T("error.generic");
+            LogBox.AppendText("[error] " + ex.Message + Environment.NewLine);
+            LogBox.ScrollToEnd();
+            RefreshStatus();
+        }
+        finally
+        {
+            SetBusy(false);
+        }
+    }
+
+    private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ClickCount == 2)
+        {
+            ToggleMaximize();
+            return;
+        }
+        if (e.LeftButton == MouseButtonState.Pressed)
+        {
+            try
+            {
+                DragMove();
+            }
+            catch
+            {
+            }
+        }
+    }
+
+    private void ToggleMaximize()
+    {
+        WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+    }
+
+    private void Window_StateChanged(object? sender, EventArgs e)
+    {
+        if (MaxButtonIcon == null) return;
+        MaxButtonIcon.Text = WindowState == WindowState.Maximized ? "\uE923" : "\uE922";
+    }
+
+    private void MinButton_Click(object sender, RoutedEventArgs e)
+    {
+        WindowState = WindowState.Minimized;
+    }
+
+    private void MaxButton_Click(object sender, RoutedEventArgs e)
+    {
+        ToggleMaximize();
+    }
+
+    private void CloseButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy) return;
+        Close();
+    }
+
+    private void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
+    {
+        if (_busy)
+        {
+            e.Cancel = true;
+            return;
+        }
+        _busyTimer.Stop();
+    }
+
+    private void AboutRepoButton_Click(object sender, RoutedEventArgs e)
+    {
+        OpenUrl("https://github.com/CHTTSWIT/SpotifyRepeatLock");
+    }
+
+    private void SidebarGithubButton_Click(object sender, RoutedEventArgs e)
+    {
+        OpenUrl("https://github.com/CHTTSWIT/SpotifyRepeatLock");
+    }
+
+    private void AboutReleasesButton_Click(object sender, RoutedEventArgs e)
+    {
+        OpenUrl("https://github.com/CHTTSWIT/SpotifyRepeatLock/releases");
+    }
+
+    private void OpenUrl(string url)
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+        }
+        catch
+        {
+        }
+    }
+}

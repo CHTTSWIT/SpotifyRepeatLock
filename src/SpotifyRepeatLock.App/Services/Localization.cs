@@ -1,0 +1,161 @@
+namespace SpotifyRepeatLock.Services;
+
+public static class L
+{
+    public static string Current { get; set; } = "SZH";
+
+    private static readonly Dictionary<string, string> Szh = new();
+    private static readonly Dictionary<string, string> Tzh = new();
+    private static readonly Dictionary<string, string> En = new();
+
+    static L()
+    {
+        Add("brand.tagline", "循环模式锁定", "重複播放模式鎖定", "Repeat Mode Lock");
+        Add("edition.lite", "简洁版", "簡潔版", "Lite");
+        Add("edition.full", "离线完整版", "離線完整版", "Offline Full");
+        Add("edition.lite.short", "简洁版 · 按需下载 Spicetify", "簡潔版 · 視需要下載 Spicetify", "Lite · Downloads Spicetify on demand");
+        Add("edition.full.short", "离线完整版 · 内嵌 Spicetify", "離線完整版 · 內嵌 Spicetify", "Offline Full · Bundled Spicetify");
+
+        Add("onboard.badge", "首次启动", "首次啟動", "FIRST RUN");
+        Add("onboard.title", "选择界面语言", "選擇介面語言", "Choose your language");
+        Add("onboard.subtitle", "选择后，软件界面与 Spotify 内菜单都会使用该语言。稍后可在「功能」中随时更改。", "選擇後，軟體介面與 Spotify 內選單都會使用該語言。稍後可在「功能」中隨時更改。", "The app interface and Spotify menus will use this language. You can change it anytime in Features.");
+        Add("onboard.continue", "继续", "繼續", "Continue");
+        Add("onboard.footnote", "本地运行 · 无需注册 · 不上传任何数据", "本地執行 · 無需註冊 · 不上傳任何資料", "Runs locally · No account required · No data uploaded");
+        Add("lang.SZH.name", "简体中文", "简体中文", "简体中文");
+        Add("lang.SZH.desc", "Simplified Chinese", "Simplified Chinese", "Simplified Chinese");
+        Add("lang.TZH.name", "繁體中文", "繁體中文", "繁體中文");
+        Add("lang.TZH.desc", "Traditional Chinese", "Traditional Chinese", "Traditional Chinese");
+        Add("lang.EN.name", "English", "English", "English");
+        Add("lang.EN.desc", "English", "English", "English");
+
+        Add("nav.overview", "概览", "概覽", "Overview");
+        Add("nav.features", "功能", "功能", "Features");
+        Add("nav.about", "关于", "關於", "About");
+
+        Add("overview.title", "让循环模式保持你的选择", "讓重複播放模式保持你的選擇", "Keep your repeat mode exactly how you set it");
+        Add("overview.subtitle", "一键安装单曲循环与列表循环锁定插件，自动部署 Spicetify，并在切换歌曲或歌单后保持循环状态。", "一鍵安裝單首重複播放與重複播放鎖定外掛，自動部署 Spicetify，並在切換歌曲或播放清單後保持重複播放狀態。", "Install the repeat one and repeat lock extension in one click. Spicetify is configured automatically and your repeat mode stays put across track or playlist changes.");
+        Add("status.spotify", "Spotify 客户端", "Spotify 用戶端", "Spotify client");
+        Add("status.spotify.ok", "已检测到", "已偵測到", "Detected");
+        Add("status.spotify.missing", "未检测到", "未偵測到", "Not detected");
+        Add("status.spotify.okDetail", "Windows 桌面版 Spotify 可正常使用", "Windows 桌面版 Spotify 可正常使用", "Spotify for Windows is ready");
+        Add("status.spotify.missingDetail", "请先安装 Windows 桌面版 Spotify", "請先安裝 Windows 桌面版 Spotify", "Install Spotify for Windows first");
+        Add("status.spicetify", "Spicetify 运行环境", "Spicetify 執行環境", "Spicetify runtime");
+        Add("status.spicetify.ok", "已就绪", "已就緒", "Ready");
+        Add("status.spicetify.missing", "未安装", "未安裝", "Not installed");
+        Add("status.spicetify.okDetail", "运行环境已准备完成", "執行環境已準備完成", "Runtime environment is ready");
+        Add("status.spicetify.missingDetail", "安装时会自动部署", "安裝時會自動部署", "Configured automatically during install");
+        Add("status.extension", "循环锁定插件", "重複播放鎖定外掛", "Repeat lock extension");
+        Add("status.extension.ok", "已安装", "已安裝", "Installed");
+        Add("status.extension.missing", "未安装", "未安裝", "Not installed");
+        Add("status.extension.current", "语言 {0} · 控制栏菜单{1}", "語言 {0} · 控制列選單{1}", "Language {0} · Playback bar menu {1}");
+        Add("status.extension.missingDetail", "安装后会出现在 Spotify 菜单中", "安裝後會出現在 Spotify 選單中", "Appears in Spotify menus after install");
+        Add("status.config", "当前设置", "目前設定", "Current settings");
+        Add("status.config.detail", "语言 {0} · 控制栏菜单{1}", "語言 {0} · 控制列選單{1}", "Language {0} · Playback bar menu {1}");
+        Add("status.config.pending", "已安装版本与当前设置不一致，请应用设置", "已安裝版本與目前設定不一致，請套用設定", "Installed copy differs from current settings — apply settings");
+        Add("status.config.synced", "与已安装版本一致", "與已安裝版本一致", "Matches the installed copy");
+        Add("status.config.notInstalled", "将在安装时生效", "將在安裝時生效", "Applies when installed");
+        Add("state.on", "已启用", "已啟用", "on");
+        Add("state.off", "已关闭", "已關閉", "off");
+        Add("state.onSentence", "已启用", "已啟用", "enabled");
+        Add("state.offSentence", "已关闭", "已關閉", "disabled");
+
+        Add("action.title.install", "一键安装", "一鍵安裝", "One-click install");
+        Add("action.title.apply", "应用设置", "套用設定", "Apply settings");
+        Add("action.desc.install", "自动安装 Spicetify、写入插件脚本并注入 Spotify，全程无需手动操作。", "自動安裝 Spicetify、寫入外掛指令碼並注入 Spotify，全程無需手動操作。", "Automatically installs Spicetify, writes the extension script and injects it into Spotify.");
+        Add("action.desc.apply", "使用当前语言与控制栏菜单设置重新写入插件并应用到 Spotify。", "使用目前語言與控制列選單設定重新寫入外掛並套用到 Spotify。", "Rewrites the extension with your current language and playback bar setting, then applies it to Spotify.");
+        Add("action.uninstall", "一键卸载", "一鍵卸載", "One-click uninstall");
+        Add("action.uninstallDesc", "完整卸载：还原 Spotify 客户端，并移除 Spicetify 与循环锁定插件。", "完整卸載：還原 Spotify 用戶端，並移除 Spicetify 與重複播放鎖定外掛。", "Full uninstall: restores the Spotify client and removes Spicetify and the repeat lock extension.");
+        Add("action.refresh", "刷新状态", "重新整理狀態", "Refresh");
+        Add("action.working", "正在处理…", "正在處理…", "Working…");
+        Add("action.busyHint", "请稍候，正在更新 Spotify 与 Spicetify。", "請稍候，正在更新 Spotify 與 Spicetify。", "Please wait while Spotify and Spicetify are being updated.");
+        Add("log.title", "操作日志", "操作記錄", "Activity log");
+
+        Add("step.precheck", "正在检查运行环境…", "正在檢查執行環境…", "Checking environment…");
+        Add("step.closing", "正在关闭 Spotify…", "正在關閉 Spotify…", "Closing Spotify…");
+        Add("step.spicetify.check", "正在检查 Spicetify…", "正在檢查 Spicetify…", "Checking Spicetify…");
+        Add("step.spicetify.bundled", "正在解压离线内嵌的 Spicetify 组件…", "正在解壓縮離線內嵌的 Spicetify 元件…", "Extracting bundled Spicetify…");
+        Add("step.spicetify.download", "正在从 GitHub 官方仓库下载 Spicetify…", "正在從 GitHub 官方儲存庫下載 Spicetify…", "Downloading Spicetify from the official GitHub repository…");
+        Add("step.backup", "正在初始化 Spotify 原始备份…", "正在初始化 Spotify 原始備份…", "Creating the original Spotify backup…");
+        Add("step.write", "正在写入插件脚本…", "正在寫入外掛指令碼…", "Writing the extension script…");
+        Add("step.config", "正在注册扩展配置…", "正在註冊擴充功能設定…", "Registering the extension…");
+        Add("step.apply", "正在应用到 Spotify…", "正在套用到 Spotify…", "Applying to Spotify…");
+        Add("step.verify", "正在验证注入结果…", "正在驗證注入結果…", "Verifying the injection…");
+        Add("step.start", "正在启动 Spotify…", "正在啟動 Spotify…", "Starting Spotify…");
+        Add("done.install", "安装完成，Spotify 已重新启动。", "安裝完成，Spotify 已重新啟動。", "Installation complete. Spotify has been restarted.");
+        Add("done.uninstall", "卸载完成，Spotify 已还原并重新启动。", "卸載完成，Spotify 已還原並重新啟動。", "Uninstall complete. Spotify has been restored and restarted.");
+        Add("unstep.closing", "正在关闭 Spotify…", "正在關閉 Spotify…", "Closing Spotify…");
+        Add("unstep.restore", "正在还原 Spotify 客户端…", "正在還原 Spotify 用戶端…", "Restoring Spotify…");
+        Add("unstep.cleanup", "正在清理 Spicetify 与插件文件…", "正在清理 Spicetify 與外掛檔案…", "Removing Spicetify and extension files…");
+        Add("unstep.start", "正在启动 Spotify…", "正在啟動 Spotify…", "Starting Spotify…");
+
+        Add("error.title", "操作失败", "操作失敗", "Operation failed");
+        Add("error.generic", "发生未知错误，请查看下方日志。", "發生未知錯誤，請查看下方記錄。", "An unexpected error occurred. Check the log below.");
+        Add("error.spotify_missing", "未检测到 Windows 桌面版 Spotify，请先安装并登录一次。", "未偵測到 Windows 桌面版 Spotify，請先安裝並登入一次。", "Spotify for Windows was not found. Install it and sign in once first.");
+        Add("error.spicetify_download", "下载或解压 Spicetify 失败，请检查网络后重试；离线完整版不会触发下载。", "下載或解壓縮 Spicetify 失敗，請檢查網路後重試；離線完整版不會觸發下載。", "Failed to download or extract Spicetify. Check your connection and try again; Offline Full never downloads.");
+        Add("error.offline_bundle", "离线完整版缺少内嵌 Spicetify 组件，请重新下载离线完整版。", "離線完整版缺少內嵌 Spicetify 元件，請重新下載離線完整版。", "The Offline Full edition is missing its bundled Spicetify package. Download it again.");
+        Add("error.backup", "创建 Spotify 备份失败，请确认 Spotify 已关闭后重试。", "建立 Spotify 備份失敗，請確認 Spotify 已關閉後重試。", "Failed to create the Spotify backup. Close Spotify and try again.");
+        Add("error.extension", "写入插件脚本失败，请确认磁盘可写后重试。", "寫入外掛指令碼失敗，請確認磁碟可寫入後重試。", "Failed to write the extension script. Check that the disk is writable.");
+        Add("error.config", "注册 Spicetify 扩展配置失败。", "註冊 Spicetify 擴充功能設定失敗。", "Failed to register the Spicetify extension configuration.");
+        Add("error.apply", "应用插件到 Spotify 失败，请确认 Spotify 已关闭后重试。", "將外掛套用到 Spotify 失敗，請確認 Spotify 已關閉後重試。", "Failed to apply the extension to Spotify. Close Spotify and try again.");
+        Add("error.inject", "未检测到 Spotify 中的插件文件，应用可能未完成。", "未偵測到 Spotify 中的外掛檔案，套用可能未完成。", "The injected extension file was not found in Spotify.");
+
+        Add("features.title", "功能设置", "功能設定", "Feature settings");
+        Add("features.subtitle", "配置 Spotify 内的插件语言、底部控制栏二级菜单与循环锁定行为。所有更改都会即时保存。", "設定 Spotify 內的外掛語言、底部控制列二級選單與重複播放鎖定行為。所有變更都會即時儲存。", "Configure the extension language, playback bar secondary menu and repeat lock behavior. Everything is saved instantly.");
+        Add("features.language.title", "插件语言", "外掛語言", "Extension language");
+        Add("features.language.desc", "同时控制本软件界面与 Spotify 内菜单的语言，切换后界面即时更新。", "同時控制本軟體介面與 Spotify 內選單的語言，切換後介面即時更新。", "Controls both the app interface and Spotify menus. The interface updates instantly.");
+        Add("features.control.title", "底部控制栏二级菜单", "底部播放控制列二級選單", "Playback bar secondary menu");
+        Add("features.control.desc", "在底部播放控制栏的循环按钮上右键打开二级菜单。选项不带前置图标与“锁定”字样，保留展开箭头和勾选标记，风格与 Spotify 原生菜单一致。", "在底部播放控制列的循環按鈕上按右鍵開啟二級選單。選項不帶前置圖示與「鎖定」字樣，保留展開箭頭和勾選標記，風格與 Spotify 原生選單一致。", "Right-click the repeat button in the playback bar to open a secondary menu. Options have no leading icons or “Lock” wording, keeping the chevron and check mark in Spotify’s native style.");
+        Add("features.native.title", "Spotify 原生右键菜单", "Spotify 原生右鍵選單", "Spotify native context menu");
+        Add("features.native.badge", "始终启用", "始終啟用", "Always on");
+        Add("features.native.desc", "在歌曲、歌单、专辑或任意列表上点击右键，打开“循环模式锁定”二级菜单，随时开启或关闭两种锁定。", "在歌曲、播放清單、專輯或任意清單上按右鍵，開啟「重複播放模式鎖定」二級選單，隨時開啟或關閉兩種鎖定。", "Right-click any track, playlist, album or list to open the Repeat mode lock submenu and switch either lock on or off.");
+        Add("features.lockOne.title", "锁定单曲循环", "鎖定單首重複播放", "Lock repeat one");
+        Add("features.lockOne.desc", "开启后，即使切歌或被界面重置，也会自动保持单曲循环。默认开启。", "開啟後，即使切歌或被介面重設，也會自動保持單首重複播放。預設開啟。", "Keeps repeat one active after track changes or resets. Enabled by default.");
+        Add("features.lockContext.title", "锁定循环播放", "鎖定重複播放", "Lock repeat");
+        Add("features.lockContext.desc", "开启后，切换歌单或播放环境仍会保持列表循环。可按需开启。", "開啟後，切換播放清單或播放環境仍會保持重複播放。可依需求開啟。", "Keeps repeat active after switching playlists or playback context. Optional.");
+        Add("features.applyHint.notInstalled", "更改已保存，将在首次安装时写入 Spotify。", "更改已儲存，將在首次安裝時寫入 Spotify。", "Changes are saved and will be written to Spotify when you install.");
+        Add("features.applyHint.synced", "当前设置已与 Spotify 中安装的插件同步。", "目前設定已與 Spotify 中安裝的外掛同步。", "Current settings match the installed extension.");
+        Add("features.applyHint.pending", "设置已修改但尚未写入 Spotify。", "設定已修改但尚未寫入 Spotify。", "Settings changed but not yet applied to Spotify.");
+        Add("features.applyNow", "立即应用", "立即套用", "Apply now");
+
+        Add("about.title", "关于", "關於", "About");
+        Add("about.subtitle", "现代化、本地运行、无数据上传的 Spotify 循环模式锁定工具。", "現代化、本地執行、無資料上傳的 Spotify 重複播放模式鎖定工具。", "A modern, local-first Spotify repeat mode lock utility with no data collection.");
+        Add("about.desc", "SpotifyRepeatLock 把循环模式锁定插件、Spicetify 部署与三语配置整合到一个简洁的桌面软件中。在 Spotify 原生右键菜单或底部控制栏循环按钮的右键菜单中，即可选择锁定单曲循环或列表循环。", "SpotifyRepeatLock 把重複播放模式鎖定外掛、Spicetify 部署與三語設定整合到一個簡潔的桌面軟體中。在 Spotify 原生右鍵選單或底部控制列循環按鈕的右鍵選單中，即可選擇鎖定單首重複播放或重複播放。", "SpotifyRepeatLock brings the repeat lock extension, Spicetify setup and trilingual configuration into one clean desktop app. Use Spotify’s native context menu or right-click the playback bar repeat button to lock repeat one or repeat.");
+        Add("about.repo", "GitHub 仓库", "GitHub 儲存庫", "GitHub repository");
+        Add("about.releases", "下载与更新日志", "下載與更新記錄", "Downloads & changelog");
+        Add("about.version", "版本", "版本", "Version");
+        Add("about.edition", "版本类型", "版本類型", "Edition");
+        Add("about.network.title", "网络与隐私", "網路與隱私", "Network & privacy");
+        Add("about.network.lite", "简洁版仅在本机缺少 Spicetify 时，从 Spicetify 官方 GitHub 仓库下载运行环境；软件本身不上传任何数据，也不包含遥测。", "簡潔版僅在本機缺少 Spicetify 時，從 Spicetify 官方 GitHub 儲存庫下載執行環境；軟體本身不上傳任何資料，也不包含遙測。", "The Lite edition only downloads Spicetify from its official GitHub repository when it is missing locally. The app uploads no data and contains no telemetry.");
+        Add("about.network.full", "离线完整版已内嵌完整的 Spicetify 2.46.7 安装包，安装与卸载过程完全不联网；软件本身不上传任何数据，也不包含遥测。", "離線完整版已內嵌完整的 Spicetify 2.46.7 安裝包，安裝與卸載過程完全不聯網；軟體本身不上傳任何資料，也不包含遙測。", "The Offline Full edition embeds the complete Spicetify 2.46.7 package, so installation and uninstallation require no internet at all. The app uploads no data and contains no telemetry.");
+        Add("about.third.title", "第三方声明", "第三方聲明", "Third-party notice");
+        Add("about.third.desc", "Spicetify 是社区开源工具，并非 Spotify 官方产品；修改 Spotify 客户端可能违反其服务条款，使用风险自负。卸载功能会通过 Spicetify 还原客户端文件。Spotify 是 Spotify AB 的商标，本项目与其无任何关联。", "Spicetify 是社群開源工具，並非 Spotify 官方產品；修改 Spotify 用戶端可能違反其服務條款，使用風險自負。卸載功能會透過 Spicetify 還原用戶端檔案。Spotify 是 Spotify AB 的商標，本專案與其無任何關聯。", "Spicetify is a community open-source tool and is not an official Spotify product. Modifying the Spotify client may violate its Terms of Service; use at your own risk. Uninstall restores client files through Spicetify. Spotify is a trademark of Spotify AB, and this project is not affiliated with Spotify.");
+        Add("about.license", "基于 MIT 许可证开源", "以 MIT 授權條款開源", "Open source under the MIT License");
+        Add("about.edition.lite.desc", "小巧单文件，缺少 Spicetify 时自动从官方 GitHub 仓库下载。", "輕巧單一檔案，缺少 Spicetify 時自動從官方 GitHub 儲存庫下載。", "Compact single file. Fetches Spicetify from the official GitHub repository when missing.");
+        Add("about.edition.full.desc", "内嵌完整 Spicetify 安装包，不联网也能完成安装。", "內嵌完整 Spicetify 安裝包，不聯網也能完成安裝。", "Embeds the full Spicetify package so installation works completely offline.");
+    }
+
+    private static void Add(string key, string szh, string tzh, string en)
+    {
+        Szh[key] = szh;
+        Tzh[key] = tzh;
+        En[key] = en;
+    }
+
+    public static string T(string key)
+    {
+        Dictionary<string, string> map = Current == "TZH" ? Tzh : Current == "EN" ? En : Szh;
+        if (map.TryGetValue(key, out var value)) return value;
+        if (En.TryGetValue(key, out var fallback)) return fallback;
+        return key;
+    }
+
+    public static string F(string key, params object[] args)
+    {
+        return string.Format(T(key), args);
+    }
+
+    public static string LanguageDisplay(string code)
+    {
+        return code == "TZH" ? "TZH 繁體中文" : code == "EN" ? "EN English" : "SZH 简体中文";
+    }
+}

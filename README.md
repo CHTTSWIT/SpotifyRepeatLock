@@ -1,122 +1,197 @@
 # SpotifyRepeatLock
 
-<p align="center">
-  <a href="#中文"><img src="assets/lang-zh.svg" alt="中文" height="30"></a>
-  <a href="#english"><img src="assets/lang-en.svg" alt="English" height="30"></a>
+<p>
+  <a href="README.md">
+    <img src="assets/flag-cn.svg" width="22" alt="China flag">
+    <b>简体中文</b>
+  </a>
+  &nbsp;|&nbsp;
+  <a href="README.en.md">
+    <img src="assets/flag-us.svg" width="22" alt="United States flag">
+    English
+  </a>
 </p>
 
-## 中文
+现代化的 Windows 桌面工具，让 Spotify 的单曲循环与列表循环在切歌、切换歌单后依然保持你选择的状态。软件将循环锁定插件、Spicetify 部署与三语配置整合在一起，支持一键安装和一键卸载。
 
-让 Windows 桌面版 Spotify 的「单曲循环」像国内音乐软件一样，切歌后依然保持。
+> 项目仓库：<https://github.com/CHTTSWIT/SpotifyRepeatLock>  
+> 下载与更新日志：<https://github.com/CHTTSWIT/SpotifyRepeatLock/releases>
 
-Spotify 原生的单曲循环会在切换到下一首或切换播放列表时自动取消。这个项目是一个轻量的 Spicetify 扩展，会记住你选择的循环模式，并在切歌后恢复它；同时在 Spotify 原生右键菜单和底部播放控制栏的循环按钮上都提供两级菜单，让你自己决定要锁定哪种循环模式。
+## 预览
 
-### 功能
+![简体中文主界面](assets/screenshot-zh.png)
 
-- 修复开启单曲循环后，切换歌曲或播放列表导致单曲循环被重置的问题
-- 可选锁定循环播放：切换歌曲或播放列表后仍保持列表循环
-- Spotify 原生右键菜单：一级菜单「循环模式锁定」，二级菜单「锁定单曲循环」「锁定循环播放」
-- 底部播放控制栏：在循环按钮上点击右键，打开与原生菜单风格一致的两级菜单；菜单不显示前置图标，选项文案不含「锁定」字样，左键仍保持 Spotify 原生循环切换
-- 菜单使用 Spotify 原生图标、原生勾选标记与原生通知提示，不引入额外窗口
-- 两个锁定选项可独立勾选，也可同时开启
-- 手动点击播放栏的循环按钮改变模式或关闭后，扩展会尊重你的操作，不会强制改回
-- 安装时可选 **SZH 简体中文**、**TZH 繁體中文**、**EN English** 三种界面语言，菜单与提示所用词汇取自 Spotify 官方本地化术语
-- 安装时可单独选择是否启用底部控制栏二级菜单
-- 设置保存在 Spotify 本地存储中，重启 Spotify 后继续生效
-- 四个独立脚本：插件安装、插件卸载、Spicetify 安装、Spicetify 卸载互不混杂
+![简体中文功能设置](assets/screenshot-features-zh.png)
 
-### 使用
+## 功能特性
 
-#### 原生右键菜单
+- **现代桌面软件**：WPF 深色界面，圆角卡片、侧边导航、状态卡片与实时操作日志；侧边栏与「关于」页面均提供项目 GitHub 链接
+- **三种语言**：首次启动时选择 `SZH` 简体中文、`TZH` 繁體中文 或 `EN` English；之后可在「功能」中即时切换，软件界面与 Spotify 内菜单同步生效
+- **循环模式锁定**：
+  - 单曲循环锁定（默认开启）：切歌或被界面重置后自动恢复单曲循环
+  - 循环播放锁定（可按需开启）：切换歌单或播放环境后保持列表循环
+- **Spotify 原生右键菜单**：在歌曲、歌单、专辑或任意列表上右键，打开「循环模式锁定」二级菜单，两种锁定可独立开关
+- **底部控制栏二级菜单**：在播放控制栏的循环按钮上右键打开；选项不带前置图标与「锁定」字样，保留展开箭头和勾选标记，与原版 Spotify 菜单风格一致；可在「功能」中单独启用或关闭
+- **一键安装**：自动部署 Spicetify、写入插件脚本、注册扩展、注入 Spotify 并重新启动，无需手动运行多个脚本
+- **一键卸载**：完整还原 Spotify 客户端，并移除 Spicetify 与循环锁定插件，随后重新启动 Spotify
+- **运行状态与日志**：检测 Spotify、Spicetify、插件与当前设置状态，安装/卸载过程显示实时步骤与日志
+- **双版本发布**：
+  - **简洁版 Lite**：单文件程序；本机没有 Spicetify 时，沿用原脚本逻辑从 Spicetify 官方 GitHub 仓库下载最新版再安装
+  - **离线完整版 Offline Full**：内嵌完整的 Spicetify 2.46.7 官方 Windows x64 安装包，安装、卸载、备份与还原全程完全不联网
+- **隐私友好**：无遥测、无账号系统、不上传任何数据；设置文件仅保存在本地 `%APPDATA%\SpotifyRepeatLock\settings.json`
 
-1. 在 Spotify 任意歌曲、歌单或专辑条目上点击右键
-2. 找到一级菜单「循环模式锁定」并展开二级菜单
-3. 按需要勾选：
-   - **锁定单曲循环**（默认开启）：在单曲循环模式下切歌或切换播放列表后，仍保持单曲循环
-   - **锁定循环播放**（默认关闭）：在列表循环模式下切歌或切换播放列表后，仍保持列表循环
+## 下载与版本选择
 
-#### 底部控制栏二级菜单
+前往 [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases) 下载 `v2.0.0`：
 
-1. 在底部播放控制栏的循环按钮上点击右键
-2. 一级菜单显示「循环模式」，展开二级菜单
-3. 按需要选择「单曲循环」或「循环播放」
+| 版本 | 文件名 | Spicetify 来源 | 安装时是否需要联网 |
+| --- | --- | --- | --- |
+| 简洁版 Lite | `SpotifyRepeatLock-v2.0.0-Lite.zip` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要；否则需要联网下载 |
+| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.0.0-Offline-Full.zip` | 内嵌 Spicetify 2.46.7 官方 Windows x64 压缩包 | **完全不需要联网** |
 
-控制栏菜单不显示前置图标，文案中也不含「锁定」二字；右侧勾选标记表示对应锁定当前是否启用。左键点击循环按钮仍然是 Spotify 原生的循环模式切换，不会被扩展拦截。两个锁定选项可以同时勾选；取消勾选即可关闭对应锁定。每次切换选项都会出现 Spotify 原生提示。
+两个版本都是自包含单文件程序（win-x64），无需另行安装 .NET 运行时。解压后运行 `SpotifyRepeatLock.exe` 即可。
 
-### 环境要求
+## 使用方法
 
-- Windows 10 / 11
-- 官方 Windows 桌面版 Spotify（已安装并登录）
-- 首次安装 Spicetify 时需要能访问 GitHub
-- 安装脚本会短暂关闭并重新启动 Spotify
+1. 解压下载的压缩包，运行 `SpotifyRepeatLock.exe`
+2. 首次启动时选择界面语言：`SZH` 简体中文、`TZH` 繁體中文 或 `EN` English
+3. 在「概览」查看运行状态，点击 **一键安装**：
+   - 自动关闭 Spotify
+   - 检测 Spicetify；缺少时按版本自动下载或解压离线内嵌安装包
+   - 首次安装自动创建 Spotify 原始文件备份
+   - 写入与当前设置对应的插件脚本并注册到 Spicetify
+   - 注入 Spotify 并重新启动
+4. 如需调整语言或底部控制栏二级菜单，在「功能」中修改后点击 **立即应用**（或回到「概览」点击 **应用设置**）
+5. 如需彻底移除，点击 **一键卸载**：还原 Spotify 客户端，删除 Spicetify 运行环境、配置与本插件，并重新启动 Spotify
 
-### 安装
+### 在 Spotify 中使用
 
-按顺序双击运行两个脚本即可：
+- **原生右键菜单**：在任意歌曲、歌单、专辑或列表上点击右键 → 「循环模式锁定」→ 选择锁定单曲循环或锁定循环播放
+- **底部控制栏菜单**：在播放控制栏的循环按钮上点击右键 → 「循环模式」→ 选择单曲循环或循环播放；左键点击循环按钮仍按 Spotify 原生方式切换循环模式
+- 菜单勾选标记表示对应锁定是否开启；每次切换都会显示 Spotify 原生通知
 
-1. `install-spicetify.bat`
-   - 检查本机是否已有 Spicetify
-   - 若没有，则通过 GitHub 官方仓库下载 Spicetify CLI 到 `%LOCALAPPDATA%\spicetify`
-   - 关闭 Spotify 并创建原始文件备份到 `%APPDATA%\spicetify\Backup`
-2. `install.bat`
-   - 首先选择安装语言：`SZH` 简体中文、`TZH` 繁體中文、`EN` English，并再次确认选择
-   - 随后选择是否启用底部播放控制栏的二级菜单（`Y` 启用 / `N` 禁用）
-   - 按所选语言写入扩展文件到 `%APPDATA%\spicetify\Extensions`
-   - 写入 Spicetify 扩展配置
-   - 应用修改并重新启动 Spotify
+> 卸载会通过 Spicetify `restore` 还原 Spotify 客户端，并移除 `%LOCALAPPDATA%\spicetify` 与 `%APPDATA%\spicetify`。如果此前还安装了其他 Spicetify 自定义内容，也会一并被清理，这与原 `uninstall-spicetify.bat` 的行为一致。
 
-选择语言时，脚本会先用简体中文、繁體中文、English 三种语言同时显示询问；确认后，插件内的菜单和通知会使用你所选择的语言显示。之后如需更改语言或开关控制栏二级菜单，重新运行 `install.bat` 即可。
+## 系统要求
 
-> 如果当前命令行具有管理员权限，脚本会自动为 Spicetify 加上 `--bypass-admin`，无需手动处理。
+- Windows 10 / 11 x64
+- Windows 桌面版 Spotify（已安装并登录过一次）
+- 简洁版在缺少 Spicetify 时需要访问 GitHub；离线完整版安装与卸载均不需要网络
+- 兼容保留原有四个 bat 脚本（`install-spicetify.bat`、`install.bat`、`uninstall.bat`、`uninstall-spicetify.bat`）
 
-### 卸载
+## 常见问题
 
-- `uninstall.bat`：只卸载本插件，保留 Spicetify 运行环境。会从 Spicetify 配置和界面注入文件中移除 `repeat-lock.js`，重新应用并启动 Spotify。
-- `uninstall-spicetify.bat`：执行 `spicetify restore` 还原 Spotify 客户端，然后删除 `%LOCALAPPDATA%\spicetify` 与 `%APPDATA%\spicetify`，本插件也会一并移除；之后 Spotify 回到官方原始状态。
+**未检测到 Spotify 客户端**
 
-四个脚本都不会安装系统服务、写入注册表或创建开机启动项。
+请先安装 Windows 桌面版 Spotify 并登录一次，然后重新打开软件刷新状态。
 
-### 常见问题
+**安装失败怎么办**
 
-**右键菜单里没有「循环模式锁定」或底部控制栏菜单里没有「循环模式」？**
+软件会在「概览」的操作日志中显示具体步骤与错误信息。常见原因：Spotify 未完全退出、磁盘不可写，或简洁版下载 Spicetify 时网络不可用；离线完整版不会触发网络下载，可优先使用离线完整版重试。
 
-确认已运行过 `install.bat`，并彻底退出后重新打开 Spotify。如果安装时把底部控制栏二级菜单选成了 `N`，重新运行 `install.bat` 并选择 `Y` 即可启用。如果 Spotify 自动更新覆盖了注入文件，重新运行一次 `install.bat` 即可恢复。
+**Spotify 更新后插件失效**
 
-**安装时报错「尚未初始化 Spicetify 备份」？**
+Spotify 客户端更新可能覆盖 Spicetify 注入的文件。重新打开软件，在「概览」点击 **应用设置**（或 **一键安装**）即可重新注入。
 
-请先运行 `install-spicetify.bat`，完成后再运行 `install.bat`。
+**底部控制栏右键没有二级菜单**
 
-**安装或应用失败？**
+确认「功能」中的「底部控制栏二级菜单」已启用，并点击 **立即应用**，然后重新打开 Spotify。
 
-脚本会在 `%TEMP%` 下生成对应日志：
+**切换语言后 Spotify 内菜单还是旧语言**
 
-- `spotify-repeat-lock-spicetify-install.log`
-- `spotify-repeat-lock-install.log`
-- `spotify-repeat-lock-uninstall.log`
-- `spotify-repeat-lock-spicetify-uninstall.log`
+切换语言只会保存设置并更新软件界面，请点击 **立即应用**（或 **应用设置**）写入 Spotify。
 
-**Spotify 更新后插件失效？**
+**离线完整版真的不联网吗**
 
-Spotify 更新客户端后，Spicetify 的界面注入可能被覆盖。先运行 `uninstall-spicetify.bat`，再依次运行 `install-spicetify.bat` 和 `install.bat` 即可重新建立备份与注入。
+离线完整版把 Spicetify 2.46.7 官方压缩包嵌入程序内部，安装与卸载路径只访问本地目录、进程与备份文件，不调用 GitHub API 或下载逻辑。软件中的 GitHub 链接只会在你主动点击时打开浏览器。
 
-**bat 脚本中文乱码？**
+**为什么杀毒软件对单文件程序有提示**
 
-脚本文件按 GBK 编码和 CRLF 换行保存，并已通过 `.gitattributes` 标记为二进制，避免 Git 自动转换。请勿用编辑器将其另存为 UTF-8。
+程序是自包含的 .NET 8 单文件可执行文件，运行时会把少量原生组件释放到系统临时目录，这是 .NET 单文件打包的正常行为；本项目完全开源，可自行审查源码与构建脚本。
 
-**从源码更新扩展后怎么生效？**
+## 从源码构建
 
-把更新后的文件覆盖 `extension\repeat-lock.js`，再运行一次 `install.bat`。
+需要 [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)（Windows x64）。仓库根目录提供构建脚本：
 
-### 更新日志
+```powershell
+.\build-release.ps1 -DotNet dotnet
+```
 
-#### v1.1.1（2026-12-17）
+脚本会：
+
+1. 检查本地缓存 `build\spicetify-2.46.7-windows-x64.zip`；若不存在则从 Spicetify 官方 GitHub Releases 下载并校验 SHA-256
+2. 分别发布 `BundleSpicetify=false`（简洁版）与 `BundleSpicetify=true`（离线完整版）的自包含单文件程序
+3. 在 `dist\` 生成 `SpotifyRepeatLock-v2.0.0-Lite.zip` 与 `SpotifyRepeatLock-v2.0.0-Offline-Full.zip`
+
+Spicetify 离线包来源为官方仓库发布页：<https://github.com/spicetify/cli/releases/tag/v2.46.7>，文件 SHA-256 为 `C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E`。
+
+## 目录结构
+
+```
+SpotifyRepeatLock/
+├─ src/
+│  └─ SpotifyRepeatLock.App/
+│     ├─ App.xaml / App.xaml.cs
+│     ├─ MainWindow.xaml / MainWindow.xaml.cs
+│     ├─ Assets/                 # 应用图标
+│     ├─ Services/
+│     │  ├─ InstallerService.cs  # 一键安装/卸载、Spicetify 引导、注入与还原
+│     │  ├─ Localization.cs      # SZH / TZH / EN 文案
+│     │  └─ Models.cs            # 设置、路径、状态模型
+│     └─ SpotifyRepeatLock.App.csproj
+├─ extension/
+│  └─ repeat-lock.js             # Spicetify 扩展源码
+├─ assets/                       # 预览截图、语言切换图标、应用图标
+├─ third_party/
+│  └─ Spicetify-LICENSE.txt      # Spicetify LGPL-2.1 许可证副本
+├─ build-release.ps1             # 简洁版与离线完整版构建脚本
+├─ install-spicetify.bat         # 兼容保留的旧版脚本
+├─ install.bat
+├─ uninstall.bat
+├─ uninstall-spicetify.bat
+├─ LICENSE
+├─ THIRD-PARTY-NOTICES.md
+├─ README.md
+└─ README.en.md
+```
+
+## 隐私与安全
+
+- 扩展脚本完全在本地运行，不联网、不收集数据、不上传任何信息，也不读取账号凭证
+- 软件不上传任何数据，不包含遥测或自动更新请求
+- 简洁版仅在本机缺少 Spicetify 时访问 `api.github.com` 与 `github.com` 下载 Spicetify 官方发布包；离线完整版安装与卸载完全不联网
+- 软件侧边栏与「关于」页面的 GitHub 链接仅在你主动点击时用默认浏览器打开
+- 所有设置保存在本地 `%APPDATA%\SpotifyRepeatLock\settings.json`
+
+## 第三方组件与风险说明
+
+- **Spicetify**：社区开源的第三方 Spotify 客户端定制工具，并非 Spotify 官方产品。官方仓库：<https://github.com/spicetify/cli>，官方发布页：<https://github.com/spicetify/cli/releases>。以上均为第三方项目在 GitHub 上的官方渠道，不是 Spotify 官方站点。使用第三方工具修改 Spotify 客户端可能违反 Spotify 的服务条款，并可能带来账号或客户端稳定性风险，请自行判断并承担使用风险。离线完整版内嵌的 Spicetify CLI 2.46.7 采用 LGPL-2.1 许可证，许可证副本见 `third_party/Spicetify-LICENSE.txt`。
+- **Spotify** 是 Spotify AB 的商标，本项目与 Spotify AB 无任何关联。
+- 已在 Windows 10、Spotify 1.3.13 与 Spicetify 2.46.7 上验证，其他版本未逐一测试。
+
+## 更新日志
+
+### v2.0.0（2026-12-17）
+
+- 新增现代化 WPF 桌面软件，整合此前全部循环锁定功能与安装、卸载流程
+- 首次启动提供语言选择界面，支持 `SZH` 简体中文、`TZH` 繁體中文、`EN` English 三种语言
+- 软件界面支持三语即时切换，并与 Spotify 内插件菜单语言保持同步
+- 新增「功能设置」页面：可配置插件语言、开关底部控制栏二级菜单，并查看两种锁定行为说明
+- 新增「概览」状态面板：显示 Spotify、Spicetify、插件与当前设置状态
+- 简化安装与卸载：一键自动安装本体扩展与 Spicetify，一键还原 Spotify 并移除 Spicetify 与扩展
+- 新增实时操作进度与日志，自动清理 Spicetify 输出中的 ANSI 颜色控制字符
+- 软件侧边栏与「关于」页面均添加项目 GitHub 链接与 Releases 链接
+- Release 提供简洁版与离线完整版：简洁版按需从官方仓库下载 Spicetify，离线完整版内嵌 Spicetify 2.46.7 完整压缩包，安装与卸载全程无需联网
+- README 改为 `README.md` 与 `README.en.md` 独立双语文件，顶部使用国旗图标按钮切换，更新日志按语言分开
+
+### v1.1.1（2026-12-17）
 
 - 底部播放控制栏二级菜单移除选项前置图标
 - 底部播放控制栏菜单文案移除「锁定」字样：一级菜单改为「循环模式」，二级菜单改为「单曲循环」「循环播放」
 - 保留右侧展开箭头与勾选标记，原生右键菜单文案保持不变
 - README 增加中文与 English 切换按钮，更新日志按语言分区
 
-#### v1.1.0（2026-12-17）
+### v1.1.0（2026-12-17）
 
 - 新增底部播放控制栏循环按钮的右键二级锁定菜单，菜单尺寸、颜色、圆角、勾选标记和悬停样式均对齐 Spotify 原生菜单
 - 底部控制栏二级菜单支持独立开关；安装 `install.bat` 时会单独询问是否启用
@@ -125,206 +200,12 @@ Spotify 更新客户端后，Spicetify 的界面注入可能被覆盖。先运�
 - 简体中文选项文案「锁定列表循环」统一为「锁定循环播放」，与 Spotify 官方简体中文术语保持一致
 - 改进安装脚本交互输入的兼容性，修复部分环境下标准输入被 `chcp` 消耗导致反复提示输入无效的问题
 
-#### v1.0.0
+### v1.0.0
 
 - 首个版本：修复切歌或切换播放列表后单曲循环被取消的问题
 - 提供 Spotify 原生右键菜单「循环模式锁定」及两个独立锁定选项
 - 提供四个独立的安装与卸载 bat 脚本
 
-### 隐私与安全
-
-- `extension/repeat-lock.js` 完全在本地运行，不联网、不收集数据、不上传任何信息，也不读取账号凭证
-- 脚本只读写 Spotify 与 Spicetify 的本地目录和配置
-- 整个项目唯一的联网行为：`install-spicetify.bat` 通过 GitHub API 查询 `spicetify/cli` 最新版本，并从 GitHub Releases 下载 Windows 压缩包
-
-### 第三方组件与风险说明
-
-- **Spicetify**：社区开源的第三方 Spotify 客户端定制工具，并非 Spotify 官方产品。官方仓库为 <https://github.com/spicetify/cli>，官方发布页为 <https://github.com/spicetify/cli/releases>，两者均为第三方项目在 GitHub 上的官方渠道，不是 Spotify 官方站点。使用第三方工具修改 Spotify 客户端可能违反 Spotify 的服务条款，并可能带来账号或客户端稳定性风险，请自行判断并承担使用风险。`uninstall-spicetify.bat` 会通过 Spicetify 自带备份还原客户端文件。
-- **Spotify** 是 Spotify AB 的商标，本项目与 Spotify AB 无任何关联。
-- 本项目已在 Windows 10/11、Spotify 1.3.13 与 Spicetify 2.46.7 上验证，其他版本未逐一测试。
-
-### 目录结构
-
-```
-SpotifyRepeatLock/
-├── assets/
-│   ├── lang-zh.svg
-│   └── lang-en.svg
-├── extension/
-│   └── repeat-lock.js
-├── install-spicetify.bat
-├── install.bat
-├── uninstall.bat
-├── uninstall-spicetify.bat
-├── LICENSE
-├── README.md
-├── .gitignore
-└── .gitattributes
-```
-
-### 许可
+## 许可
 
 MIT，详见 [LICENSE](LICENSE)。
-
----
-
-## English
-
-Keep Spotify's repeat-one mode active on Windows desktop like mainstream music apps after tracks or playlists change.
-
-Spotify's native repeat-one mode is automatically canceled when you switch to another track or playlist. SpotifyRepeatLock is a lightweight Spicetify extension that remembers your chosen repeat mode and restores it after track changes. It provides two-level menus in both Spotify's native context menu and on the repeat button in the bottom playback bar, so you can decide which repeat mode should be locked.
-
-### Features
-
-- Fixes repeat-one being reset after changing tracks or playlists
-- Optional lock for repeat mode: keeps playlist repeat active after changing tracks or playlists
-- Spotify native context menu: top-level "Repeat mode lock" with "Lock repeat one" and "Lock repeat"
-- Bottom playback bar: right-click the repeat button to open a two-level menu matching Spotify's native style; the menu has no leading icons and no "Lock" wording, and left-click still cycles native repeat modes
-- Menus use Spotify native icons, check marks, and notifications with no extra window
-- The two lock options can be toggled independently or enabled together
-- Manually changing repeat mode with the playback bar button is respected and is not force-reverted
-- Installer supports **SZH Simplified Chinese**, **TZH Traditional Chinese**, and **EN English** interface languages, using Spotify official localization terminology
-- Installer separately asks whether to enable the bottom bar two-level menu
-- Settings are stored in Spotify local storage and persist across restarts
-- Four standalone scripts keep plugin install/uninstall and Spicetify install/uninstall separate
-
-### Usage
-
-#### Native Context Menu
-
-1. Right-click any track, playlist, or album item in Spotify
-2. Open the "Repeat mode lock" submenu
-3. Toggle as needed:
-   - **Lock repeat one** (enabled by default): keeps repeat-one after changing tracks or playlists
-   - **Lock repeat** (disabled by default): keeps playlist repeat after changing tracks or playlists
-
-#### Bottom Playback Bar Menu
-
-1. Right-click the repeat button in the bottom playback bar
-2. Open the "Repeat mode" submenu
-3. Choose "Repeat one" or "Repeat" as needed
-
-The bottom bar menu has no leading icons and no "Lock" wording; the check mark on the right indicates whether the corresponding lock is enabled. Left-clicking the repeat button still cycles Spotify's native repeat modes. Both lock options can be enabled together; clear a check mark to disable it. Every change shows a native Spotify notification.
-
-### Requirements
-
-- Windows 10 / 11
-- Official Spotify for Windows desktop client (installed and signed in)
-- GitHub access is required for the first Spicetify installation
-- The installer briefly closes and restarts Spotify
-
-### Installation
-
-Run the two scripts in order:
-
-1. `install-spicetify.bat`
-   - Checks whether Spicetify is already installed
-   - If missing, downloads Spicetify CLI from the official GitHub repository to `%LOCALAPPDATA%\spicetify`
-   - Closes Spotify and creates a backup of original files in `%APPDATA%\spicetify\Backup`
-2. `install.bat`
-   - Select the install language: `SZH` Simplified Chinese, `TZH` Traditional Chinese, or `EN` English, then confirm the selection
-   - Choose whether to enable the bottom playback bar two-level menu (`Y` enable / `N` disable)
-   - Write the extension file to `%APPDATA%\spicetify\Extensions` in the selected language
-   - Update the Spicetify extension configuration
-   - Apply changes and restart Spotify
-
-During language selection, the script asks in Simplified Chinese, Traditional Chinese, and English at the same time; after confirmation, extension menus and notifications use the selected language. To change the language or toggle the bottom bar menu later, run `install.bat` again.
-
-> If the current command prompt has administrator rights, the script automatically adds `--bypass-admin` for Spicetify.
-
-### Uninstall
-
-- `uninstall.bat`: removes only this plugin while keeping the Spicetify environment. It removes `repeat-lock.js` from Spicetify configuration and injected UI files, reapplies, and restarts Spotify.
-- `uninstall-spicetify.bat`: runs `spicetify restore` to restore the Spotify client, then removes `%LOCALAPPDATA%\spicetify` and `%APPDATA%\spicetify`, which also removes this plugin and returns Spotify to its official state.
-
-None of the four scripts installs services, writes registry entries, or creates startup items.
-
-### FAQ
-
-**The context menu is missing "Repeat mode lock" or the bottom bar menu is missing "Repeat mode".**
-
-Make sure `install.bat` has been run and fully quit and reopen Spotify. If the bottom bar two-level menu was set to `N` during installation, run `install.bat` again and choose `Y`. If a Spotify update overwrote injected files, run `install.bat` again to restore them.
-
-**Installation reports that the Spicetify backup has not been initialized.**
-
-Run `install-spicetify.bat` first, then run `install.bat`.
-
-**Installation or apply failed.**
-
-The scripts write logs under `%TEMP%`:
-
-- `spotify-repeat-lock-spicetify-install.log`
-- `spotify-repeat-lock-install.log`
-- `spotify-repeat-lock-uninstall.log`
-- `spotify-repeat-lock-spicetify-uninstall.log`
-
-**The extension stops working after a Spotify update.**
-
-A Spotify client update may overwrite Spicetify injected files. Run `uninstall-spicetify.bat`, then run `install-spicetify.bat` and `install.bat` again to recreate the backup and injection.
-
-**Chinese text in the bat scripts is garbled.**
-
-The scripts are saved as GBK with CRLF line endings and marked as binary in `.gitattributes` so Git does not convert them. Do not re-save them as UTF-8.
-
-**How do I apply source changes?**
-
-Replace `extension\repeat-lock.js` with the updated file and run `install.bat` again.
-
-### Changelog
-
-#### v1.1.1 (2026-12-17)
-
-- Removed leading icons from bottom playback bar submenu items
-- Removed the word "Lock" from bottom playback bar menu labels: the top-level menu is now "Repeat mode" with submenu items "Repeat one" and "Repeat"
-- Kept the right-side expand arrow and check mark; native context menu labels remain unchanged
-- Added Chinese and English switch buttons to the README and separated changelogs by language
-
-#### v1.1.0 (2026-12-17)
-
-- Added a right-click two-level lock menu on the repeat button in the bottom playback bar, matching Spotify native menu sizing, colors, border radius, check marks, and hover styles
-- Added an independent switch for the bottom bar two-level menu, asked during `install.bat`
-- Added `SZH` Simplified Chinese, `TZH` Traditional Chinese, and `EN` English language selection to the installer with a second confirmation step showing all three languages
-- Added three-language support to extension menus, lock options, and notifications using Spotify official localization terminology
-- Unified the Simplified Chinese option label to the Spotify official repeat terminology
-- Improved installer compatibility with redirected standard input to avoid repeated invalid-input prompts caused by `chcp` consuming input in some environments
-
-#### v1.0.0
-
-- Initial release: fixes repeat-one being canceled after changing tracks or playlists
-- Added the Spotify native context menu "Repeat mode lock" with two independent lock options
-- Added four standalone install and uninstall batch scripts
-
-### Privacy and Security
-
-- `extension/repeat-lock.js` runs entirely locally, makes no network requests, collects no data, uploads nothing, and never reads account credentials
-- Scripts only read and write local Spotify and Spicetify directories and configuration
-- The only network activity in the project: `install-spicetify.bat` checks the latest `spicetify/cli` release through the GitHub API and downloads the Windows archive from GitHub Releases
-
-### Third-party Components and Risk Notice
-
-- **Spicetify**: a community open-source third-party Spotify customization tool, not an official Spotify product. Its official repository is <https://github.com/spicetify/cli> and its official release page is <https://github.com/spicetify/cli/releases>; both are official channels of the third-party project on GitHub, not official Spotify sites. Modifying the Spotify client with third-party tools may violate Spotify's Terms of Service and may introduce account or client stability risks. Use at your own discretion and risk. `uninstall-spicetify.bat` restores client files using Spicetify's built-in backup.
-- **Spotify** is a trademark of Spotify AB. This project is not affiliated with Spotify AB.
-- Verified on Windows 10/11, Spotify 1.3.13, and Spicetify 2.46.7; other versions have not been individually tested.
-
-### Project Structure
-
-```
-SpotifyRepeatLock/
-├── assets/
-│   ├── lang-zh.svg
-│   └── lang-en.svg
-├── extension/
-│   └── repeat-lock.js
-├── install-spicetify.bat
-├── install.bat
-├── uninstall.bat
-├── uninstall-spicetify.bat
-├── LICENSE
-├── README.md
-├── .gitignore
-└── .gitattributes
-```
-
-### License
-
-MIT, see [LICENSE](LICENSE).

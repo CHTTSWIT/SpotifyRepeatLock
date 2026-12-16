@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>SpotifyRepeatLock</AssemblyName>
+    <RootNamespace>SpotifyRepeatLock</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Version>2.0.0</Version>
+    <AssemblyVersion>2.0.0.0</AssemblyVersion>
+    <FileVersion>2.0.0.0</FileVersion>
+    <Product>SpotifyRepeatLock</Product>
+    <Company>CHTTSWIT</Company>
+    <Copyright>MIT License</Copyright>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <DefineConstants Condition="'$(BundleSpicetify)' == 'true'">$(DefineConstants);OFFLINE_EDITION</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\extension\repeat-lock.js" LogicalName="repeat-lock.js" />
+    <EmbeddedResource Include="..\..\build\spicetify-2.46.7-windows-x64.zip" LogicalName="spicetify.zip" Condition="'$(BundleSpicetify)' == 'true'" />
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\app.png" />
+  </ItemGroup>
+</Project>
