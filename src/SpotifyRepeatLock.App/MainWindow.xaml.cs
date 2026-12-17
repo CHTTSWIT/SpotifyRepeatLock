@@ -193,7 +193,7 @@ public partial class MainWindow : Window
         NavAboutText.Text = L.T("nav.about");
         SidebarEditionText.Text = L.T(editionKey);
         SidebarEditionDesc.Text = L.T(editionShortKey);
-        SidebarVersionText.Text = "SpotifyRepeatLock " + AppVersion;
+        SidebarVersionText.Text = AppVersion;
         SidebarGithubButton.Content = L.T("about.repo") + " ↗";
 
         OverviewTitle.Text = L.T("overview.title");
