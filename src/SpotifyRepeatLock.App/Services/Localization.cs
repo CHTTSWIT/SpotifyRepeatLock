@@ -281,6 +281,21 @@ public static class L
         Add("anim.transition.fade", "淡入", "淡入", "Fade");
         Add("anim.transition.zoom", "缩放", "縮放", "Zoom");
         Add("anim.transition.none", "无", "無", "None");
+        Add("anim.startup.title", "启动动画", "啟動動畫", "Startup animation");
+        Add("anim.startup.desc", "启动软件时播放约 4 秒的无文字、无声音开场动画，点击或按任意键可跳过。", "啟動軟體時播放約 4 秒的無文字、無聲音開場動畫，點擊或按任意鍵可跳過。", "Plays a roughly 4-second intro with no text or sound on launch. Click or press any key to skip.");
+
+        Add("color.wheel.title", "调色轮盘", "調色輪盤", "Color wheel");
+        Add("color.wheel.desc", "拖动圆盘选择色相与饱和度，再用明度滑块调整明暗。", "拖動圓盤選擇色相與飽和度，再用明度滑桿調整明暗。", "Drag the wheel to pick hue and saturation, then adjust brightness with the slider.");
+        Add("color.wheel.brightness", "明度", "明度", "Brightness");
+        Add("color.wheel.hint", "选好颜色后点击下方「应用颜色」应用到界面，或点击「保存颜色」存入已保存色板。", "選好顏色後點擊下方「套用顏色」套用到介面，或點擊「儲存顏色」存入已儲存色板。", "Pick a color, then click Apply color below to use it, or Save color to keep it in your saved palette.");
+        Add("color.saved.title", "已保存的颜色", "已儲存的顏色", "Saved colors");
+        Add("color.saved.desc", "点击色块立即应用；右键色块可将其移除。", "點擊色塊立即套用；右鍵色塊可將其移除。", "Click a swatch to apply it; right-click a swatch to remove it.");
+        Add("color.saved.empty", "还没有保存的颜色。在「自定义颜色」中选好颜色后点击「保存颜色」即可收藏。", "還沒有儲存的顏色。在「自訂顏色」中選好顏色後點擊「儲存顏色」即可收藏。", "No saved colors yet. Pick a color under Custom color and click Save color.");
+        Add("color.save", "保存颜色", "儲存顏色", "Save color");
+        Add("color.savedDone", "已保存颜色 {0}。", "已儲存顏色 {0}。", "Saved color {0}.");
+        Add("color.savedExists", "该颜色已在已保存列表中。", "該顏色已在已儲存列表中。", "This color is already saved.");
+        Add("color.savedRemoved", "已移除颜色 {0}。", "已移除顏色 {0}。", "Removed color {0}.");
+        Add("color.savedMax", "最多保存 24 个颜色，请先右键移除部分颜色。", "最多儲存 24 個顏色，請先右鍵移除部分顏色。", "You can save up to 24 colors. Remove one first.");
     }
 
     private static void Add(string key, string szh, string tzh, string en)

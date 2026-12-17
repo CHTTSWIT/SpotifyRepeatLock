@@ -9,6 +9,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
+using SpotifyRepeatLock.Controls;
 using SpotifyRepeatLock.Services;
 using WpfPath = System.Windows.Shapes.Path;
 
@@ -34,7 +35,7 @@ public partial class MainWindow : Window
         public bool Expanded { get; set; }
     }
 
-    private const string AppVersion = "v2.3.0-beta.1";
+    private const string AppVersion = "v2.3.0-beta.2";
     private static readonly string[] MenuControlKeys = { "controlTitle", "controlOne", "controlContext" };
     private static readonly string[] MenuNativeKeys = { "nativeTitle", "nativeOne", "nativeContext" };
     private readonly AppSettings _settings;
@@ -47,9 +48,13 @@ public partial class MainWindow : Window
     private Brush _secondaryBrush => ThemeService.Brush("TextSecondaryBrush");
     private readonly List<Button> _themePresetButtons = new();
     private readonly List<Button> _colorSwatchButtons = new();
+    private readonly List<Button> _savedColorButtons = new();
     private string _currentPage = "overview";
     private bool _cardHoverHooked;
     private bool _systemEventsHooked;
+    private bool _aboutExpanded;
+    private bool _wheelSynced;
+    private bool _wheelHooked;
     private readonly MenuEditorGroup _controlEditor = null!;
     private readonly MenuEditorGroup _nativeEditor = null!;
     private readonly MenuEditorGroup[] _menuEditors = null!;
@@ -224,7 +229,7 @@ public partial class MainWindow : Window
         NavAboutText.Text = L.T("nav.about");
         SidebarEditionText.Text = L.T(editionKey);
         SidebarEditionDesc.Text = L.T(editionShortKey);
-        SidebarVersionText.Text = "SpotifyRepeatLock " + AppVersion;
+        SidebarVersionText.Text = AppVersion;
         SidebarGithubButton.Content = L.T("about.repo") + " ↗";
 
         OverviewTitle.Text = L.T("overview.title");
@@ -320,8 +325,17 @@ public partial class MainWindow : Window
         ColorCustomTitle.Text = L.T("color.custom.title");
         ColorCustomDesc.Text = L.T("color.custom.desc");
         ColorApplyButton.Content = L.T("color.apply");
+        ColorSaveButton.Content = L.T("color.save");
         ColorResetButton.Content = L.T("color.reset");
+        ColorWheelTitle.Text = L.T("color.wheel.title");
+        ColorWheelDesc.Text = L.T("color.wheel.desc");
+        ColorBrightnessLabel.Text = L.T("color.wheel.brightness");
+        ColorWheelHint.Text = L.T("color.wheel.hint");
+        ColorSavedTitle.Text = L.T("color.saved.title");
+        ColorSavedDesc.Text = L.T("color.saved.desc");
+        ColorSavedEmpty.Text = L.T("color.saved.empty");
         ColorStatusText.Visibility = Visibility.Collapsed;
+        BuildSavedColorButtons();
 
         AnimationTitle.Text = L.T("anim.title");
         AnimationSubtitle.Text = L.T("anim.subtitle");
@@ -338,6 +352,8 @@ public partial class MainWindow : Window
         AnimTransFade.Content = L.T("anim.transition.fade");
         AnimTransZoom.Content = L.T("anim.transition.zoom");
         AnimTransNone.Content = L.T("anim.transition.none");
+        AnimationStartupTitle.Text = L.T("anim.startup.title");
+        AnimationStartupDesc.Text = L.T("anim.startup.desc");
 
         SyncAppearanceUi();
         _suppressEvents = true;
@@ -514,6 +530,7 @@ public partial class MainWindow : Window
         NavAboutAnimation.IsChecked = page == "animation";
         _suppressEvents = false;
         _currentPage = page;
+        SetAboutExpanded(isAbout, IsLoaded);
         PageScroll.ScrollToTop();
         if (page == "config") RebuildMenuProfileList();
         if (page == "overview") RefreshStatus();
@@ -549,7 +566,92 @@ public partial class MainWindow : Window
     private void NavAbout_Click(object sender, RoutedEventArgs e)
     {
         if (_suppressEvents) return;
+        SetAboutExpanded(true, true);
         if (_currentPage != "about") Navigate("about");
+    }
+
+    private void SetAboutExpanded(bool expanded, bool animate)
+    {
+        if (AboutSubNav == null) return;
+        if (_aboutExpanded == expanded)
+        {
+            if (expanded && AboutSubNav.Visibility != Visibility.Visible)
+            {
+                AboutSubNav.Visibility = Visibility.Visible;
+                AboutSubNav.Opacity = 1;
+                AboutSubTransform.Y = 0;
+                AboutSubNav.BeginAnimation(OpacityProperty, null);
+                AboutSubTransform.BeginAnimation(TranslateTransform.YProperty, null);
+            }
+            return;
+        }
+        _aboutExpanded = expanded;
+        bool play = animate && _settings.AnimationsEnabled;
+        if (expanded)
+        {
+            AboutSubNav.Visibility = Visibility.Visible;
+            AboutSubNav.BeginAnimation(OpacityProperty, null);
+            AboutSubTransform.BeginAnimation(TranslateTransform.YProperty, null);
+            if (play)
+            {
+                var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+                double ms = AnimDurationMs(240);
+                var fade = new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(ms)) { EasingFunction = ease };
+                var slide = new DoubleAnimation(-6, 0, TimeSpan.FromMilliseconds(ms)) { EasingFunction = ease };
+                AboutSubNav.BeginAnimation(OpacityProperty, fade);
+                AboutSubTransform.BeginAnimation(TranslateTransform.YProperty, slide);
+            }
+            else
+            {
+                AboutSubNav.Opacity = 1;
+                AboutSubTransform.Y = 0;
+            }
+        }
+        else
+        {
+            AboutSubNav.BeginAnimation(OpacityProperty, null);
+            AboutSubTransform.BeginAnimation(TranslateTransform.YProperty, null);
+            if (play && AboutSubNav.Visibility == Visibility.Visible)
+            {
+                var ease = new CubicEase { EasingMode = EasingMode.EaseIn };
+                double ms = Math.Max(120, AnimDurationMs(160));
+                var fade = new DoubleAnimation(AboutSubNav.Opacity, 0, TimeSpan.FromMilliseconds(ms)) { EasingFunction = ease };
+                fade.Completed += (_, _) =>
+                {
+                    if (_aboutExpanded) return;
+                    AboutSubNav.BeginAnimation(OpacityProperty, null);
+                    AboutSubNav.Opacity = 0;
+                    AboutSubNav.Visibility = Visibility.Collapsed;
+                    AboutSubTransform.BeginAnimation(TranslateTransform.YProperty, null);
+                    AboutSubTransform.Y = -6;
+                };
+                AboutSubNav.BeginAnimation(OpacityProperty, fade);
+                AboutSubTransform.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(0, -6, TimeSpan.FromMilliseconds(ms)) { EasingFunction = ease });
+            }
+            else
+            {
+                AboutSubNav.Opacity = 0;
+                AboutSubNav.Visibility = Visibility.Collapsed;
+                AboutSubTransform.Y = -6;
+            }
+        }
+        AnimateAboutChevron(expanded ? 0 : -90, play);
+    }
+
+    private void AnimateAboutChevron(double angle, bool animate)
+    {
+        if (NavAboutChevronRotate == null) return;
+        double from = NavAboutChevronRotate.Angle;
+        NavAboutChevronRotate.BeginAnimation(RotateTransform.AngleProperty, null);
+        NavAboutChevronRotate.Angle = from;
+        if (!animate || Math.Abs(from - angle) < 0.01)
+        {
+            NavAboutChevronRotate.Angle = angle;
+            return;
+        }
+        var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+        NavAboutChevronRotate.BeginAnimation(RotateTransform.AngleProperty,
+            new DoubleAnimation(from, angle, TimeSpan.FromMilliseconds(AnimDurationMs(200))) { EasingFunction = ease });
     }
 
     private void OnboardLang_Checked(object sender, RoutedEventArgs e)
@@ -1456,6 +1558,12 @@ private void SyncMenuCustomPanel()
         }
         if (_themePresetButtons.Count == 0) BuildThemePresetButtons();
         if (_colorSwatchButtons.Count == 0) BuildColorSwatches();
+        if (!_wheelHooked)
+        {
+            Wheel.ColorChanged += Wheel_ColorChanged;
+            _wheelHooked = true;
+        }
+        BuildSavedColorButtons();
         SyncAppearanceUi();
         if (_settings.AnimationsEnabled) StartGlowAnimation();
     }
@@ -1548,8 +1656,10 @@ private void SyncMenuCustomPanel()
         AnimTransFade.IsChecked = _settings.PageTransition == "fade";
         AnimTransZoom.IsChecked = _settings.PageTransition == "zoom";
         AnimTransNone.IsChecked = _settings.PageTransition == "none";
+        StartupAnimationToggle.IsChecked = _settings.StartupAnimation;
         _suppressEvents = prev;
         AnimationToggleState.Text = L.T(_settings.AnimationsEnabled ? "state.onSentence" : "state.offSentence");
+        AnimationStartupState.Text = L.T(_settings.StartupAnimation ? "state.onSentence" : "state.offSentence");
         ThemePreviewMode.Text = L.T(ThemeService.IsLight ? "theme.mode.light" : "theme.mode.dark");
         UpdateThemeSelection();
         UpdateColorPreview();
@@ -1564,6 +1674,10 @@ private void SyncMenuCustomPanel()
             button.Tag = string.Equals(button.Uid, current, StringComparison.OrdinalIgnoreCase) ? "selected" : null;
         }
         foreach (var button in _colorSwatchButtons)
+        {
+            button.Tag = string.Equals(button.Uid, current, StringComparison.OrdinalIgnoreCase) ? "selected" : null;
+        }
+        foreach (var button in _savedColorButtons)
         {
             button.Tag = string.Equals(button.Uid, current, StringComparison.OrdinalIgnoreCase) ? "selected" : null;
         }
@@ -1584,17 +1698,144 @@ private void SyncMenuCustomPanel()
             ColorHexBox.Text = hex;
             _suppressEvents = prev;
         }
+        SyncWheelFromHex(hex);
         UpdateThemeSelection();
+    }
+
+    private void UpdatePreviewVisual(string hex)
+    {
+        ColorPreviewSwatch.Background = new SolidColorBrush(ThemeService.Parse(hex));
+        ColorPreviewHex.Text = hex;
+        var preset = AccentPresets.Find(hex);
+        ColorPreviewName.Text = string.Equals(preset.Hex, hex, StringComparison.OrdinalIgnoreCase) ? L.T(preset.NameKey) : L.T("color.customName");
     }
 
     private void PreviewColorInput()
     {
         string? normalized = ThemeService.NormalizeHex(ColorHexBox.Text);
         if (normalized == null) return;
-        ColorPreviewSwatch.Background = new SolidColorBrush(ThemeService.Parse(normalized));
-        ColorPreviewHex.Text = normalized;
-        var preset = AccentPresets.Find(normalized);
-        ColorPreviewName.Text = string.Equals(preset.Hex, normalized, StringComparison.OrdinalIgnoreCase) ? L.T(preset.NameKey) : L.T("color.customName");
+        UpdatePreviewVisual(normalized);
+        SyncWheelFromHex(normalized);
+    }
+
+    private static string ColorToHex(Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
+
+    private void SyncWheelFromHex(string hex)
+    {
+        if (Wheel == null || BrightnessSlider == null) return;
+        Color color = ThemeService.Parse(hex);
+        ColorWheel.RgbToHsv(color, out _, out _, out double value);
+        bool prev = _wheelSynced;
+        _wheelSynced = true;
+        try
+        {
+            Wheel.SetColor(color);
+            BrightnessSlider.Value = Math.Round(value * 100);
+            if (ColorBrightnessValue != null) ColorBrightnessValue.Text = $"{(int)Math.Round(BrightnessSlider.Value)}%";
+        }
+        finally
+        {
+            _wheelSynced = prev;
+        }
+    }
+
+    private void Wheel_ColorChanged(object? sender, EventArgs e)
+    {
+        if (_wheelSynced || Wheel == null || ColorHexBox == null) return;
+        string hex = ColorToHex(Wheel.SelectedColor);
+        bool prev = _suppressEvents;
+        _suppressEvents = true;
+        ColorHexBox.Text = hex;
+        _suppressEvents = prev;
+        UpdatePreviewVisual(hex);
+    }
+
+    private void BrightnessSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (ColorBrightnessValue != null) ColorBrightnessValue.Text = $"{(int)Math.Round(e.NewValue)}%";
+        if (_wheelSynced || Wheel == null || !IsLoaded) return;
+        Wheel.Brightness = Math.Clamp(e.NewValue / 100.0, 0, 1);
+    }
+
+    private void BuildSavedColorButtons()
+    {
+        if (SavedColorsPanel == null) return;
+        SavedColorsPanel.Children.Clear();
+        _savedColorButtons.Clear();
+        var colors = _settings.SavedColors;
+        foreach (string hex in colors)
+        {
+            Color parsed = ThemeService.Parse(hex);
+            var button = new Button
+            {
+                Style = (Style)FindResource("SwatchButton"),
+                Background = new SolidColorBrush(parsed),
+                Uid = hex,
+                ToolTip = hex + "  ·  " + L.T("color.saved.desc")
+            };
+            System.Windows.Automation.AutomationProperties.SetName(button, hex);
+            button.Click += SavedColor_Click;
+            button.MouseRightButtonUp += SavedColor_RightClick;
+            SavedColorsPanel.Children.Add(button);
+            _savedColorButtons.Add(button);
+        }
+        if (ColorSavedEmpty != null)
+        {
+            ColorSavedEmpty.Visibility = colors.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+        SavedColorsPanel.Visibility = colors.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
+        UpdateThemeSelection();
+    }
+
+    private void SavedColor_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button button && button.Uid is string hex)
+        {
+            string? normalized = ThemeService.NormalizeHex(hex);
+            if (normalized == null) return;
+            ApplyAccent(normalized, string.Format(L.T("color.applied"), normalized));
+        }
+    }
+
+    private void SavedColor_RightClick(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is Button button && button.Uid is string hex)
+        {
+            string? normalized = ThemeService.NormalizeHex(hex);
+            if (normalized == null) return;
+            int removed = _settings.SavedColors.RemoveAll(c => string.Equals(c, normalized, StringComparison.OrdinalIgnoreCase));
+            if (removed > 0)
+            {
+                SettingsStore.Save(_settings);
+                BuildSavedColorButtons();
+                ShowColorStatus(string.Format(L.T("color.savedRemoved"), normalized), false);
+            }
+            e.Handled = true;
+        }
+    }
+
+    private void ColorSaveButton_Click(object sender, RoutedEventArgs e)
+    {
+        string? normalized = ThemeService.NormalizeHex(ColorHexBox.Text);
+        if (normalized == null)
+        {
+            ShowColorStatus(L.T("color.invalid"), true);
+            return;
+        }
+        if (_settings.SavedColors.Any(c => string.Equals(c, normalized, StringComparison.OrdinalIgnoreCase)))
+        {
+            ShowColorStatus(L.T("color.savedExists"), false);
+            return;
+        }
+        if (_settings.SavedColors.Count >= 24)
+        {
+            ShowColorStatus(L.T("color.savedMax"), true);
+            return;
+        }
+        _settings.SavedColors.Add(normalized);
+        SettingsStore.Save(_settings);
+        BuildSavedColorButtons();
+        ShowColorStatus(string.Format(L.T("color.savedDone"), normalized), false);
     }
 
     private void ShowColorStatus(string text, bool error)
@@ -1691,6 +1932,16 @@ private void SyncMenuCustomPanel()
         SettingsStore.Save(_settings);
         AnimationToggleState.Text = L.T(value ? "state.onSentence" : "state.offSentence");
         if (value) StartGlowAnimation(); else StopGlowAnimation();
+    }
+
+    private void StartupAnimationToggle_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents || !IsLoaded) return;
+        bool value = StartupAnimationToggle.IsChecked == true;
+        if (_settings.StartupAnimation == value) return;
+        _settings.StartupAnimation = value;
+        SettingsStore.Save(_settings);
+        AnimationStartupState.Text = L.T(value ? "state.onSentence" : "state.offSentence");
     }
 
     private void AnimSpeed_Checked(object sender, RoutedEventArgs e)
