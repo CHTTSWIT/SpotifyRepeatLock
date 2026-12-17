@@ -35,7 +35,7 @@ public partial class MainWindow : Window
         public bool Expanded { get; set; }
     }
 
-    private const string AppVersion = "v2.3.0-beta.3";
+    private const string AppVersion = "v2.3.0-beta.4";
     private static readonly string[] MenuControlKeys = { "controlTitle", "controlOne", "controlContext" };
     private static readonly string[] MenuNativeKeys = { "nativeTitle", "nativeOne", "nativeContext" };
     private readonly AppSettings _settings;
@@ -1525,7 +1525,7 @@ private void SyncMenuCustomPanel()
         AboutUpdateStatusText.Text = L.T("about.update.checking");
         try
         {
-            var result = await UpdateService.CheckLatestAsync();
+            var result = await UpdateService.CheckLatestAsync(AppVersion.Contains('-'));
             if (!result.Success)
             {
                 AboutUpdateStatusText.Foreground = _errorBrush;

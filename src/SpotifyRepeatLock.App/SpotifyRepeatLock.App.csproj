@@ -8,7 +8,7 @@
     <AssemblyName>SpotifyRepeatLock</AssemblyName>
     <RootNamespace>SpotifyRepeatLock</RootNamespace>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <Version>2.3.0-beta.3</Version>
+    <Version>2.3.0-beta.4</Version>
     <AssemblyVersion>2.3.0.0</AssemblyVersion>
     <FileVersion>2.3.0.0</FileVersion>
     <Product>SpotifyRepeatLock</Product>
