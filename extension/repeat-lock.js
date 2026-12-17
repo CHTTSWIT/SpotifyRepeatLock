@@ -18,43 +18,43 @@
   var CUSTOM_CONFIG_HASH = "__SRL_CUSTOM_HASH__";
   var STRINGS = {
     SZH: {
-      menuTitle: "循环模式锁定",
-      lockOne: "锁定单曲循环",
-      lockContext: "锁定循环播放",
+      menuTitle: "播放方式锁定",
+      lockOne: "单曲循环",
+      lockContext: "列表重复播放",
       onOne: "已开启：切换歌曲后保持单曲循环",
       offOne: "已关闭：单曲循环锁定",
-      onContext: "已开启：切换列表后保持循环播放",
-      offContext: "已关闭：循环播放锁定",
-      controlTitle: "循环模式",
+      onContext: "已开启：切换列表后保持列表重复播放",
+      offContext: "已关闭：列表重复播放锁定",
+      controlTitle: "播放方式锁定",
       controlOne: "单曲循环",
-      controlContext: "循环播放",
-      controlSubLabel: "循环模式选项"
+      controlContext: "列表重复播放",
+      controlSubLabel: "播放方式选项"
     },
     TZH: {
-      menuTitle: "重複播放模式鎖定",
-      lockOne: "鎖定單首重複播放",
-      lockContext: "鎖定重複播放",
-      onOne: "已開啟：切換歌曲後保持單首重複播放",
-      offOne: "已關閉：單首重複播放鎖定",
-      onContext: "已開啟：切換清單後保持重複播放",
-      offContext: "已關閉：重複播放鎖定",
-      controlTitle: "重複播放模式",
-      controlOne: "單首重複播放",
-      controlContext: "重複播放",
-      controlSubLabel: "重複播放模式選項"
+      menuTitle: "播放方式鎖定",
+      lockOne: "單曲循環",
+      lockContext: "列表重複播放",
+      onOne: "已開啟：切換歌曲後保持單曲循環",
+      offOne: "已關閉：單曲循環鎖定",
+      onContext: "已開啟：切換清單後保持列表重複播放",
+      offContext: "已關閉：列表重複播放鎖定",
+      controlTitle: "播放方式鎖定",
+      controlOne: "單曲循環",
+      controlContext: "列表重複播放",
+      controlSubLabel: "播放方式選項"
     },
     EN: {
-      menuTitle: "Repeat mode lock",
-      lockOne: "Lock repeat one",
-      lockContext: "Lock repeat",
+      menuTitle: "Playback mode lock",
+      lockOne: "Repeat one",
+      lockContext: "Repeat list",
       onOne: "Enabled: keep repeat one after changing tracks",
       offOne: "Disabled: repeat one lock",
-      onContext: "Enabled: keep repeat after changing playlists",
-      offContext: "Disabled: repeat lock",
-      controlTitle: "Repeat mode",
+      onContext: "Enabled: keep repeat list after changing playlists",
+      offContext: "Disabled: repeat list lock",
+      controlTitle: "Playback mode lock",
       controlOne: "Repeat one",
-      controlContext: "Repeat",
-      controlSubLabel: "Repeat mode options"
+      controlContext: "Repeat list",
+      controlSubLabel: "Playback mode options"
     }
   };
   var LANG = resolveLang();
@@ -69,7 +69,7 @@
     nativeContext: customLabel("nativeContext", T.lockContext)
   };
   var ICONS = {
-    controlTitle: customIcon("controlTitleIcon", "repeat"),
+    controlTitle: customIcon("controlTitleIcon", "locked"),
     controlOne: customIcon("controlOneIcon", "repeat-once"),
     controlContext: customIcon("controlContextIcon", "repeat"),
     nativeTitle: customIcon("nativeTitleIcon", "locked"),
@@ -448,7 +448,7 @@
     bottomMenuEl.setAttribute("aria-label", LABELS.controlTitle);
     bottomMenuEl.style.width = "max-content";
     bottomMenuEl.style.minWidth = "208px";
-    bottomRootRow = createControlRow(LABELS.controlTitle, "submenu", safeIcon(ICONS.controlTitle, "repeat"));
+    bottomRootRow = createControlRow(LABELS.controlTitle, "submenu", safeIcon(ICONS.controlTitle, "locked"));
     bottomMenuEl.appendChild(bottomRootRow);
     bottomSubEl = document.createElement("div");
     bottomSubEl.id = "repeat-lock-control-submenu";

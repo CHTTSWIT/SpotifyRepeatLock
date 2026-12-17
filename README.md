@@ -31,10 +31,10 @@
 - **循环模式锁定**：
   - 单曲循环锁定（默认开启）：切歌或被界面重置后自动恢复单曲循环
   - 循环播放锁定（可按需开启）：切换歌单或播放环境后保持列表循环
-- **Spotify 原生右键菜单**：在歌曲、歌单、专辑或任意列表上右键，打开「循环模式锁定」二级菜单，两种锁定可独立开关；可在「功能」中单独启用或关闭
+- **Spotify 原生右键菜单**：在歌曲、歌单、专辑或任意列表上右键，打开「播放方式锁定」二级菜单，两种锁定可独立开关；可在「功能」中单独启用或关闭
 - **底部控制栏二级菜单**：在播放控制栏的循环按钮上右键打开；选项不带「锁定」字样，保留展开箭头和勾选标记，与原版 Spotify 菜单风格一致；可在「功能」中单独启用或关闭，并可自定义是否显示前置图标
 - **扩展菜单自定义**：启用前置图标后，「功能」页会在底部控制栏卡片下方展开「自定义底部控制栏二级菜单」，在原生右键菜单卡片下方展开「自定义 Spotify 原生右键菜单」；文本可任意输入，前置图标仅限选择 Spotify 内置图标，右侧实时预览，默认折叠并可随时展开或收起
-- **多套配置与一键还原**：侧边栏「配置」页面可保存多套自定义菜单参数、按名称切换或删除；「一键还原」恢复默认文本与图标，已保存的配置列表不受影响
+- **多套配置与一键还原**：侧边栏「配置」页面可保存多套自定义菜单参数、按名称切换或删除，并支持导入与导出 JSON 配置文件；「一键还原」恢复默认文本与图标，已保存的配置列表不受影响
 - **自动适配 Spotify 更新**：检测到 Spotify 版本变化并覆盖注入文件后，重新安装会自动刷新备份、重新注入插件，无需手动清理旧备份
 - **一键安装**：自动部署 Spicetify、写入插件脚本、注册扩展、注入 Spotify 并重新启动，无需手动运行多个脚本
 - **一键卸载**：完整还原 Spotify 客户端，并移除 Spicetify 与循环锁定插件，随后重新启动 Spotify
@@ -48,12 +48,12 @@
 
 ## 下载与版本选择
 
-前往 [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases) 下载 `v2.2.0`：
+前往 [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases) 下载 `v2.2.1`：
 
 | 版本 | 文件名 | Spicetify 来源 | 安装时是否需要联网 |
 | --- | --- | --- | --- |
-| 简洁版 Lite | `SpotifyRepeatLock-v2.2.0-Lite.7z` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要；否则需要联网下载 |
-| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.2.0-Offline-Full.7z` | 内嵌 Spicetify 2.46.7 官方 Windows x64 压缩包 | **完全不需要联网** |
+| 简洁版 Lite | `SpotifyRepeatLock-v2.2.1-Lite.7z` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要；否则需要联网下载 |
+| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.2.1-Offline-Full.7z` | 内嵌 Spicetify 2.46.7 官方 Windows x64 压缩包 | **完全不需要联网** |
 
 两个版本都是自包含单文件程序（win-x64），无需另行安装 .NET 运行时。压缩包采用 7-Zip 最高压缩率（LZMA2）打包，可使用 7-Zip 或 Windows 11 自带功能解压；解压后运行 `SpotifyRepeatLock.exe` 即可。
 
@@ -73,8 +73,8 @@
 
 ### 在 Spotify 中使用
 
-- **原生右键菜单**：在任意歌曲、歌单、专辑或列表上点击右键 → 「循环模式锁定」→ 选择锁定单曲循环或锁定循环播放（可在「功能」中启用或关闭原生右键菜单）
-- **底部控制栏菜单**：在播放控制栏的循环按钮上点击右键 → 「循环模式」→ 选择单曲循环或循环播放；左键点击循环按钮仍按 Spotify 原生方式切换循环模式；可在「功能」中自定义是否显示前置图标，开启后还可自定义菜单文本与前置图标
+- **原生右键菜单**：在任意歌曲、歌单、专辑或列表上点击右键 → 「播放方式锁定」→ 选择单曲循环或列表重复播放（可在「功能」中启用或关闭原生右键菜单）
+- **底部控制栏菜单**：在播放控制栏的循环按钮上点击右键 → 「播放方式锁定」→ 选择单曲循环或列表重复播放；左键点击循环按钮仍按 Spotify 原生方式切换循环模式；可在「功能」中自定义是否显示前置图标，开启后还可自定义菜单文本与前置图标
 - 菜单勾选标记表示对应锁定是否开启；每次切换都会显示 Spotify 原生通知
 
 > 卸载会通过 Spicetify `restore` 还原 Spotify 客户端，并移除 `%LOCALAPPDATA%\spicetify` 与 `%APPDATA%\spicetify`。如果此前还安装了其他 Spicetify 自定义内容，也会一并被清理，这与原 `uninstall-spicetify.bat` 的行为一致。
@@ -110,7 +110,7 @@ Spotify 客户端更新可能覆盖 Spicetify 注入的文件。重新打开软�
 
 **多套配置保存后如何恢复默认**
 
-在侧边栏「配置」页面保存、切换或删除配置；点击「一键还原」仅将当前生效的文本与图标恢复为默认值，不会删除配置列表中已保存的配置。
+在侧边栏「配置」页面保存、切换或删除配置；点击「一键还原」仅将当前生效的文本与图标恢复为默认值，不会删除配置列表中已保存的配置。点击「导出」可把当前配置与已保存的配置列表写入 JSON 文件；点击「导入」可从 JSON 文件恢复配置列表，同名配置会被覆盖，新配置会追加到列表。
 
 **Spotify 原生右键没有二级菜单**
 
@@ -144,7 +144,7 @@ Spotify 客户端更新可能覆盖 Spicetify 注入的文件。重新打开软�
 
 1. 检查本地缓存 `build\spicetify-2.46.7-windows-x64.zip`；若不存在则从 Spicetify 官方 GitHub Releases 下载并校验 SHA-256
 2. 分别发布 `BundleSpicetify=false`（简洁版）与 `BundleSpicetify=true`（离线完整版）的自包含单文件程序
-3. 使用 7-Zip 最高压缩率（LZMA2）在 `dist\` 生成 `SpotifyRepeatLock-v2.2.0-Lite.7z` 与 `SpotifyRepeatLock-v2.2.0-Offline-Full.7z`
+3. 使用 7-Zip 最高压缩率（LZMA2）在 `dist\` 生成 `SpotifyRepeatLock-v2.2.1-Lite.7z` 与 `SpotifyRepeatLock-v2.2.1-Offline-Full.7z`
 
 Spicetify 离线包来源为官方仓库发布页：<https://github.com/spicetify/cli/releases/tag/v2.46.7>，文件 SHA-256 为 `C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E`。
 

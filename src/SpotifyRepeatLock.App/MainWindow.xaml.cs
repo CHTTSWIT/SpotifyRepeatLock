@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -32,7 +33,7 @@ public partial class MainWindow : Window
         public bool Expanded { get; set; }
     }
 
-    private const string AppVersion = "v2.2.0";
+    private const string AppVersion = "v2.2.1";
     private static readonly string[] MenuControlKeys = { "controlTitle", "controlOne", "controlContext" };
     private static readonly string[] MenuNativeKeys = { "nativeTitle", "nativeOne", "nativeContext" };
     private readonly AppSettings _settings;
@@ -226,6 +227,9 @@ public partial class MainWindow : Window
         MenuProfilesDesc.Text = L.T("features.custom.profiles.desc");
         MenuProfileNameLabel.Text = L.T("features.custom.profile.nameLabel");
         MenuResetButton.Content = L.T("features.custom.reset");
+        MenuImportButton.Content = L.T("features.custom.import");
+        MenuExportButton.Content = L.T("features.custom.export");
+        MenuTransferStatus.Visibility = Visibility.Collapsed;
         MenuSaveProfileButton.Content = L.T("features.custom.save");
         MenuDeleteProfileButton.Content = L.T("features.custom.delete");
         MenuProfileNameHint.Text = L.T("features.custom.profile.placeholder");
@@ -682,6 +686,8 @@ private void SyncMenuCustomPanel()
         MenuDeleteProfileButton.IsEnabled = !_busy && isCustom;
         MenuSaveProfileButton.IsEnabled = !_busy;
         MenuResetButton.IsEnabled = !_busy;
+        MenuImportButton.IsEnabled = !_busy;
+        MenuExportButton.IsEnabled = !_busy;
     }
 
     private void UpdateProfileNameHint()
@@ -908,6 +914,107 @@ private void SyncMenuCustomPanel()
         RefreshAllMenuEditors();
         RebuildMenuProfileList();
         RefreshStatus();
+    }
+
+    private void MenuImportButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy || !_menuUiReady) return;
+        var dialog = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = L.T("features.custom.import.dialogTitle"),
+            Filter = L.T("features.custom.fileFilter"),
+            CheckFileExists = true,
+            Multiselect = false
+        };
+        if (dialog.ShowDialog(this) != true) return;
+        try
+        {
+            var info = new FileInfo(dialog.FileName);
+            if (!info.Exists || info.Length > 1024 * 1024)
+            {
+                ShowMenuTransferStatus(L.T("features.custom.import.tooLarge"), true);
+                return;
+            }
+            string json = File.ReadAllText(dialog.FileName, Encoding.UTF8);
+            string fallback = L.T("features.custom.importedName");
+            if (!MenuCatalog.TryParseProfilePackage(json, fallback, out var profiles, out var current))
+            {
+                ShowMenuTransferStatus(L.T("features.custom.import.invalid"), true);
+                return;
+            }
+            if (profiles.Count == 0 && current != null)
+            {
+                profiles.Add(new MenuProfile { Name = fallback, Config = current.Clone() });
+            }
+            int added = 0;
+            int updated = 0;
+            bool activeImported = false;
+            foreach (var profile in profiles)
+            {
+                string name = (profile.Name ?? "").Trim();
+                if (string.IsNullOrEmpty(name)) name = fallback;
+                var existing = _settings.MenuProfiles.FirstOrDefault(p => string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase));
+                if (existing != null)
+                {
+                    bool wasActive = !string.IsNullOrEmpty(_settings.ActiveMenuProfile) && string.Equals(existing.Name, _settings.ActiveMenuProfile, StringComparison.OrdinalIgnoreCase);
+                    existing.Name = name;
+                    existing.Config = profile.Config.Clone();
+                    updated++;
+                    if (wasActive)
+                    {
+                        _settings.ActiveMenuProfile = name;
+                        _settings.MenuCustom = existing.Config.Clone();
+                        activeImported = true;
+                    }
+                }
+                else
+                {
+                    _settings.MenuProfiles.Add(new MenuProfile { Name = name, Config = profile.Config.Clone() });
+                    added++;
+                }
+            }
+            SettingsStore.Save(_settings);
+            if (activeImported) RefreshAllMenuEditors();
+            RebuildMenuProfileList();
+            RefreshStatus();
+            ShowMenuTransferStatus(L.F("features.custom.import.success", added, updated), false);
+        }
+        catch (Exception ex)
+        {
+            ShowMenuTransferStatus(L.F("features.custom.import.failed", ex.Message), true);
+        }
+    }
+
+    private void MenuExportButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy || !_menuUiReady) return;
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            Title = L.T("features.custom.export.dialogTitle"),
+            Filter = L.T("features.custom.fileFilter"),
+            FileName = $"SpotifyRepeatLock-Profiles-{DateTime.Now:yyyyMMdd-HHmm}.json",
+            DefaultExt = ".json",
+            AddExtension = true,
+            OverwritePrompt = true
+        };
+        if (dialog.ShowDialog(this) != true) return;
+        try
+        {
+            string json = MenuCatalog.ExportProfilePackage(_settings.MenuProfiles, _settings.MenuCustom, L.Current);
+            File.WriteAllText(dialog.FileName, json, new UTF8Encoding(false));
+            ShowMenuTransferStatus(L.F("features.custom.export.success", Path.GetFileName(dialog.FileName)), false);
+        }
+        catch (Exception ex)
+        {
+            ShowMenuTransferStatus(L.F("features.custom.export.failed", ex.Message), true);
+        }
+    }
+
+    private void ShowMenuTransferStatus(string message, bool error)
+    {
+        MenuTransferStatus.Text = message;
+        MenuTransferStatus.Foreground = error ? _errorBrush : _greenBrush;
+        MenuTransferStatus.Visibility = Visibility.Visible;
     }
 
     private void MenuProfileNameBox_TextChanged(object sender, TextChangedEventArgs e)

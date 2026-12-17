@@ -19,7 +19,7 @@ public static class UpdateService
     private static HttpClient CreateHttpClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("SpotifyRepeatLock/2.2.0");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("SpotifyRepeatLock/2.2.1");
         client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
         return client;
     }

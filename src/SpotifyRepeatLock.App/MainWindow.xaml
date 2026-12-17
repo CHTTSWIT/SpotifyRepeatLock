@@ -747,7 +747,11 @@
                                             <TextBlock x:Name="MenuProfilesTitle" Foreground="{StaticResource TextPrimaryBrush}" FontSize="16" FontWeight="SemiBold"/>
                                             <TextBlock x:Name="MenuProfilesDesc" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,5,0,0"/>
                                         </StackPanel>
-                                        <Button x:Name="MenuResetButton" Grid.Column="1" Style="{StaticResource SmallSecondaryButton}" Height="34" Padding="14,0" FontSize="11.5" VerticalAlignment="Top" Click="MenuResetButton_Click"/>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                            <Button x:Name="MenuImportButton" Style="{StaticResource SmallSecondaryButton}" Height="34" Padding="14,0" FontSize="11.5" Click="MenuImportButton_Click"/>
+                                            <Button x:Name="MenuExportButton" Style="{StaticResource SmallSecondaryButton}" Height="34" Padding="14,0" FontSize="11.5" Margin="8,0,0,0" Click="MenuExportButton_Click"/>
+                                            <Button x:Name="MenuResetButton" Style="{StaticResource SmallSecondaryButton}" Height="34" Padding="14,0" FontSize="11.5" Margin="8,0,0,0" Click="MenuResetButton_Click"/>
+                                        </StackPanel>
                                     </Grid>
                                     <ListBox x:Name="MenuProfileList" Height="300" Margin="0,18,0,0" Style="{StaticResource DarkListBox}" ItemContainerStyle="{StaticResource DarkListBoxItem}" SelectionChanged="MenuProfileList_SelectionChanged"/>
                                     <TextBlock x:Name="MenuProfileNameLabel" Foreground="{StaticResource TextMutedBrush}" FontSize="10.5" FontWeight="Medium" Margin="0,16,0,0"/>
@@ -764,6 +768,7 @@
                                         <Button x:Name="MenuSaveProfileButton" Grid.Column="1" Style="{StaticResource SmallSecondaryButton}" Height="36" Padding="18,0" FontSize="11.5" Margin="10,0,0,0" Click="MenuSaveProfileButton_Click"/>
                                         <Button x:Name="MenuDeleteProfileButton" Grid.Column="2" Style="{StaticResource SmallSecondaryButton}" Foreground="#FF9A9A" Height="36" Padding="16,0" FontSize="11.5" Margin="8,0,0,0" Click="MenuDeleteProfileButton_Click"/>
                                     </Grid>
+                                    <TextBlock x:Name="MenuTransferStatus" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed"/>
                                 </StackPanel>
                             </Border>
                         </StackPanel>

@@ -14,12 +14,12 @@ public static class MenuCatalog
 {
     public static readonly MenuSlot[] Slots =
     {
-        new("controlTitle", "features.custom.row.title", "repeat", "循环模式", "重複播放模式", "Repeat mode"),
-        new("controlOne", "features.custom.row.one", "repeat-once", "单曲循环", "單首重複播放", "Repeat one"),
-        new("controlContext", "features.custom.row.context", "repeat", "循环播放", "重複播放", "Repeat"),
-        new("nativeTitle", "features.custom.row.title", "locked", "循环模式锁定", "重複播放模式鎖定", "Repeat mode lock"),
-        new("nativeOne", "features.custom.row.one", "repeat-once", "锁定单曲循环", "鎖定單首重複播放", "Lock repeat one"),
-        new("nativeContext", "features.custom.row.context", "repeat", "锁定循环播放", "鎖定重複播放", "Lock repeat")
+        new("controlTitle", "features.custom.row.title", "locked", "播放方式锁定", "播放方式鎖定", "Playback mode lock"),
+        new("controlOne", "features.custom.row.one", "repeat-once", "单曲循环", "單曲循環", "Repeat one"),
+        new("controlContext", "features.custom.row.context", "repeat", "列表重复播放", "列表重複播放", "Repeat list"),
+        new("nativeTitle", "features.custom.row.title", "locked", "播放方式锁定", "播放方式鎖定", "Playback mode lock"),
+        new("nativeOne", "features.custom.row.one", "repeat-once", "单曲循环", "單曲循環", "Repeat one"),
+        new("nativeContext", "features.custom.row.context", "repeat", "列表重复播放", "列表重複播放", "Repeat list")
     };
 
     public static readonly SpotifyIconOption[] Icons =
@@ -53,6 +53,7 @@ public static class MenuCatalog
     private static readonly Dictionary<string, SpotifyIconOption> IconMap = Icons.ToDictionary(i => i.Name, StringComparer.Ordinal);
     private static readonly Dictionary<string, Geometry> GeometryCache = new(StringComparer.Ordinal);
     private static readonly JsonSerializerOptions JsonOptions = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+    private static readonly JsonSerializerOptions ExportJsonOptions = new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
     public static string NormalizeLanguage(string? value)
     {
@@ -236,4 +237,133 @@ public static class MenuCatalog
         byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(json));
         return Convert.ToHexString(hash).ToLowerInvariant();
     }
+
+    public static string ExportProfilePackage(IEnumerable<MenuProfile>? profiles, MenuConfig? current, string? language)
+    {
+        string lang = NormalizeLanguage(language);
+        var package = new MenuProfilePackage
+        {
+            Format = "SpotifyRepeatLock.Profiles",
+            Version = 1,
+            Language = lang,
+            ExportedAt = DateTimeOffset.Now.ToString("o"),
+            Current = Resolve(current, lang),
+            Profiles = (profiles ?? Enumerable.Empty<MenuProfile>())
+                .Where(p => p != null && !string.IsNullOrWhiteSpace(p.Name))
+                .Select(p => new MenuProfile { Name = p.Name.Trim(), Config = Resolve(p.Config, lang) })
+                .ToList()
+        };
+        return JsonSerializer.Serialize(package, ExportJsonOptions);
+    }
+
+    public static bool TryParseProfilePackage(string? json, string fallbackName, out List<MenuProfile> profiles, out MenuConfig? current)
+    {
+        profiles = new List<MenuProfile>();
+        current = null;
+        if (string.IsNullOrWhiteSpace(json)) return false;
+        try
+        {
+            using var doc = JsonDocument.Parse(json);
+            var root = doc.RootElement;
+            if (root.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var element in root.EnumerateArray())
+                {
+                    if (element.ValueKind == JsonValueKind.Object) AddParsedProfile(element, fallbackName, profiles);
+                }
+            }
+            else if (root.ValueKind == JsonValueKind.Object)
+            {
+                JsonElement profilesElement;
+                if ((TryGetProperty(root, "Profiles", out profilesElement) || TryGetProperty(root, "MenuProfiles", out profilesElement)) && profilesElement.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (var element in profilesElement.EnumerateArray())
+                    {
+                        if (element.ValueKind == JsonValueKind.Object) AddParsedProfile(element, fallbackName, profiles);
+                    }
+                }
+                else if (HasConfigFields(root))
+                {
+                    current = ReadConfig(root);
+                }
+                else if (!TryGetProperty(root, "Current", out _) && !TryGetProperty(root, "MenuCustom", out _))
+                {
+                    return false;
+                }
+                JsonElement currentElement;
+                if ((TryGetProperty(root, "Current", out currentElement) || TryGetProperty(root, "MenuCustom", out currentElement)) && currentElement.ValueKind == JsonValueKind.Object)
+                {
+                    current = ReadConfig(currentElement);
+                }
+            }
+            else
+            {
+                return false;
+            }
+            return profiles.Count > 0 || current != null;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    private static void AddParsedProfile(JsonElement element, string fallbackName, List<MenuProfile> profiles)
+    {
+        string name = GetStringProperty(element, "Name").Trim();
+        JsonElement configElement = element;
+        if (TryGetProperty(element, "Config", out var nested) && nested.ValueKind == JsonValueKind.Object) configElement = nested;
+        if (configElement.ValueKind != JsonValueKind.Object || !HasConfigFields(configElement)) return;
+        if (string.IsNullOrEmpty(name)) name = fallbackName;
+        profiles.Add(new MenuProfile { Name = name, Config = ReadConfig(configElement) });
+    }
+
+    private static bool HasConfigFields(JsonElement element)
+    {
+        foreach (var slot in Slots)
+        {
+            if (TryGetProperty(element, slot.Key, out _) || TryGetProperty(element, slot.Key + "Icon", out _)) return true;
+        }
+        return false;
+    }
+
+    private static MenuConfig ReadConfig(JsonElement element)
+    {
+        var config = new MenuConfig();
+        foreach (var slot in Slots)
+        {
+            SetRawText(config, slot.Key, GetStringProperty(element, slot.Key));
+            SetRawIcon(config, slot.Key, GetStringProperty(element, slot.Key + "Icon"));
+        }
+        return config;
+    }
+
+    private static string GetStringProperty(JsonElement element, string name)
+    {
+        return TryGetProperty(element, name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() ?? "" : "";
+    }
+
+    private static bool TryGetProperty(JsonElement element, string name, out JsonElement value)
+    {
+        foreach (var property in element.EnumerateObject())
+        {
+            if (string.Equals(property.Name, name, StringComparison.OrdinalIgnoreCase))
+            {
+                value = property.Value;
+                return true;
+            }
+        }
+        value = default;
+        return false;
+    }
+}
+
+public sealed class MenuProfilePackage
+{
+    public string Format { get; set; } = "";
+    public int Version { get; set; }
+    public string Language { get; set; } = "";
+    public string ExportedAt { get; set; } = "";
+    public MenuConfig Current { get; set; } = new();
+    public List<MenuProfile> Profiles { get; set; } = new();
 }
