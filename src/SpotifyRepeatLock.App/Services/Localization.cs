@@ -288,6 +288,18 @@ public static class L
         Add("color.wheel.desc", "拖动圆盘选择色相与饱和度，再用明度滑块调整明暗。", "拖動圓盤選擇色相與飽和度，再用明度滑桿調整明暗。", "Drag the wheel to pick hue and saturation, then adjust brightness with the slider.");
         Add("color.wheel.brightness", "明度", "明度", "Brightness");
         Add("color.wheel.hint", "选好颜色后点击下方「应用颜色」应用到界面，或点击「保存颜色」存入已保存色板。", "選好顏色後點擊下方「套用顏色」套用到介面，或點擊「儲存顏色」存入已儲存色板。", "Pick a color, then click Apply color below to use it, or Save color to keep it in your saved palette.");
+        Add("color.picker.wheel", "轮盘", "輪盤", "Wheel");
+        Add("color.picker.classic", "自定义调色盘", "自訂調色盤", "Custom palette");
+        Add("color.classic.title", "自定义调色盘", "自訂調色盤", "Custom palette");
+        Add("color.classic.desc", "拖动色谱方块选择色调与饱和度，再用右侧竖条调整明度；也可以直接输入 HSV 或 RGB 数值。", "拖動色譜方塊選擇色調與飽和度，再用右側豎條調整明度；也可以直接輸入 HSV 或 RGB 數值。", "Drag the spectrum square to pick hue and saturation, then use the bar on the right for brightness; you can also type HSV or RGB values directly.");
+        Add("color.classic.hue", "色调", "色調", "Hue");
+        Add("color.classic.sat", "饱和度", "飽和度", "Sat");
+        Add("color.classic.val", "明度", "明度", "Val");
+        Add("color.classic.red", "红", "紅", "R");
+        Add("color.classic.green", "绿", "綠", "G");
+        Add("color.classic.blue", "蓝", "藍", "B");
+        Add("color.classic.preview", "当前选择", "目前選擇", "Current pick");
+        Add("color.classic.add", "添加到已保存颜色", "加入已儲存顏色", "Add to saved colors");
         Add("color.saved.title", "已保存的颜色", "已儲存的顏色", "Saved colors");
         Add("color.saved.desc", "点击色块立即应用；右键色块可将其移除。", "點擊色塊立即套用；右鍵色塊可將其移除。", "Click a swatch to apply it; right-click a swatch to remove it.");
         Add("color.saved.empty", "还没有保存的颜色。在「自定义颜色」中选好颜色后点击「保存颜色」即可收藏。", "還沒有儲存的顏色。在「自訂顏色」中選好顏色後點擊「儲存顏色」即可收藏。", "No saved colors yet. Pick a color under Custom color and click Save color.");

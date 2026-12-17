@@ -35,7 +35,7 @@ public partial class MainWindow : Window
         public bool Expanded { get; set; }
     }
 
-    private const string AppVersion = "v2.3.0-beta.2";
+    private const string AppVersion = "v2.3.0-beta.3";
     private static readonly string[] MenuControlKeys = { "controlTitle", "controlOne", "controlContext" };
     private static readonly string[] MenuNativeKeys = { "nativeTitle", "nativeOne", "nativeContext" };
     private readonly AppSettings _settings;
@@ -55,6 +55,7 @@ public partial class MainWindow : Window
     private bool _aboutExpanded;
     private bool _wheelSynced;
     private bool _wheelHooked;
+    private bool _classicSynced;
     private readonly MenuEditorGroup _controlEditor = null!;
     private readonly MenuEditorGroup _nativeEditor = null!;
     private readonly MenuEditorGroup[] _menuEditors = null!;
@@ -327,10 +328,21 @@ public partial class MainWindow : Window
         ColorApplyButton.Content = L.T("color.apply");
         ColorSaveButton.Content = L.T("color.save");
         ColorResetButton.Content = L.T("color.reset");
+        ColorModeWheel.Content = L.T("color.picker.wheel");
+        ColorModeClassic.Content = L.T("color.picker.classic");
         ColorWheelTitle.Text = L.T("color.wheel.title");
         ColorWheelDesc.Text = L.T("color.wheel.desc");
         ColorBrightnessLabel.Text = L.T("color.wheel.brightness");
         ColorWheelHint.Text = L.T("color.wheel.hint");
+        ClassicHueLabel.Text = L.T("color.classic.hue");
+        ClassicSatLabel.Text = L.T("color.classic.sat");
+        ClassicValLabel.Text = L.T("color.classic.val");
+        ClassicRedLabel.Text = L.T("color.classic.red");
+        ClassicGreenLabel.Text = L.T("color.classic.green");
+        ClassicBlueLabel.Text = L.T("color.classic.blue");
+        ClassicPreviewCaption.Text = L.T("color.classic.preview");
+        ClassicApplyButton.Content = L.T("color.apply");
+        ClassicAddButton.Content = L.T("color.classic.add");
         ColorSavedTitle.Text = L.T("color.saved.title");
         ColorSavedDesc.Text = L.T("color.saved.desc");
         ColorSavedEmpty.Text = L.T("color.saved.empty");
@@ -1657,7 +1669,10 @@ private void SyncMenuCustomPanel()
         AnimTransZoom.IsChecked = _settings.PageTransition == "zoom";
         AnimTransNone.IsChecked = _settings.PageTransition == "none";
         StartupAnimationToggle.IsChecked = _settings.StartupAnimation;
+        ColorModeWheel.IsChecked = _settings.ColorPickerMode != "classic";
+        ColorModeClassic.IsChecked = _settings.ColorPickerMode == "classic";
         _suppressEvents = prev;
+        ApplyColorPickerMode(_settings.ColorPickerMode, false);
         AnimationToggleState.Text = L.T(_settings.AnimationsEnabled ? "state.onSentence" : "state.offSentence");
         AnimationStartupState.Text = L.T(_settings.StartupAnimation ? "state.onSentence" : "state.offSentence");
         ThemePreviewMode.Text = L.T(ThemeService.IsLight ? "theme.mode.light" : "theme.mode.dark");
@@ -1698,7 +1713,7 @@ private void SyncMenuCustomPanel()
             ColorHexBox.Text = hex;
             _suppressEvents = prev;
         }
-        SyncWheelFromHex(hex);
+        SyncPickersFromHex(hex);
         UpdateThemeSelection();
     }
 
@@ -1715,7 +1730,7 @@ private void SyncMenuCustomPanel()
         string? normalized = ThemeService.NormalizeHex(ColorHexBox.Text);
         if (normalized == null) return;
         UpdatePreviewVisual(normalized);
-        SyncWheelFromHex(normalized);
+        SyncPickersFromHex(normalized);
     }
 
     private static string ColorToHex(Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
@@ -1743,11 +1758,197 @@ private void SyncMenuCustomPanel()
     {
         if (_wheelSynced || Wheel == null || ColorHexBox == null) return;
         string hex = ColorToHex(Wheel.SelectedColor);
+        SetHexBoxSilently(hex);
+        UpdatePreviewVisual(hex);
+        SyncClassicFromHex(hex);
+    }
+
+    private void SetHexBoxSilently(string hex)
+    {
+        if (ColorHexBox == null) return;
         bool prev = _suppressEvents;
         _suppressEvents = true;
         ColorHexBox.Text = hex;
         _suppressEvents = prev;
+    }
+
+    private void SyncPickersFromHex(string hex)
+    {
+        SyncWheelFromHex(hex);
+        SyncClassicFromHex(hex);
+    }
+
+    private void ApplyColorPickerMode(string mode, bool animate)
+    {
+        if (ColorWheelTitle == null || WheelPickerPanel == null || ClassicPickerPanel == null) return;
+        bool classic = mode == "classic";
+        ColorWheelTitle.Text = L.T(classic ? "color.classic.title" : "color.wheel.title");
+        ColorWheelDesc.Text = L.T(classic ? "color.classic.desc" : "color.wheel.desc");
+        FrameworkElement show = classic ? ClassicPickerPanel : WheelPickerPanel;
+        FrameworkElement hide = classic ? WheelPickerPanel : ClassicPickerPanel;
+        hide.Visibility = Visibility.Collapsed;
+        if (show.Visibility != Visibility.Visible)
+        {
+            show.Visibility = Visibility.Visible;
+            if (animate && _settings.AnimationsEnabled && IsLoaded)
+            {
+                show.BeginAnimation(OpacityProperty, null);
+                var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+                show.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(AnimDurationMs(200))) { EasingFunction = ease });
+            }
+            else
+            {
+                show.BeginAnimation(OpacityProperty, null);
+                show.Opacity = 1;
+            }
+        }
+    }
+
+    private void ColorPickerMode_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents || !IsLoaded || sender is not RadioButton button || button.Tag is not string mode) return;
+        if (mode is not ("wheel" or "classic")) return;
+        if (_settings.ColorPickerMode == mode) return;
+        _settings.ColorPickerMode = mode;
+        SettingsStore.Save(_settings);
+        ApplyColorPickerMode(mode, true);
+        string hex = ThemeService.NormalizeHex(ColorHexBox.Text) ?? ThemeService.CurrentAccentHex;
+        SyncPickersFromHex(hex);
+    }
+
+    private void SyncClassicFromHex(string hex)
+    {
+        if (Spectrum == null) return;
+        Color color = ThemeService.Parse(hex);
+        bool prev = _classicSynced;
+        _classicSynced = true;
+        try
+        {
+            Spectrum.SetColor(color);
+            FillClassicFields(color, null);
+            UpdateClassicPreview(hex, color);
+        }
+        finally
+        {
+            _classicSynced = prev;
+        }
+    }
+
+    private void SetClassicBox(TextBox? box, string text, TextBox? skip)
+    {
+        if (box == null || ReferenceEquals(box, skip)) return;
+        if (!string.Equals(box.Text, text, StringComparison.Ordinal)) box.Text = text;
+    }
+
+    private void FillClassicFields(Color color, TextBox? skip)
+    {
+        ColorWheel.RgbToHsv(color, out double h, out double s, out double v);
+        int hue = (int)Math.Round(h) % 360;
+        int sat = (int)Math.Round(s * 100);
+        int val = (int)Math.Round(v * 100);
+        SetClassicBox(ClassicHueBox, hue.ToString(), skip);
+        SetClassicBox(ClassicSatBox, sat.ToString(), skip);
+        SetClassicBox(ClassicValBox, val.ToString(), skip);
+        SetClassicBox(ClassicRedBox, color.R.ToString(), skip);
+        SetClassicBox(ClassicGreenBox, color.G.ToString(), skip);
+        SetClassicBox(ClassicBlueBox, color.B.ToString(), skip);
+    }
+
+    private void UpdateClassicPreview(string hex, Color color)
+    {
+        if (ClassicPreviewSwatch == null) return;
+        ClassicPreviewSwatch.Background = new SolidColorBrush(color);
+        ClassicPreviewHex.Text = hex;
+        var preset = AccentPresets.Find(hex);
+        ClassicPreviewName.Text = string.Equals(preset.Hex, hex, StringComparison.OrdinalIgnoreCase) ? L.T(preset.NameKey) : L.T("color.customName");
+    }
+
+    private void Spectrum_ColorChanged(object? sender, EventArgs e)
+    {
+        if (_classicSynced || Spectrum == null || ColorHexBox == null) return;
+        Color color = Spectrum.SelectedColor;
+        string hex = ColorToHex(color);
+        bool prev = _classicSynced;
+        _classicSynced = true;
+        try
+        {
+            FillClassicFields(color, null);
+        }
+        finally
+        {
+            _classicSynced = prev;
+        }
+        SetHexBoxSilently(hex);
         UpdatePreviewVisual(hex);
+        UpdateClassicPreview(hex, color);
+    }
+
+    private static bool TryReadNumericBox(TextBox? box, int min, int max, out int value)
+    {
+        value = 0;
+        if (box == null) return false;
+        return int.TryParse(box.Text.Trim(), out value) && value >= min && value <= max;
+    }
+
+    private void ClassicHsvBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (_classicSynced || Spectrum == null || !IsLoaded) return;
+        if (!TryReadNumericBox(ClassicHueBox, 0, 360, out int h)) return;
+        if (!TryReadNumericBox(ClassicSatBox, 0, 100, out int s)) return;
+        if (!TryReadNumericBox(ClassicValBox, 0, 100, out int v)) return;
+        Color color = ColorWheel.FromHsv(h, s / 100.0, v / 100.0);
+        string hex = ColorToHex(color);
+        bool prev = _classicSynced;
+        _classicSynced = true;
+        try
+        {
+            Spectrum.SetHsv(h, s / 100.0, v / 100.0);
+            FillClassicFields(color, sender as TextBox);
+            SetHexBoxSilently(hex);
+            UpdatePreviewVisual(hex);
+            UpdateClassicPreview(hex, color);
+        }
+        finally
+        {
+            _classicSynced = prev;
+        }
+    }
+
+    private void ClassicRgbBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (_classicSynced || Spectrum == null || !IsLoaded) return;
+        if (!TryReadNumericBox(ClassicRedBox, 0, 255, out int r)) return;
+        if (!TryReadNumericBox(ClassicGreenBox, 0, 255, out int g)) return;
+        if (!TryReadNumericBox(ClassicBlueBox, 0, 255, out int b)) return;
+        Color color = Color.FromRgb((byte)r, (byte)g, (byte)b);
+        string hex = ColorToHex(color);
+        bool prev = _classicSynced;
+        _classicSynced = true;
+        try
+        {
+            Spectrum.SetColor(color);
+            FillClassicFields(color, sender as TextBox);
+            SetHexBoxSilently(hex);
+            UpdatePreviewVisual(hex);
+            UpdateClassicPreview(hex, color);
+        }
+        finally
+        {
+            _classicSynced = prev;
+        }
+    }
+
+    private void ClassicBox_LostFocus(object sender, RoutedEventArgs e)
+    {
+        if (Spectrum == null) return;
+        SyncClassicFromHex(ColorToHex(Spectrum.SelectedColor));
+    }
+
+    private void ClassicBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter) return;
+        ClassicBox_LostFocus(sender, e);
+        e.Handled = true;
     }
 
     private void BrightnessSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
@@ -1814,7 +2015,13 @@ private void SyncMenuCustomPanel()
         }
     }
 
-    private void ColorSaveButton_Click(object sender, RoutedEventArgs e)
+    private void ColorSaveButton_Click(object sender, RoutedEventArgs e) => SaveCurrentColorToSaved();
+
+    private void ClassicAddColor_Click(object sender, RoutedEventArgs e) => SaveCurrentColorToSaved();
+
+    private void ClassicApplyButton_Click(object sender, RoutedEventArgs e) => ApplyColorFromInput();
+
+    private void SaveCurrentColorToSaved()
     {
         string? normalized = ThemeService.NormalizeHex(ColorHexBox.Text);
         if (normalized == null)

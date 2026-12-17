@@ -969,27 +969,95 @@
                             </Border>
 
                             <Border Style="{StaticResource CardBorder}" Padding="20,18" Margin="0,12,0,0">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <controls:ColorWheel x:Name="Wheel" Margin="2,2,26,2" VerticalAlignment="Center"/>
-                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <TextBlock x:Name="ColorWheelTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
-                                        <TextBlock x:Name="ColorWheelDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
-                                        <Grid Margin="0,18,0,0">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock x:Name="ColorBrightnessLabel" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="ColorBrightnessValue" Grid.Column="1" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" FontWeight="SemiBold" FontFamily="Consolas, Microsoft YaHei UI" VerticalAlignment="Center"/>
-                                        </Grid>
-                                        <Slider x:Name="BrightnessSlider" Style="{StaticResource ModernSlider}" Minimum="0" Maximum="100" Value="100" SmallChange="1" LargeChange="10" Margin="0,7,0,0" ValueChanged="BrightnessSlider_ValueChanged"/>
-                                        <TextBlock x:Name="ColorWheelHint" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,10,0,0"/>
-                                    </StackPanel>
-                                </Grid>
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,18,0">
+                                            <TextBlock x:Name="ColorWheelTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
+                                            <TextBlock x:Name="ColorWheelDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                            <RadioButton x:Name="ColorModeWheel" GroupName="ColorPickerMode" Style="{StaticResource LangSegment}" Tag="wheel" Checked="ColorPickerMode_Checked" Margin="0,0,6,0"/>
+                                            <RadioButton x:Name="ColorModeClassic" GroupName="ColorPickerMode" Style="{StaticResource LangSegment}" Tag="classic" Checked="ColorPickerMode_Checked"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid x:Name="WheelPickerPanel" Margin="0,14,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <controls:ColorWheel x:Name="Wheel" Margin="2,2,26,2" VerticalAlignment="Center"/>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock x:Name="ColorBrightnessLabel" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="ColorBrightnessValue" Grid.Column="1" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" FontWeight="SemiBold" FontFamily="Consolas, Microsoft YaHei UI" VerticalAlignment="Center"/>
+                                            </Grid>
+                                            <Slider x:Name="BrightnessSlider" Style="{StaticResource ModernSlider}" Minimum="0" Maximum="100" Value="100" SmallChange="1" LargeChange="10" Margin="0,7,0,0" ValueChanged="BrightnessSlider_ValueChanged"/>
+                                            <TextBlock x:Name="ColorWheelHint" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid x:Name="ClassicPickerPanel" Visibility="Collapsed" Margin="0,14,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <controls:ColorSpectrum x:Name="Spectrum" VerticalAlignment="Top" ColorChanged="Spectrum_ColorChanged"/>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="20,0,0,0" VerticalAlignment="Top">
+                                            <StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                                                    <TextBlock x:Name="ClassicHueLabel" Width="40" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                    <TextBox x:Name="ClassicHueBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicHsvBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                                                    <TextBlock x:Name="ClassicSatLabel" Width="40" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                    <TextBox x:Name="ClassicSatBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicHsvBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock x:Name="ClassicValLabel" Width="40" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                    <TextBox x:Name="ClassicValBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicHsvBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <StackPanel Margin="12,0,0,0">
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                                                    <TextBlock x:Name="ClassicRedLabel" Width="22" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                    <TextBox x:Name="ClassicRedBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicRgbBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                                                    <TextBlock x:Name="ClassicGreenLabel" Width="22" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                    <TextBox x:Name="ClassicGreenBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicRgbBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock x:Name="ClassicBlueLabel" Width="22" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                    <TextBox x:Name="ClassicBlueBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicRgbBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Margin="20,0,0,0" VerticalAlignment="Top">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border x:Name="ClassicPreviewSwatch" Width="52" Height="52" CornerRadius="14" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" Background="{DynamicResource AccentBrush}"/>
+                                                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock x:Name="ClassicPreviewCaption" Foreground="{DynamicResource TextMutedBrush}" FontSize="10.5" FontWeight="Medium"/>
+                                                    <TextBlock x:Name="ClassicPreviewHex" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="17" FontWeight="SemiBold" FontFamily="Consolas, Microsoft YaHei UI" Margin="0,2,0,0"/>
+                                                    <TextBlock x:Name="ClassicPreviewName" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,2,0,0"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                                <Button x:Name="ClassicApplyButton" Style="{StaticResource PrimaryButton}" Height="34" Padding="14,0" Click="ClassicApplyButton_Click"/>
+                                                <Button x:Name="ClassicAddButton" Style="{StaticResource SecondaryButton}" Height="34" Padding="14,0" Margin="8,0,0,0" Click="ClassicAddColor_Click"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
                             </Border>
 
                             <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,12,0,0">

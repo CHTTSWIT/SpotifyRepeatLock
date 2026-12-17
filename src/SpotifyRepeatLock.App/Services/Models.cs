@@ -20,6 +20,7 @@ public sealed class AppSettings
     public string AnimationSpeed { get; set; } = "normal";
     public string PageTransition { get; set; } = "slide";
     public bool StartupAnimation { get; set; } = true;
+    public string ColorPickerMode { get; set; } = "wheel";
     public List<string> SavedColors { get; set; } = new();
 }
 
@@ -91,6 +92,7 @@ public static class SettingsStore
                     data.AccentColor = ThemeService.NormalizeHex(data.AccentColor) ?? "";
                     if (data.AnimationSpeed is not ("slow" or "normal" or "fast")) data.AnimationSpeed = "normal";
                     if (data.PageTransition is not ("slide" or "fade" or "zoom" or "none")) data.PageTransition = "slide";
+                    if (data.ColorPickerMode is not ("wheel" or "classic")) data.ColorPickerMode = "wheel";
                     data.SavedColors = (data.SavedColors ?? new List<string>())
                         .Select(ThemeService.NormalizeHex)
                         .Where(c => c != null)
