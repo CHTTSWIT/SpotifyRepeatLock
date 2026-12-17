@@ -10,6 +10,55 @@ public sealed class AppSettings
     public bool EnableControlIcons { get; set; }
     public bool EnableNativeMenu { get; set; } = true;
     public string SpotifyPath { get; set; } = "";
+    public MenuConfig MenuCustom { get; set; } = new();
+    public List<MenuProfile> MenuProfiles { get; set; } = new();
+    public string ActiveMenuProfile { get; set; } = "";
+}
+
+public sealed class MenuConfig
+{
+    public string ControlTitle { get; set; } = "";
+    public string ControlTitleIcon { get; set; } = "";
+    public string ControlOne { get; set; } = "";
+    public string ControlOneIcon { get; set; } = "";
+    public string ControlContext { get; set; } = "";
+    public string ControlContextIcon { get; set; } = "";
+    public string NativeTitle { get; set; } = "";
+    public string NativeTitleIcon { get; set; } = "";
+    public string NativeOne { get; set; } = "";
+    public string NativeOneIcon { get; set; } = "";
+    public string NativeContext { get; set; } = "";
+    public string NativeContextIcon { get; set; } = "";
+
+    public MenuConfig Clone()
+    {
+        return new MenuConfig
+        {
+            ControlTitle = ControlTitle,
+            ControlTitleIcon = ControlTitleIcon,
+            ControlOne = ControlOne,
+            ControlOneIcon = ControlOneIcon,
+            ControlContext = ControlContext,
+            ControlContextIcon = ControlContextIcon,
+            NativeTitle = NativeTitle,
+            NativeTitleIcon = NativeTitleIcon,
+            NativeOne = NativeOne,
+            NativeOneIcon = NativeOneIcon,
+            NativeContext = NativeContext,
+            NativeContextIcon = NativeContextIcon
+        };
+    }
+}
+
+public sealed class MenuProfile
+{
+    public string Name { get; set; } = "";
+    public MenuConfig Config { get; set; } = new();
+
+    public MenuProfile Clone()
+    {
+        return new MenuProfile { Name = Name, Config = Config.Clone() };
+    }
 }
 
 public static class SettingsStore
@@ -25,6 +74,11 @@ public static class SettingsStore
                 if (data != null)
                 {
                     if (data.Language != "SZH" && data.Language != "TZH" && data.Language != "EN") data.Language = "";
+                    data.MenuCustom ??= new MenuConfig();
+                    data.MenuProfiles ??= new List<MenuProfile>();
+                    data.MenuProfiles = data.MenuProfiles.Where(p => p != null && !string.IsNullOrWhiteSpace(p.Name)).ToList();
+                    foreach (var profile in data.MenuProfiles) profile.Config ??= new MenuConfig();
+                    data.ActiveMenuProfile ??= "";
                     return data;
                 }
             }
@@ -103,5 +157,6 @@ public sealed class StatusInfo
     public bool? InstalledControlMenu { get; set; }
     public bool? InstalledControlIcons { get; set; }
     public bool? InstalledNativeMenu { get; set; }
+    public string InstalledCustomHash { get; set; } = "";
     public bool CanUninstall { get; set; }
 }

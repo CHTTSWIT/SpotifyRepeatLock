@@ -14,6 +14,8 @@
   var CONTROL_MENU_ENABLED = "__SRL_CONTROL_MENU__";
   var CONTROL_ICONS_ENABLED = "__SRL_CONTROL_ICONS__";
   var NATIVE_MENU_ENABLED = "__SRL_NATIVE_MENU__";
+  var CUSTOM_CONFIG_B64 = "__SRL_CUSTOM_CONFIG_B64__";
+  var CUSTOM_CONFIG_HASH = "__SRL_CUSTOM_HASH__";
   var STRINGS = {
     SZH: {
       menuTitle: "循环模式锁定",
@@ -57,6 +59,23 @@
   };
   var LANG = resolveLang();
   var T = STRINGS[LANG] || STRINGS.SZH;
+  var CUSTOM_MENU = decodeCustomConfig();
+  var LABELS = {
+    controlTitle: customLabel("controlTitle", T.controlTitle),
+    controlOne: customLabel("controlOne", T.controlOne),
+    controlContext: customLabel("controlContext", T.controlContext),
+    nativeTitle: customLabel("nativeTitle", T.menuTitle),
+    nativeOne: customLabel("nativeOne", T.lockOne),
+    nativeContext: customLabel("nativeContext", T.lockContext)
+  };
+  var ICONS = {
+    controlTitle: customIcon("controlTitleIcon", "repeat"),
+    controlOne: customIcon("controlOneIcon", "repeat-once"),
+    controlContext: customIcon("controlContextIcon", "repeat"),
+    nativeTitle: customIcon("nativeTitleIcon", "locked"),
+    nativeOne: customIcon("nativeOneIcon", "repeat-once"),
+    nativeContext: customIcon("nativeContextIcon", "repeat")
+  };
   var CONTROL_MENU_ON = CONTROL_MENU_ENABLED !== "false";
   var CONTROL_ICONS_ON = CONTROL_ICONS_ENABLED === "true";
   var NATIVE_MENU_ON = NATIVE_MENU_ENABLED !== "false";
@@ -94,6 +113,41 @@
       if (loc.indexOf("zh") === 0) return "TZH";
     } catch (e) { }
     return "EN";
+  }
+
+  function decodeCustomConfig() {
+    var b64 = String(CUSTOM_CONFIG_B64 || "");
+    if (!b64 || b64.indexOf("__SRL_") === 0) return {};
+    try {
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var text = new TextDecoder("utf-8").decode(bytes);
+      var parsed = JSON.parse(text);
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (e) {
+      try {
+        var fallback = JSON.parse(decodeURIComponent(escape(atob(b64))));
+        return fallback && typeof fallback === "object" ? fallback : {};
+      } catch (e2) {
+        return {};
+      }
+    }
+  }
+
+  function customLabel(key, fallback) {
+    var v = CUSTOM_MENU && CUSTOM_MENU[key];
+    return typeof v === "string" && v.trim().length > 0 ? v : fallback;
+  }
+
+  function customIcon(key, fallback) {
+    var v = CUSTOM_MENU && CUSTOM_MENU[key];
+    return typeof v === "string" && v.length > 0 ? v : fallback;
+  }
+
+  function safeIcon(name, fallback) {
+    if (typeof name === "string" && name && window.Spicetify && Spicetify.SVGIcons && Spicetify.SVGIcons[name]) return name;
+    return fallback;
   }
 
   function playerReady() {
@@ -361,8 +415,8 @@
     bottomRootRow.setAttribute("aria-expanded", "true");
     var rootRect = bottomMenuEl.getBoundingClientRect();
     var subRect = bottomSubEl.getBoundingClientRect();
-    var subW = subRect.width || 180;
-    var subH = subRect.height || 80;
+    var subW = Math.round(subRect.width) || 180;
+    var subH = Math.round(subRect.height) || 80;
     var left = Math.round(rootRect.right + 3);
     if (left + subW > window.innerWidth - 8) left = Math.round(rootRect.left - subW - 3);
     if (left < 8) left = 8;
@@ -391,26 +445,29 @@
     bottomMenuEl = document.createElement("div");
     bottomMenuEl.id = "repeat-lock-control-menu";
     bottomMenuEl.setAttribute("role", "menu");
-    bottomMenuEl.setAttribute("aria-label", T.controlTitle);
-    bottomMenuEl.style.width = "208px";
-    bottomRootRow = createControlRow(T.controlTitle, "submenu", "repeat");
+    bottomMenuEl.setAttribute("aria-label", LABELS.controlTitle);
+    bottomMenuEl.style.width = "max-content";
+    bottomMenuEl.style.minWidth = "208px";
+    bottomRootRow = createControlRow(LABELS.controlTitle, "submenu", safeIcon(ICONS.controlTitle, "repeat"));
     bottomMenuEl.appendChild(bottomRootRow);
     bottomSubEl = document.createElement("div");
     bottomSubEl.id = "repeat-lock-control-submenu";
     bottomSubEl.setAttribute("role", "menu");
     bottomSubEl.setAttribute("aria-label", T.controlSubLabel);
-    bottomSubEl.style.width = "180px";
+    bottomSubEl.style.width = "max-content";
+    bottomSubEl.style.minWidth = "180px";
     bottomSubEl.style.display = "none";
-    bottomOneRow = createControlRow(T.controlOne, "one", "repeat-once");
-    bottomContextRow = createControlRow(T.controlContext, "context", "repeat");
+    bottomOneRow = createControlRow(LABELS.controlOne, "one", safeIcon(ICONS.controlOne, "repeat-once"));
+    bottomContextRow = createControlRow(LABELS.controlContext, "context", safeIcon(ICONS.controlContext, "repeat"));
     bottomSubEl.appendChild(bottomOneRow);
     bottomSubEl.appendChild(bottomContextRow);
     document.body.appendChild(bottomMenuEl);
     document.body.appendChild(bottomSubEl);
     updateControlChecks();
     var rect = anchor.getBoundingClientRect();
-    var menuW = 208;
-    var menuH = bottomMenuEl.getBoundingClientRect().height || 48;
+    var menuRect = bottomMenuEl.getBoundingClientRect();
+    var menuW = Math.round(menuRect.width) || 208;
+    var menuH = Math.round(menuRect.height) || 48;
     var left = Math.round(rect.left + rect.width / 2 - menuW / 2);
     if (left < 8) left = 8;
     if (left + menuW > window.innerWidth - 8) left = window.innerWidth - menuW - 8;
@@ -520,11 +577,12 @@
   function registerMenu() {
     if (!window.Spicetify || !Spicetify.ContextMenu || !Spicetify.ContextMenu.SubMenu || !Spicetify.ContextMenu.Item) return;
     try {
-      itemOne = new Spicetify.ContextMenu.Item(T.lockOne, toggleOne, function () { return true; }, "repeat-once");
-      itemContext = new Spicetify.ContextMenu.Item(T.lockContext, toggleContext, function () { return true; }, "repeat");
+      itemOne = new Spicetify.ContextMenu.Item(LABELS.nativeOne, toggleOne, function () { return true; }, safeIcon(ICONS.nativeOne, "repeat-once"));
+      itemContext = new Spicetify.ContextMenu.Item(LABELS.nativeContext, toggleContext, function () { return true; }, safeIcon(ICONS.nativeContext, "repeat"));
       updateMenu();
-      var sub = new Spicetify.ContextMenu.SubMenu(T.menuTitle, [itemOne, itemContext], function () { return true; }, false, "locked");
-      try { sub.leadingIcon = "locked"; } catch (e) { }
+      var nativeTitleIcon = safeIcon(ICONS.nativeTitle, "locked");
+      var sub = new Spicetify.ContextMenu.SubMenu(LABELS.nativeTitle, [itemOne, itemContext], function () { return true; }, false, nativeTitleIcon);
+      try { sub.leadingIcon = nativeTitleIcon; } catch (e) { }
       sub.register();
     } catch (e2) { }
   }

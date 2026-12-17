@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -8,12 +8,33 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
 using SpotifyRepeatLock.Services;
+using WpfPath = System.Windows.Shapes.Path;
 
 namespace SpotifyRepeatLock;
 
 public partial class MainWindow : Window
 {
-    private const string AppVersion = "v2.1.2";
+    private sealed class MenuEditorGroup
+    {
+        public string Mode { get; init; } = "";
+        public string[] Keys { get; init; } = Array.Empty<string>();
+        public Border Panel { get; init; } = null!;
+        public Button ExpandButton { get; init; } = null!;
+        public StackPanel Body { get; init; } = null!;
+        public TextBox[] TextBoxes { get; init; } = Array.Empty<TextBox>();
+        public Button[] IconButtons { get; init; } = Array.Empty<Button>();
+        public WpfPath[] IconPaths { get; init; } = Array.Empty<WpfPath>();
+        public TextBlock[] IconLabels { get; init; } = Array.Empty<TextBlock>();
+        public TextBlock[] RowLabels { get; init; } = Array.Empty<TextBlock>();
+        public WpfPath[] PreviewIcons { get; init; } = Array.Empty<WpfPath>();
+        public TextBlock[] PreviewTexts { get; init; } = Array.Empty<TextBlock>();
+        public TextBlock PreviewTargetText { get; init; } = null!;
+        public bool Expanded { get; set; }
+    }
+
+    private const string AppVersion = "v2.2.0";
+    private static readonly string[] MenuControlKeys = { "controlTitle", "controlOne", "controlContext" };
+    private static readonly string[] MenuNativeKeys = { "nativeTitle", "nativeOne", "nativeContext" };
     private readonly AppSettings _settings;
     private readonly DispatcherTimer _busyTimer;
     private readonly SolidColorBrush _greenBrush = new(Color.FromRgb(30, 215, 96));
@@ -22,8 +43,15 @@ public partial class MainWindow : Window
     private readonly SolidColorBrush _mutedBrush = new(Color.FromRgb(78, 90, 104));
     private readonly SolidColorBrush _errorBrush = new(Color.FromRgb(255, 123, 123));
     private readonly SolidColorBrush _secondaryBrush = new(Color.FromRgb(154, 166, 178));
+    private readonly MenuEditorGroup _controlEditor = null!;
+    private readonly MenuEditorGroup _nativeEditor = null!;
+    private readonly MenuEditorGroup[] _menuEditors = null!;
     private StatusInfo _status = new();
     private string _selectedOnboardLang = "";
+    private bool _menuUiReady;
+    private bool _suppressMenuEvents;
+    private int _iconPickerGroup;
+    private int _iconPickerRow;
     private bool _suppressEvents;
     private bool _busy;
     private bool _checkingUpdate;
@@ -50,6 +78,40 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        _controlEditor = new MenuEditorGroup
+        {
+            Mode = "control",
+            Keys = MenuControlKeys,
+            Panel = ControlCustomPanel,
+            ExpandButton = ControlCustomExpandButton,
+            Body = ControlCustomBody,
+            TextBoxes = new[] { ControlTextTitle, ControlTextOne, ControlTextContext },
+            IconButtons = new[] { ControlIconButtonTitle, ControlIconButtonOne, ControlIconButtonContext },
+            IconPaths = new[] { ControlIconPathTitle, ControlIconPathOne, ControlIconPathContext },
+            IconLabels = new[] { ControlIconLabelTitle, ControlIconLabelOne, ControlIconLabelContext },
+            RowLabels = new[] { ControlRowTitleLabel, ControlRowOneLabel, ControlRowContextLabel },
+            PreviewIcons = new[] { ControlPreviewRootIcon, ControlPreviewOneIcon, ControlPreviewContextIcon },
+            PreviewTexts = new[] { ControlPreviewRootText, ControlPreviewOneText, ControlPreviewContextText },
+            PreviewTargetText = ControlPreviewTargetText
+        };
+        _nativeEditor = new MenuEditorGroup
+        {
+            Mode = "native",
+            Keys = MenuNativeKeys,
+            Panel = NativeCustomPanel,
+            ExpandButton = NativeCustomExpandButton,
+            Body = NativeCustomBody,
+            TextBoxes = new[] { NativeTextTitle, NativeTextOne, NativeTextContext },
+            IconButtons = new[] { NativeIconButtonTitle, NativeIconButtonOne, NativeIconButtonContext },
+            IconPaths = new[] { NativeIconPathTitle, NativeIconPathOne, NativeIconPathContext },
+            IconLabels = new[] { NativeIconLabelTitle, NativeIconLabelOne, NativeIconLabelContext },
+            RowLabels = new[] { NativeRowTitleLabel, NativeRowOneLabel, NativeRowContextLabel },
+            PreviewIcons = new[] { NativePreviewRootIcon, NativePreviewOneIcon, NativePreviewContextIcon },
+            PreviewTexts = new[] { NativePreviewRootText, NativePreviewOneText, NativePreviewContextText },
+            PreviewTargetText = NativePreviewTargetText
+        };
+        _menuEditors = new[] { _controlEditor, _nativeEditor };
+        _menuUiReady = true;
         _settings = SettingsStore.Load();
         SpotifyLocator.ApplyCached(_settings.SpotifyPath);
         L.Current = string.IsNullOrEmpty(_settings.Language) ? "SZH" : _settings.Language;
@@ -126,6 +188,7 @@ public partial class MainWindow : Window
         BrandTagline.Text = L.T("brand.tagline");
         NavOverviewText.Text = L.T("nav.overview");
         NavFeaturesText.Text = L.T("nav.features");
+        NavConfigText.Text = L.T("nav.config");
         NavAboutText.Text = L.T("nav.about");
         SidebarEditionText.Text = L.T(editionKey);
         SidebarEditionDesc.Text = L.T(editionShortKey);
@@ -151,6 +214,22 @@ public partial class MainWindow : Window
         FeaturesControlDesc.Text = L.T("features.control.desc");
         FeaturesControlIconsTitle.Text = L.T("features.controlIcons.title");
         FeaturesControlIconsDesc.Text = L.T("features.controlIcons.desc");
+        ControlCustomTitle.Text = L.T("features.custom.control.title");
+        ControlCustomDesc.Text = L.T("features.custom.control.desc");
+        ControlPreviewTitle.Text = L.T("features.custom.preview.title");
+        NativeCustomTitle.Text = L.T("features.custom.native.title");
+        NativeCustomDesc.Text = L.T("features.custom.native.desc");
+        NativePreviewTitle.Text = L.T("features.custom.preview.title");
+        ConfigTitle.Text = L.T("features.configPage.title");
+        ConfigSubtitle.Text = L.T("features.configPage.subtitle");
+        MenuProfilesTitle.Text = L.T("features.custom.profiles.title");
+        MenuProfilesDesc.Text = L.T("features.custom.profiles.desc");
+        MenuProfileNameLabel.Text = L.T("features.custom.profile.nameLabel");
+        MenuResetButton.Content = L.T("features.custom.reset");
+        MenuSaveProfileButton.Content = L.T("features.custom.save");
+        MenuDeleteProfileButton.Content = L.T("features.custom.delete");
+        MenuProfileNameHint.Text = L.T("features.custom.profile.placeholder");
+        IconPickerTitle.Text = L.T("features.custom.picker.title");
         FeaturesNativeTitle.Text = L.T("features.native.title");
         FeaturesNativeDesc.Text = L.T("features.native.desc");
         LockOneTitle.Text = L.T("features.lockOne.title");
@@ -188,6 +267,7 @@ public partial class MainWindow : Window
         ControlIconsToggleState.Text = L.T(_settings.EnableControlIcons ? "state.onSentence" : "state.offSentence");
         NativeToggleState.Text = L.T(_settings.EnableNativeMenu ? "state.onSentence" : "state.offSentence");
         UpdateActionTexts();
+        SyncMenuCustomPanel();
     }
 
     private void RefreshStatus()
@@ -240,7 +320,8 @@ public partial class MainWindow : Window
         string currentIcons = L.T(_settings.EnableControlIcons ? "state.onSentence" : "state.offSentence");
         string currentNative = L.T(_settings.EnableNativeMenu ? "state.onSentence" : "state.offSentence");
         string configSuffix;
-        bool pending = _status.ExtensionInstalled && (_status.InstalledLanguage != lang || _status.InstalledControlMenu != _settings.EnableControlMenu || _status.InstalledControlIcons != _settings.EnableControlIcons || _status.InstalledNativeMenu != _settings.EnableNativeMenu);
+        string currentCustomHash = MenuCatalog.PayloadHash(_settings.MenuCustom, lang);
+        bool pending = _status.ExtensionInstalled && (_status.InstalledLanguage != lang || _status.InstalledControlMenu != _settings.EnableControlMenu || _status.InstalledControlIcons != _settings.EnableControlIcons || _status.InstalledNativeMenu != _settings.EnableNativeMenu || !string.Equals(_status.InstalledCustomHash, currentCustomHash, StringComparison.OrdinalIgnoreCase));
         if (!_status.ExtensionInstalled)
         {
             configSuffix = L.T("status.config.notInstalled");
@@ -288,7 +369,11 @@ public partial class MainWindow : Window
         ControlToggle.IsEnabled = !_busy;
         ControlIconsToggle.IsEnabled = !_busy && _settings.EnableControlMenu;
         NativeToggle.IsEnabled = !_busy;
+        ControlCustomPanel.IsEnabled = !_busy;
+        NativeCustomPanel.IsEnabled = !_busy;
+        ConfigPage.IsEnabled = !_busy;
         AboutCheckUpdateButton.IsEnabled = !_busy && !_checkingUpdate;
+        UpdateProfileButtons();
     }
 
     private void SetBusy(bool busy)
@@ -325,13 +410,16 @@ public partial class MainWindow : Window
     {
         OverviewPage.Visibility = page == "overview" ? Visibility.Visible : Visibility.Collapsed;
         FeaturesPage.Visibility = page == "features" ? Visibility.Visible : Visibility.Collapsed;
+        ConfigPage.Visibility = page == "config" ? Visibility.Visible : Visibility.Collapsed;
         AboutPage.Visibility = page == "about" ? Visibility.Visible : Visibility.Collapsed;
         _suppressEvents = true;
         NavOverview.IsChecked = page == "overview";
         NavFeatures.IsChecked = page == "features";
+        NavConfig.IsChecked = page == "config";
         NavAbout.IsChecked = page == "about";
         _suppressEvents = false;
         PageScroll.ScrollToTop();
+        if (page == "config") RebuildMenuProfileList();
         if (page == "overview") RefreshStatus();
     }
 
@@ -390,6 +478,7 @@ public partial class MainWindow : Window
         _settings.EnableControlMenu = value;
         SettingsStore.Save(_settings);
         ControlToggleState.Text = L.T(value ? "state.onSentence" : "state.offSentence");
+        SyncMenuCustomPanel();
         RefreshStatus();
     }
 
@@ -401,6 +490,7 @@ public partial class MainWindow : Window
         _settings.EnableControlIcons = value;
         SettingsStore.Save(_settings);
         ControlIconsToggleState.Text = L.T(value ? "state.onSentence" : "state.offSentence");
+        SyncMenuCustomPanel();
         RefreshStatus();
     }
 
@@ -412,7 +502,426 @@ public partial class MainWindow : Window
         _settings.EnableNativeMenu = value;
         SettingsStore.Save(_settings);
         NativeToggleState.Text = L.T(value ? "state.onSentence" : "state.offSentence");
+        SyncMenuCustomPanel();
         RefreshStatus();
+    }
+
+private void SyncMenuCustomPanel()
+    {
+        if (!_menuUiReady) return;
+        bool showControl = _settings.EnableControlMenu && _settings.EnableControlIcons;
+        if (!showControl) _controlEditor.Expanded = false;
+        _controlEditor.Panel.Visibility = showControl ? Visibility.Visible : Visibility.Collapsed;
+        UpdateMenuEditorExpansion(_controlEditor);
+        if (showControl)
+        {
+            RefreshMenuEditor(_controlEditor);
+            UpdateMenuPreview(_controlEditor);
+        }
+        bool showNative = _settings.EnableNativeMenu;
+        if (!showNative) _nativeEditor.Expanded = false;
+        _nativeEditor.Panel.Visibility = showNative ? Visibility.Visible : Visibility.Collapsed;
+        UpdateMenuEditorExpansion(_nativeEditor);
+        if (showNative)
+        {
+            RefreshMenuEditor(_nativeEditor);
+            UpdateMenuPreview(_nativeEditor);
+        }
+        RebuildMenuProfileList();
+    }
+
+    private void UpdateMenuEditorExpansion(MenuEditorGroup group)
+    {
+        if (!_menuUiReady) return;
+        group.Body.Visibility = group.Expanded ? Visibility.Visible : Visibility.Collapsed;
+        group.ExpandButton.Content = L.T(group.Expanded ? "features.custom.collapse" : "features.custom.expand");
+    }
+
+    private void ToggleMenuEditor(MenuEditorGroup group)
+    {
+        if (_busy || !_menuUiReady) return;
+        group.Expanded = !group.Expanded;
+        UpdateMenuEditorExpansion(group);
+        if (!group.Expanded) return;
+        RefreshMenuEditor(group);
+        UpdateMenuPreview(group);
+    }
+
+    private void ControlCustomExpandButton_Click(object sender, RoutedEventArgs e)
+    {
+        ToggleMenuEditor(_controlEditor);
+    }
+
+    private void NativeCustomExpandButton_Click(object sender, RoutedEventArgs e)
+    {
+        ToggleMenuEditor(_nativeEditor);
+    }
+
+    private void RefreshAllMenuEditors()
+    {
+        if (!_menuUiReady) return;
+        foreach (var group in _menuEditors)
+        {
+            RefreshMenuEditor(group);
+            UpdateMenuPreview(group);
+        }
+    }
+
+    private void RefreshMenuEditor(MenuEditorGroup group)
+    {
+        if (!_menuUiReady) return;
+        bool prev = _suppressMenuEvents;
+        _suppressMenuEvents = true;
+        for (int i = 0; i < group.Keys.Length; i++)
+        {
+            string key = group.Keys[i];
+            group.RowLabels[i].Text = L.T(MenuCatalog.SlotUiKey(key));
+            group.TextBoxes[i].Text = MenuCatalog.GetEffectiveText(_settings.MenuCustom, key, L.Current);
+            UpdateMenuIconButton(group, i, MenuCatalog.GetEffectiveIcon(_settings.MenuCustom, key));
+        }
+        _suppressMenuEvents = prev;
+    }
+
+    private void UpdateMenuIconButton(MenuEditorGroup group, int index, string iconName)
+    {
+        group.IconPaths[index].Data = MenuCatalog.GetIconGeometry(iconName);
+        group.IconLabels[index].Text = L.T(MenuCatalog.IconLabelKey(iconName));
+        group.IconButtons[index].ToolTip = iconName;
+    }
+
+    private void UpdateMenuPreview(MenuEditorGroup group)
+    {
+        if (!_menuUiReady) return;
+        var resolved = MenuCatalog.Resolve(_settings.MenuCustom, L.Current);
+        string rootText;
+        string oneText;
+        string contextText;
+        string rootIcon;
+        string oneIcon;
+        string contextIcon;
+        if (group.Mode == "native")
+        {
+            rootText = resolved.NativeTitle;
+            oneText = resolved.NativeOne;
+            contextText = resolved.NativeContext;
+            rootIcon = resolved.NativeTitleIcon;
+            oneIcon = resolved.NativeOneIcon;
+            contextIcon = resolved.NativeContextIcon;
+        }
+        else
+        {
+            rootText = resolved.ControlTitle;
+            oneText = resolved.ControlOne;
+            contextText = resolved.ControlContext;
+            rootIcon = resolved.ControlTitleIcon;
+            oneIcon = resolved.ControlOneIcon;
+            contextIcon = resolved.ControlContextIcon;
+        }
+        group.PreviewTargetText.Text = L.T(group.Mode == "native" ? "features.custom.tab.native" : "features.custom.tab.control");
+        group.PreviewTexts[0].Text = rootText;
+        group.PreviewTexts[1].Text = oneText;
+        group.PreviewTexts[2].Text = contextText;
+        group.PreviewIcons[0].Data = MenuCatalog.GetIconGeometry(rootIcon);
+        group.PreviewIcons[1].Data = MenuCatalog.GetIconGeometry(oneIcon);
+        group.PreviewIcons[2].Data = MenuCatalog.GetIconGeometry(contextIcon);
+    }
+
+    private void RebuildMenuProfileList()
+    {
+        if (!_menuUiReady) return;
+        bool prev = _suppressMenuEvents;
+        _suppressMenuEvents = true;
+        MenuProfileList.Items.Clear();
+        MenuProfileList.Items.Add(CreateProfileListItem(L.T("features.custom.profiles.default"), L.T("features.custom.profiles.builtin"), null));
+        int selectIndex = -1;
+        for (int i = 0; i < _settings.MenuProfiles.Count; i++)
+        {
+            var profile = _settings.MenuProfiles[i];
+            MenuProfileList.Items.Add(CreateProfileListItem(profile.Name, L.T("features.custom.profiles.custom"), profile));
+            if (!string.IsNullOrEmpty(_settings.ActiveMenuProfile) && string.Equals(profile.Name, _settings.ActiveMenuProfile, StringComparison.Ordinal)) selectIndex = i + 1;
+        }
+        if (selectIndex < 0 && string.IsNullOrEmpty(_settings.ActiveMenuProfile) && !MenuCatalog.HasAnyOverrides(_settings.MenuCustom)) selectIndex = 0;
+        MenuProfileList.SelectedIndex = selectIndex;
+        _suppressMenuEvents = prev;
+        UpdateProfileButtons();
+    }
+
+    private ListBoxItem CreateProfileListItem(string title, string tagText, MenuProfile? profile)
+    {
+        var grid = new Grid();
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        var name = new TextBlock
+        {
+            Text = title,
+            Foreground = (Brush)FindResource("TextPrimaryBrush"),
+            FontSize = 11.5,
+            VerticalAlignment = VerticalAlignment.Center,
+            TextTrimming = TextTrimming.CharacterEllipsis
+        };
+        var tag = new TextBlock
+        {
+            Text = tagText,
+            Foreground = (Brush)FindResource("TextMutedBrush"),
+            FontSize = 10,
+            Margin = new Thickness(10, 0, 0, 0),
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        Grid.SetColumn(tag, 1);
+        grid.Children.Add(name);
+        grid.Children.Add(tag);
+        var item = new ListBoxItem { Content = grid, Tag = profile };
+        System.Windows.Automation.AutomationProperties.SetName(item, title);
+        return item;
+    }
+
+    private void UpdateProfileButtons()
+    {
+        if (!_menuUiReady) return;
+        bool isCustom = MenuProfileList.SelectedItem is ListBoxItem item && item.Tag is MenuProfile;
+        MenuDeleteProfileButton.IsEnabled = !_busy && isCustom;
+        MenuSaveProfileButton.IsEnabled = !_busy;
+        MenuResetButton.IsEnabled = !_busy;
+    }
+
+    private void UpdateProfileNameHint()
+    {
+        if (MenuProfileNameHint == null) return;
+        MenuProfileNameHint.Visibility = string.IsNullOrEmpty(MenuProfileNameBox.Text) ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void MarkMenuEdited()
+    {
+        _settings.ActiveMenuProfile = "";
+        if (MenuProfileList.SelectedIndex != -1)
+        {
+            bool prev = _suppressMenuEvents;
+            _suppressMenuEvents = true;
+            MenuProfileList.SelectedIndex = -1;
+            _suppressMenuEvents = prev;
+        }
+        SettingsStore.Save(_settings);
+        UpdateProfileButtons();
+        RefreshStatus();
+    }
+
+    private void MenuText_Changed(object sender, TextChangedEventArgs e)
+    {
+        if (_suppressMenuEvents || !_menuUiReady || !IsLoaded) return;
+        if (sender is not TextBox box) return;
+        foreach (var group in _menuEditors)
+        {
+            int index = Array.IndexOf(group.TextBoxes, box);
+            if (index < 0) continue;
+            string key = group.Keys[index];
+            string value = box.Text ?? "";
+            string stored = value == MenuCatalog.DefaultText(key, L.Current) ? "" : value;
+            MenuCatalog.SetRawText(_settings.MenuCustom, key, stored);
+            MarkMenuEdited();
+            UpdateMenuPreview(group);
+            return;
+        }
+    }
+
+    private void MenuText_LostFocus(object sender, RoutedEventArgs e)
+    {
+        if (_suppressMenuEvents || !_menuUiReady || !IsLoaded) return;
+        if (sender is not TextBox box) return;
+        if (!string.IsNullOrWhiteSpace(box.Text)) return;
+        foreach (var group in _menuEditors)
+        {
+            int index = Array.IndexOf(group.TextBoxes, box);
+            if (index < 0) continue;
+            string key = group.Keys[index];
+            bool prev = _suppressMenuEvents;
+            _suppressMenuEvents = true;
+            box.Text = MenuCatalog.DefaultText(key, L.Current);
+            _suppressMenuEvents = prev;
+            MenuCatalog.SetRawText(_settings.MenuCustom, key, "");
+            MarkMenuEdited();
+            UpdateMenuPreview(group);
+            return;
+        }
+    }
+
+    private void MenuIconButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy || !_menuUiReady) return;
+        if (sender is not Button button || button.Tag is not string tag || !int.TryParse(tag, out int row)) return;
+        for (int g = 0; g < _menuEditors.Length; g++)
+        {
+            var group = _menuEditors[g];
+            if (Array.IndexOf(group.IconButtons, button) < 0) continue;
+            if (row < 0 || row >= group.Keys.Length) return;
+            _iconPickerGroup = g;
+            _iconPickerRow = row;
+            string current = MenuCatalog.GetEffectiveIcon(_settings.MenuCustom, group.Keys[row]);
+            BuildIconPicker(current);
+            IconPickerPopup.PlacementTarget = button;
+            IconPickerPopup.IsOpen = true;
+            return;
+        }
+    }
+
+    private void BuildIconPicker(string current)
+    {
+        IconPickerTitle.Text = L.T("features.custom.picker.title");
+        IconPickerPanel.Children.Clear();
+        foreach (var option in MenuCatalog.Icons)
+        {
+            var row = new StackPanel { Orientation = Orientation.Horizontal };
+            var icon = new WpfPath
+            {
+                Width = 16,
+                Height = 16,
+                Stretch = Stretch.Uniform,
+                Fill = new SolidColorBrush(Color.FromRgb(244, 247, 250)),
+                Data = MenuCatalog.GetIconGeometry(option.Name),
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            var labelText = L.T(option.LabelKey);
+            var label = new TextBlock
+            {
+                Text = labelText,
+                FontSize = 11.5,
+                Foreground = (Brush)FindResource("TextPrimaryBrush"),
+                Margin = new Thickness(8, 0, 0, 0),
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            row.Children.Add(icon);
+            row.Children.Add(label);
+            var button = new Button
+            {
+                Style = (Style)FindResource("IconPickerTile"),
+                Content = row,
+                Tag = option.Name,
+                ToolTip = option.Name
+            };
+            System.Windows.Automation.AutomationProperties.SetName(button, labelText);
+            if (option.Name == current)
+            {
+                button.Background = new SolidColorBrush(Color.FromRgb(22, 51, 34));
+                button.BorderBrush = new SolidColorBrush(Color.FromRgb(30, 215, 96));
+            }
+            button.Click += IconPickerItem_Click;
+            IconPickerPanel.Children.Add(button);
+        }
+    }
+
+    private void IconPickerItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button button || button.Tag is not string iconName) return;
+        IconPickerPopup.IsOpen = false;
+        ApplyMenuIcon(iconName);
+    }
+
+    private void ApplyMenuIcon(string iconName)
+    {
+        if (_iconPickerGroup < 0 || _iconPickerGroup >= _menuEditors.Length) return;
+        var group = _menuEditors[_iconPickerGroup];
+        if (_iconPickerRow < 0 || _iconPickerRow >= group.Keys.Length) return;
+        string key = group.Keys[_iconPickerRow];
+        MenuCatalog.SetRawIcon(_settings.MenuCustom, key, iconName);
+        MarkMenuEdited();
+        UpdateMenuIconButton(group, _iconPickerRow, MenuCatalog.GetEffectiveIcon(_settings.MenuCustom, key));
+        UpdateMenuPreview(group);
+    }
+
+    private void MenuProfileList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_suppressMenuEvents || !_menuUiReady || !IsLoaded || _busy) return;
+        if (MenuProfileList.SelectedItem is not ListBoxItem item) return;
+        if (item.Tag is MenuProfile profile)
+        {
+            _settings.MenuCustom = profile.Config.Clone();
+            _settings.ActiveMenuProfile = profile.Name;
+            MenuProfileNameBox.Text = profile.Name;
+        }
+        else
+        {
+            _settings.MenuCustom = new MenuConfig();
+            _settings.ActiveMenuProfile = "";
+            MenuProfileNameBox.Text = "";
+        }
+        SettingsStore.Save(_settings);
+        RefreshAllMenuEditors();
+        UpdateProfileButtons();
+        RefreshStatus();
+    }
+
+    private void MenuSaveProfileButton_Click(object sender, RoutedEventArgs e)
+    {
+        SaveMenuProfile();
+    }
+
+    private void SaveMenuProfile()
+    {
+        if (_busy || !_menuUiReady) return;
+        string name = (MenuProfileNameBox.Text ?? "").Trim();
+        if (string.IsNullOrEmpty(name))
+        {
+            int index = 1;
+            while (_settings.MenuProfiles.Any(p => string.Equals(p.Name, L.F("features.custom.defaultName", index), StringComparison.OrdinalIgnoreCase))) index++;
+            name = L.F("features.custom.defaultName", index);
+        }
+        var effective = MenuCatalog.Resolve(_settings.MenuCustom, L.Current);
+        var existing = _settings.MenuProfiles.FirstOrDefault(p => string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase));
+        if (existing != null)
+        {
+            existing.Name = name;
+            existing.Config = effective.Clone();
+        }
+        else
+        {
+            _settings.MenuProfiles.Add(new MenuProfile { Name = name, Config = effective.Clone() });
+        }
+        _settings.MenuCustom = effective.Clone();
+        _settings.ActiveMenuProfile = name;
+        MenuProfileNameBox.Text = name;
+        SettingsStore.Save(_settings);
+        RefreshAllMenuEditors();
+        RebuildMenuProfileList();
+        RefreshStatus();
+    }
+
+    private void MenuDeleteProfileButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy || !_menuUiReady) return;
+        if (MenuProfileList.SelectedItem is not ListBoxItem item || item.Tag is not MenuProfile profile) return;
+        _settings.MenuProfiles.RemoveAll(p => string.Equals(p.Name, profile.Name, StringComparison.OrdinalIgnoreCase));
+        _settings.MenuCustom = new MenuConfig();
+        _settings.ActiveMenuProfile = "";
+        MenuProfileNameBox.Text = "";
+        SettingsStore.Save(_settings);
+        RefreshAllMenuEditors();
+        RebuildMenuProfileList();
+        RefreshStatus();
+    }
+
+    private void MenuResetButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy || !_menuUiReady) return;
+        _settings.MenuCustom = new MenuConfig();
+        _settings.ActiveMenuProfile = "";
+        MenuProfileNameBox.Text = "";
+        SettingsStore.Save(_settings);
+        RefreshAllMenuEditors();
+        RebuildMenuProfileList();
+        RefreshStatus();
+    }
+
+    private void MenuProfileNameBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        UpdateProfileNameHint();
+    }
+
+    private void MenuProfileNameBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
+        {
+            e.Handled = true;
+            SaveMenuProfile();
+        }
     }
 
     private Task<string?> EnsureSpotifyFoundAsync(bool openDownloadIfMissing)
@@ -542,7 +1051,7 @@ public partial class MainWindow : Window
                 Dispatcher.BeginInvoke(new Action(() => LogBox.ScrollToEnd()), DispatcherPriority.Background);
             }
         });
-        var snapshot = new AppSettings { Language = InstallerService.NormalizeLanguage(_settings.Language), EnableControlMenu = _settings.EnableControlMenu, EnableControlIcons = _settings.EnableControlIcons, EnableNativeMenu = _settings.EnableNativeMenu };
+        var snapshot = new AppSettings { Language = InstallerService.NormalizeLanguage(_settings.Language), EnableControlMenu = _settings.EnableControlMenu, EnableControlIcons = _settings.EnableControlIcons, EnableNativeMenu = _settings.EnableNativeMenu, MenuCustom = _settings.MenuCustom.Clone() };
         try
         {
             if (install)

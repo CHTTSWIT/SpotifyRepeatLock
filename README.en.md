@@ -22,6 +22,8 @@ A modern Windows desktop app that keeps Spotify's repeat-one and repeat-all mode
 
 ![Feature settings in English](assets/screenshot-features-en.png)
 
+![Profiles page in English](assets/screenshot-config-en.png)
+
 ## Features
 
 - **Modern desktop app**: dark WPF interface with rounded cards, sidebar navigation, status cards, and a live operation log; project GitHub links are available in both the sidebar and the About page
@@ -31,6 +33,8 @@ A modern Windows desktop app that keeps Spotify's repeat-one and repeat-all mode
   - Repeat-all lock (optional): keeps playlist repeat after changing playlists or playback context
 - **Spotify native context menu**: right-click any track, playlist, album, or list and open the "Repeat mode lock" submenu; the two locks can be toggled independently; can be enabled or disabled separately from Features
 - **Bottom playback bar submenu**: right-click the repeat button in the playback bar; items have no "Lock" wording while keeping the expand arrow and check mark to match Spotify's native menu style; can be enabled or disabled separately from Features, with an optional leading icon toggle
+- **Extension menu customization**: with leading icons enabled, the Features page shows "Customize playback bar submenu" directly below the playback bar card and "Customize Spotify native context menu" directly below the native context menu card; text can be any value, leading icons are limited to built-in Spotify icons, a live preview updates on the right, and each panel is collapsed by default and can be expanded or collapsed at will
+- **Multiple profiles and one-click reset**: the Profiles page in the sidebar saves multiple custom menu parameter sets by name, switches between them, or deletes them; Reset restores the default text and icons without removing saved profiles
 - **Automatic Spotify update adaptation**: when Spotify updates and overwrites injected files, reinstalling automatically refreshes the stale backup and re-injects the extension without manual cleanup
 - **One-click install**: automatically deploys Spicetify, writes the extension, registers and injects it into Spotify, and restarts Spotify
 - **One-click uninstall**: restores the Spotify client, removes Spicetify and the extension, and restarts Spotify
@@ -44,12 +48,12 @@ A modern Windows desktop app that keeps Spotify's repeat-one and repeat-all mode
 
 ## Download and Edition Comparison
 
-Get `v2.1.2` from [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases):
+Get `v2.2.0` from [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases):
 
 | Edition | File | Spicetify source | Network needed during install |
 | --- | --- | --- | --- |
-| Lite | `SpotifyRepeatLock-v2.1.2-Lite.7z` | Downloads from the official Spicetify GitHub repository only when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
-| Offline Full | `SpotifyRepeatLock-v2.1.2-Offline-Full.7z` | Embeds the official Spicetify 2.46.7 Windows x64 archive | **Not needed at all** |
+| Lite | `SpotifyRepeatLock-v2.2.0-Lite.7z` | Downloads from the official Spicetify GitHub repository only when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
+| Offline Full | `SpotifyRepeatLock-v2.2.0-Offline-Full.7z` | Embeds the official Spicetify 2.46.7 Windows x64 archive | **Not needed at all** |
 
 Both editions are self-contained single-file apps (win-x64) and do not require a separate .NET runtime. Archives use 7-Zip maximum compression (LZMA2) and can be extracted with 7-Zip or the built-in extractor on Windows 11; run `SpotifyRepeatLock.exe` after extracting.
 
@@ -63,14 +67,14 @@ Both editions are self-contained single-file apps (win-x64) and do not require a
    - Creates a backup of the original Spotify files on first install, or refreshes it after a Spotify version update
    - Writes the extension script configured with your current settings and registers it with Spicetify
    - Applies the injection and restarts Spotify
-4. To change the language, the bottom bar submenu, its leading icons, or the Spotify native context menu, update them in Features and click **Apply now** (or **Apply settings** on Overview)
+4. To change the language, the bottom bar submenu, its leading icons, custom menu text and icons, or the Spotify native context menu, update them in Features and click **Apply now** (or **Apply settings** on Overview); save multiple custom parameter sets on the Profiles page in the sidebar
 5. To remove everything, click **One-click uninstall**: restores the Spotify client, removes the Spicetify runtime and configuration plus this extension, and restarts Spotify
 6. On the About page, click **Check for updates** to query the latest GitHub Release; when a newer version is available, the latest release page opens automatically
 
 ### Using It in Spotify
 
 - **Native context menu**: right-click any track, playlist, album, or list → "Repeat mode lock" → enable or disable repeat-one or repeat lock (the native context menu can be enabled or disabled in Features)
-- **Bottom playback bar menu**: right-click the repeat button in the playback bar → "Repeat mode" → choose Repeat one or Repeat; left-clicking the repeat button still cycles Spotify's native repeat modes; leading icons can be toggled in Features
+- **Bottom playback bar menu**: right-click the repeat button in the playback bar → "Repeat mode" → choose Repeat one or Repeat; left-clicking the repeat button still cycles Spotify's native repeat modes; leading icons can be toggled in Features, and when enabled you can also customize the menu text and leading icons
 - A check mark indicates whether the corresponding lock is enabled; every change shows a native Spotify notification
 
 > Uninstall uses Spicetify `restore` to restore the Spotify client, then removes `%LOCALAPPDATA%\spicetify` and `%APPDATA%\spicetify`. If you had other Spicetify customizations installed, they will be removed as well, matching the behavior of the original `uninstall-spicetify.bat`.
@@ -99,6 +103,14 @@ Spotify updates may overwrite injected files. Reopen the app and click **One-cli
 **There is no submenu when right-clicking the repeat button in the playback bar**
 
 Make sure the bottom playback bar submenu is enabled in Features, click **Apply now**, and reopen Spotify. Leading icons can be toggled separately with the Playback bar menu leading icons switch in the same card.
+
+**Where are the custom menu options**
+
+On the Features page, turning on **Playback bar menu leading icons** makes **Customize playback bar submenu** appear below the playback bar card; **Customize Spotify native context menu** is always shown below the native context menu card. Both panels are collapsed by default; click **Expand** to edit text, pick a built-in Spotify icon, and see the live preview. Click **Apply now** to write changes into Spotify.
+
+**How do saved profiles relate to Reset**
+
+The Profiles page in the sidebar saves, switches, or deletes custom parameter sets. Clicking **Reset** only restores the currently active text and icons to their defaults and does not delete saved profiles.
 
 **There is no submenu in the Spotify native right-click menu**
 
@@ -132,7 +144,7 @@ The script will:
 
 1. Check the local cache `build\spicetify-2.46.7-windows-x64.zip`; if missing, download it from the official Spicetify GitHub release and verify its SHA-256
 2. Publish self-contained single-file builds with `BundleSpicetify=false` (Lite) and `BundleSpicetify=true` (Offline Full)
-3. Produce `dist\SpotifyRepeatLock-v2.1.2-Lite.7z` and `dist\SpotifyRepeatLock-v2.1.2-Offline-Full.7z` using 7-Zip maximum compression (LZMA2)
+3. Produce `dist\SpotifyRepeatLock-v2.2.0-Lite.7z` and `dist\SpotifyRepeatLock-v2.2.0-Offline-Full.7z` using 7-Zip maximum compression (LZMA2)
 
 The offline Spicetify package comes from the official repository release page: <https://github.com/spicetify/cli/releases/tag/v2.46.7>. Its SHA-256 is `C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E`.
 
@@ -148,6 +160,7 @@ SpotifyRepeatLock/
 │     ├─ Services/
 │     │  ├─ InstallerService.cs  # install/uninstall, Spicetify bootstrap, injection, restore
 │     │  ├─ Localization.cs      # SZH / TZH / EN strings
+│     │  ├─ MenuCatalog.cs       # menu customization slots, built-in Spotify icons, profile encoding
 │     │  ├─ Models.cs            # settings, paths, status models
 │     │  ├─ SpotifyLocator.cs    # all-drive Spotify lookup and official desktop installer URL
 │     │  └─ UpdateService.cs     # latest GitHub Release check and version comparison

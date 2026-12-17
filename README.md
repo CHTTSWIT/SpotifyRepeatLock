@@ -22,6 +22,8 @@
 
 ![简体中文功能设置](assets/screenshot-features-zh.png)
 
+![简体中文配置页面](assets/screenshot-config-zh.png)
+
 ## 功能特性
 
 - **现代桌面软件**：WPF 深色界面，圆角卡片、侧边导航、状态卡片与实时操作日志；侧边栏与「关于」页面均提供项目 GitHub 链接
@@ -31,6 +33,8 @@
   - 循环播放锁定（可按需开启）：切换歌单或播放环境后保持列表循环
 - **Spotify 原生右键菜单**：在歌曲、歌单、专辑或任意列表上右键，打开「循环模式锁定」二级菜单，两种锁定可独立开关；可在「功能」中单独启用或关闭
 - **底部控制栏二级菜单**：在播放控制栏的循环按钮上右键打开；选项不带「锁定」字样，保留展开箭头和勾选标记，与原版 Spotify 菜单风格一致；可在「功能」中单独启用或关闭，并可自定义是否显示前置图标
+- **扩展菜单自定义**：启用前置图标后，「功能」页会在底部控制栏卡片下方展开「自定义底部控制栏二级菜单」，在原生右键菜单卡片下方展开「自定义 Spotify 原生右键菜单」；文本可任意输入，前置图标仅限选择 Spotify 内置图标，右侧实时预览，默认折叠并可随时展开或收起
+- **多套配置与一键还原**：侧边栏「配置」页面可保存多套自定义菜单参数、按名称切换或删除；「一键还原」恢复默认文本与图标，已保存的配置列表不受影响
 - **自动适配 Spotify 更新**：检测到 Spotify 版本变化并覆盖注入文件后，重新安装会自动刷新备份、重新注入插件，无需手动清理旧备份
 - **一键安装**：自动部署 Spicetify、写入插件脚本、注册扩展、注入 Spotify 并重新启动，无需手动运行多个脚本
 - **一键卸载**：完整还原 Spotify 客户端，并移除 Spicetify 与循环锁定插件，随后重新启动 Spotify
@@ -44,12 +48,12 @@
 
 ## 下载与版本选择
 
-前往 [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases) 下载 `v2.1.2`：
+前往 [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases) 下载 `v2.2.0`：
 
 | 版本 | 文件名 | Spicetify 来源 | 安装时是否需要联网 |
 | --- | --- | --- | --- |
-| 简洁版 Lite | `SpotifyRepeatLock-v2.1.2-Lite.7z` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要；否则需要联网下载 |
-| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.1.2-Offline-Full.7z` | 内嵌 Spicetify 2.46.7 官方 Windows x64 压缩包 | **完全不需要联网** |
+| 简洁版 Lite | `SpotifyRepeatLock-v2.2.0-Lite.7z` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要；否则需要联网下载 |
+| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.2.0-Offline-Full.7z` | 内嵌 Spicetify 2.46.7 官方 Windows x64 压缩包 | **完全不需要联网** |
 
 两个版本都是自包含单文件程序（win-x64），无需另行安装 .NET 运行时。压缩包采用 7-Zip 最高压缩率（LZMA2）打包，可使用 7-Zip 或 Windows 11 自带功能解压；解压后运行 `SpotifyRepeatLock.exe` 即可。
 
@@ -63,14 +67,14 @@
    - 首次安装或 Spotify 版本更新后自动创建/刷新 Spotify 原始文件备份
    - 写入与当前设置对应的插件脚本并注册到 Spicetify
    - 注入 Spotify 并重新启动
-4. 如需调整语言、底部控制栏二级菜单、菜单前置图标或 Spotify 原生右键菜单，在「功能」中修改后点击 **立即应用**（或回到「概览」点击 **应用设置**）
+4. 如需调整语言、底部控制栏二级菜单、菜单前置图标、自定义菜单文本与图标或 Spotify 原生右键菜单，在「功能」中修改后点击 **立即应用**（或回到「概览」点击 **应用设置**）；保存多套自定义参数请前往侧边栏「配置」页面
 5. 如需彻底移除，点击 **一键卸载**：还原 Spotify 客户端，删除 Spicetify 运行环境、配置与本插件，并重新启动 Spotify
 6. 在「关于」页面点击 **检查更新** 可检查 GitHub 最新版本，有新版本时会自动打开最新发布页面
 
 ### 在 Spotify 中使用
 
 - **原生右键菜单**：在任意歌曲、歌单、专辑或列表上点击右键 → 「循环模式锁定」→ 选择锁定单曲循环或锁定循环播放（可在「功能」中启用或关闭原生右键菜单）
-- **底部控制栏菜单**：在播放控制栏的循环按钮上点击右键 → 「循环模式」→ 选择单曲循环或循环播放；左键点击循环按钮仍按 Spotify 原生方式切换循环模式；可在「功能」中自定义是否显示前置图标
+- **底部控制栏菜单**：在播放控制栏的循环按钮上点击右键 → 「循环模式」→ 选择单曲循环或循环播放；左键点击循环按钮仍按 Spotify 原生方式切换循环模式；可在「功能」中自定义是否显示前置图标，开启后还可自定义菜单文本与前置图标
 - 菜单勾选标记表示对应锁定是否开启；每次切换都会显示 Spotify 原生通知
 
 > 卸载会通过 Spicetify `restore` 还原 Spotify 客户端，并移除 `%LOCALAPPDATA%\spicetify` 与 `%APPDATA%\spicetify`。如果此前还安装了其他 Spicetify 自定义内容，也会一并被清理，这与原 `uninstall-spicetify.bat` 的行为一致。
@@ -99,6 +103,14 @@ Spotify 客户端更新可能覆盖 Spicetify 注入的文件。重新打开软�
 **底部控制栏右键没有二级菜单**
 
 确认「功能」中的「底部控制栏二级菜单」已启用，并点击 **立即应用**，然后重新打开 Spotify。前置图标是否显示可在同一卡片的「控制栏菜单前置图标」中单独开关。
+
+**自定义菜单没有显示在哪里设置**
+
+在「功能」页中：底部控制栏卡片内开启「控制栏菜单前置图标」后，其下方会出现「自定义底部控制栏二级菜单」；原生右键卡片下方始终显示「自定义 Spotify 原生右键菜单」。两个面板默认折叠，点击「展开自定义」即可编辑文本、选择 Spotify 内置图标并查看实时预览。修改后点击 **立即应用** 写入 Spotify。
+
+**多套配置保存后如何恢复默认**
+
+在侧边栏「配置」页面保存、切换或删除配置；点击「一键还原」仅将当前生效的文本与图标恢复为默认值，不会删除配置列表中已保存的配置。
 
 **Spotify 原生右键没有二级菜单**
 
@@ -132,7 +144,7 @@ Spotify 客户端更新可能覆盖 Spicetify 注入的文件。重新打开软�
 
 1. 检查本地缓存 `build\spicetify-2.46.7-windows-x64.zip`；若不存在则从 Spicetify 官方 GitHub Releases 下载并校验 SHA-256
 2. 分别发布 `BundleSpicetify=false`（简洁版）与 `BundleSpicetify=true`（离线完整版）的自包含单文件程序
-3. 使用 7-Zip 最高压缩率（LZMA2）在 `dist\` 生成 `SpotifyRepeatLock-v2.1.2-Lite.7z` 与 `SpotifyRepeatLock-v2.1.2-Offline-Full.7z`
+3. 使用 7-Zip 最高压缩率（LZMA2）在 `dist\` 生成 `SpotifyRepeatLock-v2.2.0-Lite.7z` 与 `SpotifyRepeatLock-v2.2.0-Offline-Full.7z`
 
 Spicetify 离线包来源为官方仓库发布页：<https://github.com/spicetify/cli/releases/tag/v2.46.7>，文件 SHA-256 为 `C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E`。
 
@@ -148,6 +160,7 @@ SpotifyRepeatLock/
 │     ├─ Services/
 │     │  ├─ InstallerService.cs  # 一键安装/卸载、Spicetify 引导、注入与还原
 │     │  ├─ Localization.cs      # SZH / TZH / EN 文案
+│     │  ├─ MenuCatalog.cs       # 菜单自定义槽位、Spotify 内置图标与配置编解码
 │     │  ├─ Models.cs            # 设置、路径、状态模型
 │     │  ├─ SpotifyLocator.cs    # 全盘查找 Spotify 与官方桌面版安装包链接
 │     │  └─ UpdateService.cs     # GitHub 最新 Release 检查与版本比较

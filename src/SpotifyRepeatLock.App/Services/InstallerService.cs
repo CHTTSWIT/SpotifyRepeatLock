@@ -21,7 +21,7 @@ public static class InstallerService
     private static HttpClient CreateHttpClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("SpotifyRepeatLock/2.1.2");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("SpotifyRepeatLock/2.2.0");
         return client;
     }
 
@@ -61,6 +61,8 @@ public static class InstallerService
                 if (iconsMatch.Success) status.InstalledControlIcons = iconsMatch.Groups[1].Value == "true";
                 var nativeMatch = Regex.Match(text, "NATIVE_MENU_ENABLED\\s*=\\s*\"(true|false)\"");
                 if (nativeMatch.Success) status.InstalledNativeMenu = nativeMatch.Groups[1].Value == "true";
+                var customHashMatch = Regex.Match(text, "CUSTOM_CONFIG_HASH\\s*=\\s*\"([0-9a-fA-F]+)\"");
+                if (customHashMatch.Success) status.InstalledCustomHash = customHashMatch.Groups[1].Value.ToLowerInvariant();
             }
             catch
             {
@@ -102,6 +104,9 @@ public static class InstallerService
         string control = settings.EnableControlMenu ? "true" : "false";
         string controlIcons = settings.EnableControlIcons ? "true" : "false";
         string native = settings.EnableNativeMenu ? "true" : "false";
+        string customJson = MenuCatalog.PayloadJson(settings.MenuCustom, lang);
+        string customBase64 = Convert.ToBase64String(Encoding.UTF8.GetBytes(customJson));
+        string customHash = MenuCatalog.HashPayload(customJson);
 
         progress.Report(new ProgressUpdate { StatusKey = "step.closing" });
         KillSpotify();
@@ -163,7 +168,7 @@ public static class InstallerService
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(Paths.ExtensionConfigPath)!);
-                string content = template.Replace("__SRL_LANG__", lang).Replace("__SRL_CONTROL_MENU__", control).Replace("__SRL_CONTROL_ICONS__", controlIcons).Replace("__SRL_NATIVE_MENU__", native);
+                string content = template.Replace("__SRL_LANG__", lang).Replace("__SRL_CONTROL_MENU__", control).Replace("__SRL_CONTROL_ICONS__", controlIcons).Replace("__SRL_NATIVE_MENU__", native).Replace("__SRL_CUSTOM_CONFIG_B64__", customBase64).Replace("__SRL_CUSTOM_HASH__", customHash);
                 File.WriteAllText(Paths.ExtensionConfigPath, content, new UTF8Encoding(false));
             }
             catch (Exception ex)
