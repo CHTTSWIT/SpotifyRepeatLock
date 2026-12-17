@@ -7,6 +7,7 @@ public sealed class AppSettings
 {
     public string Language { get; set; } = "";
     public bool EnableControlMenu { get; set; } = true;
+    public bool EnableControlIcons { get; set; }
     public bool EnableNativeMenu { get; set; } = true;
     public string SpotifyPath { get; set; } = "";
 }
@@ -61,6 +62,7 @@ public static class Paths
         set => _spotifyExe = value;
     }
     public static string SpotifyDir => Path.GetDirectoryName(SpotifyExe) ?? Path.Combine(AppData, "Spotify");
+    public static string SpotifyPrefs => Path.Combine(SpotifyDir, "prefs");
     public static string SpotifyAppsDir => Path.Combine(SpotifyDir, "Apps");
     public static string SpotifyXpuiDir => Path.Combine(SpotifyAppsDir, "xpui");
     public static string SpotifyXpuiSpa => Path.Combine(SpotifyAppsDir, "xpui.spa");
@@ -99,6 +101,7 @@ public sealed class StatusInfo
     public bool ExtensionInstalled { get; set; }
     public string InstalledLanguage { get; set; } = "";
     public bool? InstalledControlMenu { get; set; }
+    public bool? InstalledControlIcons { get; set; }
     public bool? InstalledNativeMenu { get; set; }
     public bool CanUninstall { get; set; }
 }

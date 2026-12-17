@@ -30,7 +30,8 @@
   - 单曲循环锁定（默认开启）：切歌或被界面重置后自动恢复单曲循环
   - 循环播放锁定（可按需开启）：切换歌单或播放环境后保持列表循环
 - **Spotify 原生右键菜单**：在歌曲、歌单、专辑或任意列表上右键，打开「循环模式锁定」二级菜单，两种锁定可独立开关；可在「功能」中单独启用或关闭
-- **底部控制栏二级菜单**：在播放控制栏的循环按钮上右键打开；选项不带前置图标与「锁定」字样，保留展开箭头和勾选标记，与原版 Spotify 菜单风格一致；可在「功能」中单独启用或关闭
+- **底部控制栏二级菜单**：在播放控制栏的循环按钮上右键打开；选项不带「锁定」字样，保留展开箭头和勾选标记，与原版 Spotify 菜单风格一致；可在「功能」中单独启用或关闭，并可自定义是否显示前置图标
+- **自动适配 Spotify 更新**：检测到 Spotify 版本变化并覆盖注入文件后，重新安装会自动刷新备份、重新注入插件，无需手动清理旧备份
 - **一键安装**：自动部署 Spicetify、写入插件脚本、注册扩展、注入 Spotify 并重新启动，无需手动运行多个脚本
 - **一键卸载**：完整还原 Spotify 客户端，并移除 Spicetify 与循环锁定插件，随后重新启动 Spotify
 - **全盘查找 Spotify**：未在默认位置检测到 Spotify 时，自动遍历所有硬盘寻找桌面版 `Spotify.exe` 并启用；若仍未找到，自动打开 Spotify 官方桌面版 `.exe` 安装包（`https://download.scdn.co/SpotifySetup.exe`）下载，不跳转 Microsoft Store
@@ -43,12 +44,12 @@
 
 ## 下载与版本选择
 
-前往 [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases) 下载 `v2.1.1`：
+前往 [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases) 下载 `v2.1.2`：
 
 | 版本 | 文件名 | Spicetify 来源 | 安装时是否需要联网 |
 | --- | --- | --- | --- |
-| 简洁版 Lite | `SpotifyRepeatLock-v2.1.1-Lite.7z` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要；否则需要联网下载 |
-| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.1.1-Offline-Full.7z` | 内嵌 Spicetify 2.46.7 官方 Windows x64 压缩包 | **完全不需要联网** |
+| 简洁版 Lite | `SpotifyRepeatLock-v2.1.2-Lite.7z` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要；否则需要联网下载 |
+| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.1.2-Offline-Full.7z` | 内嵌 Spicetify 2.46.7 官方 Windows x64 压缩包 | **完全不需要联网** |
 
 两个版本都是自包含单文件程序（win-x64），无需另行安装 .NET 运行时。压缩包采用 7-Zip 最高压缩率（LZMA2）打包，可使用 7-Zip 或 Windows 11 自带功能解压；解压后运行 `SpotifyRepeatLock.exe` 即可。
 
@@ -59,17 +60,17 @@
 3. 在「概览」查看运行状态，点击 **一键安装**：
    - 自动关闭 Spotify
    - 检测 Spicetify；缺少时按版本自动下载或解压离线内嵌安装包
-   - 首次安装自动创建 Spotify 原始文件备份
+   - 首次安装或 Spotify 版本更新后自动创建/刷新 Spotify 原始文件备份
    - 写入与当前设置对应的插件脚本并注册到 Spicetify
    - 注入 Spotify 并重新启动
-4. 如需调整语言、底部控制栏二级菜单或 Spotify 原生右键菜单，在「功能」中修改后点击 **立即应用**（或回到「概览」点击 **应用设置**）
+4. 如需调整语言、底部控制栏二级菜单、菜单前置图标或 Spotify 原生右键菜单，在「功能」中修改后点击 **立即应用**（或回到「概览」点击 **应用设置**）
 5. 如需彻底移除，点击 **一键卸载**：还原 Spotify 客户端，删除 Spicetify 运行环境、配置与本插件，并重新启动 Spotify
 6. 在「关于」页面点击 **检查更新** 可检查 GitHub 最新版本，有新版本时会自动打开最新发布页面
 
 ### 在 Spotify 中使用
 
 - **原生右键菜单**：在任意歌曲、歌单、专辑或列表上点击右键 → 「循环模式锁定」→ 选择锁定单曲循环或锁定循环播放（可在「功能」中启用或关闭原生右键菜单）
-- **底部控制栏菜单**：在播放控制栏的循环按钮上点击右键 → 「循环模式」→ 选择单曲循环或循环播放；左键点击循环按钮仍按 Spotify 原生方式切换循环模式
+- **底部控制栏菜单**：在播放控制栏的循环按钮上点击右键 → 「循环模式」→ 选择单曲循环或循环播放；左键点击循环按钮仍按 Spotify 原生方式切换循环模式；可在「功能」中自定义是否显示前置图标
 - 菜单勾选标记表示对应锁定是否开启；每次切换都会显示 Spotify 原生通知
 
 > 卸载会通过 Spicetify `restore` 还原 Spotify 客户端，并移除 `%LOCALAPPDATA%\spicetify` 与 `%APPDATA%\spicetify`。如果此前还安装了其他 Spicetify 自定义内容，也会一并被清理，这与原 `uninstall-spicetify.bat` 的行为一致。
@@ -93,11 +94,11 @@
 
 **Spotify 更新后插件失效**
 
-Spotify 客户端更新可能覆盖 Spicetify 注入的文件。重新打开软件，在「概览」点击 **应用设置**（或 **一键安装**）即可重新注入。
+Spotify 客户端更新可能覆盖 Spicetify 注入的文件。重新打开软件，在「概览」点击 **一键安装**：v2.1.2 起会自动识别 Spotify 版本变化，刷新失效的旧备份并重新注入。
 
 **底部控制栏右键没有二级菜单**
 
-确认「功能」中的「底部控制栏二级菜单」已启用，并点击 **立即应用**，然后重新打开 Spotify。
+确认「功能」中的「底部控制栏二级菜单」已启用，并点击 **立即应用**，然后重新打开 Spotify。前置图标是否显示可在同一卡片的「控制栏菜单前置图标」中单独开关。
 
 **Spotify 原生右键没有二级菜单**
 
@@ -131,7 +132,7 @@ Spotify 客户端更新可能覆盖 Spicetify 注入的文件。重新打开软�
 
 1. 检查本地缓存 `build\spicetify-2.46.7-windows-x64.zip`；若不存在则从 Spicetify 官方 GitHub Releases 下载并校验 SHA-256
 2. 分别发布 `BundleSpicetify=false`（简洁版）与 `BundleSpicetify=true`（离线完整版）的自包含单文件程序
-3. 使用 7-Zip 最高压缩率（LZMA2）在 `dist\` 生成 `SpotifyRepeatLock-v2.1.1-Lite.7z` 与 `SpotifyRepeatLock-v2.1.1-Offline-Full.7z`
+3. 使用 7-Zip 最高压缩率（LZMA2）在 `dist\` 生成 `SpotifyRepeatLock-v2.1.2-Lite.7z` 与 `SpotifyRepeatLock-v2.1.2-Offline-Full.7z`
 
 Spicetify 离线包来源为官方仓库发布页：<https://github.com/spicetify/cli/releases/tag/v2.46.7>，文件 SHA-256 为 `C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E`。
 
@@ -181,7 +182,7 @@ SpotifyRepeatLock/
 
 - **Spicetify**：社区开源的第三方 Spotify 客户端定制工具，并非 Spotify 官方产品。官方仓库：<https://github.com/spicetify/cli>，官方发布页：<https://github.com/spicetify/cli/releases>。以上均为第三方项目在 GitHub 上的官方渠道，不是 Spotify 官方站点。使用第三方工具修改 Spotify 客户端可能违反 Spotify 的服务条款，并可能带来账号或客户端稳定性风险，请自行判断并承担使用风险。离线完整版内嵌的 Spicetify CLI 2.46.7 采用 LGPL-2.1 许可证，许可证副本见 `third_party/Spicetify-LICENSE.txt`。
 - **Spotify** 是 Spotify AB 的商标，本项目与 Spotify AB 无任何关联。
-- 已在 Windows 10、Spotify 1.3.13 与 Spicetify 2.46.7 上验证，其他版本未逐一测试。
+- 已在 Windows 10、Spotify 1.3.14.3042 与 Spicetify 2.46.7 上验证，其他版本未逐一测试。Spicetify 2.46.7 的发布说明标注兼容范围到 Spotify 1.3.9，本版通过更新后的备份刷新流程在 1.3.14.3042 上实测可用；如 Spotify 后续再次更新覆盖注入文件，请在软件中重新点击 **一键安装**，或关注 Spicetify 官方更新。
 
 ## 许可
 

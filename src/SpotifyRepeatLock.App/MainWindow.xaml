@@ -321,29 +321,47 @@
                             </Border>
 
                             <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,12,0,0">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <Grid Margin="0,0,16,0">
+                                <StackPanel>
+                                    <Grid>
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Width="38" Height="38" CornerRadius="11" Background="#1B2822" VerticalAlignment="Top" Margin="0,0,13,0">
-                                            <TextBlock Text="&#xE8EE;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        </Border>
-                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <TextBlock x:Name="FeaturesControlTitle" Foreground="{StaticResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
-                                            <TextBlock x:Name="FeaturesControlDesc" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                                        <Grid Margin="0,0,16,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Width="38" Height="38" CornerRadius="11" Background="#1B2822" VerticalAlignment="Top" Margin="0,0,13,0">
+                                                <TextBlock Text="&#xE8EE;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock x:Name="FeaturesControlTitle" Foreground="{StaticResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
+                                                <TextBlock x:Name="FeaturesControlDesc" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock x:Name="ControlToggleState" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <ToggleButton x:Name="ControlToggle" Style="{StaticResource SwitchToggle}" Checked="ControlToggle_Changed" Unchecked="ControlToggle_Changed"/>
                                         </StackPanel>
                                     </Grid>
-                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock x:Name="ControlToggleState" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                                        <ToggleButton x:Name="ControlToggle" Style="{StaticResource SwitchToggle}" Checked="ControlToggle_Changed" Unchecked="ControlToggle_Changed"/>
-                                    </StackPanel>
-                                </Grid>
+                                    <Border Background="#10151A" CornerRadius="10" BorderBrush="#1F2832" BorderThickness="1" Padding="14,10" Margin="0,12,0,0">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
+                                                <TextBlock x:Name="FeaturesControlIconsTitle" Foreground="{StaticResource TextPrimaryBrush}" FontSize="12.5" FontWeight="SemiBold"/>
+                                                <TextBlock x:Name="FeaturesControlIconsDesc" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" LineHeight="16" Margin="0,4,0,0"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock x:Name="ControlIconsToggleState" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                                <ToggleButton x:Name="ControlIconsToggle" Style="{StaticResource SwitchToggle}" Checked="ControlIconsToggle_Changed" Unchecked="ControlIconsToggle_Changed"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
                             </Border>
 
                             <Border x:Name="ApplyBar" Background="#101B15" BorderBrush="#1E3A2A" BorderThickness="1" CornerRadius="12" Padding="16,11" Margin="0,12,0,0">

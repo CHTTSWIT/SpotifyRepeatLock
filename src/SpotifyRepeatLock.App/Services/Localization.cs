@@ -52,10 +52,10 @@ public static class L
         Add("status.extension", "循环锁定插件", "重複播放鎖定外掛", "Repeat lock extension");
         Add("status.extension.ok", "已安装", "已安裝", "Installed");
         Add("status.extension.missing", "未安装", "未安裝", "Not installed");
-        Add("status.extension.current", "语言 {0} · 控制栏菜单{1} · 原生右键菜单{2}", "語言 {0} · 控制列選單{1} · 原生右鍵選單{2}", "Language {0} · Playback bar menu {1} · Native context menu {2}");
+        Add("status.extension.current", "语言 {0} · 控制栏菜单{1} · 前置图标{2} · 原生右键菜单{3}", "語言 {0} · 控制列選單{1} · 前置圖示{2} · 原生右鍵選單{3}", "Language {0} · Playback bar menu {1} · Leading icons {2} · Native context menu {3}");
         Add("status.extension.missingDetail", "安装后会出现在 Spotify 菜单中", "安裝後會出現在 Spotify 選單中", "Appears in Spotify menus after install");
         Add("status.config", "当前设置", "目前設定", "Current settings");
-        Add("status.config.summary", "控制栏菜单{0} · 原生右键菜单{1}", "控制列選單{0} · 原生右鍵選單{1}", "Playback bar menu {0} · Native context menu {1}");
+        Add("status.config.summary", "控制栏菜单{0} · 前置图标{1} · 原生右键菜单{2}", "控制列選單{0} · 前置圖示{1} · 原生右鍵選單{2}", "Playback bar menu {0} · Leading icons {1} · Native context menu {2}");
         Add("status.config.pending", "已安装版本与当前设置不一致，请应用设置", "已安裝版本與目前設定不一致，請套用設定", "Installed copy differs from current settings — apply settings");
         Add("status.config.synced", "与已安装版本一致", "與已安裝版本一致", "Matches the installed copy");
         Add("status.config.notInstalled", "将在安装时生效", "將在安裝時生效", "Applies when installed");
@@ -68,7 +68,7 @@ public static class L
         Add("action.title.install", "一键安装", "一鍵安裝", "One-click install");
         Add("action.title.apply", "应用设置", "套用設定", "Apply settings");
         Add("action.desc.install", "自动安装 Spicetify、写入插件脚本并注入 Spotify，全程无需手动操作。", "自動安裝 Spicetify、寫入外掛指令碼並注入 Spotify，全程無需手動操作。", "Automatically installs Spicetify, writes the extension script and injects it into Spotify.");
-        Add("action.desc.apply", "使用当前语言、控制栏菜单与原生右键菜单设置重新写入插件并应用到 Spotify。", "使用目前語言、控制列選單與原生右鍵選單設定重新寫入外掛並套用到 Spotify。", "Rewrites the extension with your current language, playback bar and native context menu settings, then applies it to Spotify.");
+        Add("action.desc.apply", "使用当前语言、控制栏菜单、前置图标与原生右键菜单设置重新写入插件并应用到 Spotify。", "使用目前語言、控制列選單、前置圖示與原生右鍵選單設定重新寫入外掛並套用到 Spotify。", "Rewrites the extension with your current language, playback bar menu, leading icon and native context menu settings, then applies it to Spotify.");
         Add("action.uninstall", "一键卸载", "一鍵卸載", "One-click uninstall");
         Add("action.uninstallDesc", "完整卸载：还原 Spotify 客户端，并移除 Spicetify 与循环锁定插件。", "完整卸載：還原 Spotify 用戶端，並移除 Spicetify 與重複播放鎖定外掛。", "Full uninstall: restores the Spotify client and removes Spicetify and the repeat lock extension.");
         Add("action.refresh", "刷新状态", "重新整理狀態", "Refresh");
@@ -107,11 +107,13 @@ public static class L
         Add("error.inject", "未检测到 Spotify 中的插件文件，应用可能未完成。", "未偵測到 Spotify 中的外掛檔案，套用可能未完成。", "The injected extension file was not found in Spotify.");
 
         Add("features.title", "功能设置", "功能設定", "Feature settings");
-        Add("features.subtitle", "配置 Spotify 内的插件语言、底部控制栏二级菜单、Spotify 原生右键菜单与循环锁定行为。所有更改都会即时保存。", "設定 Spotify 內的外掛語言、底部控制列二級選單、Spotify 原生右鍵選單與重複播放鎖定行為。所有變更都會即時儲存。", "Configure the extension language, playback bar secondary menu, Spotify native context menu and repeat lock behavior. Everything is saved instantly.");
+        Add("features.subtitle", "配置 Spotify 内的插件语言、底部控制栏二级菜单、菜单前置图标、Spotify 原生右键菜单与循环锁定行为。所有更改都会即时保存。", "設定 Spotify 內的外掛語言、底部控制列二級選單、選單前置圖示、Spotify 原生右鍵選單與重複播放鎖定行為。所有變更都會即時儲存。", "Configure the extension language, playback bar secondary menu, leading icons, Spotify native context menu and repeat lock behavior. Everything is saved instantly.");
         Add("features.language.title", "插件语言", "外掛語言", "Extension language");
         Add("features.language.desc", "同时控制本软件界面与 Spotify 内菜单的语言，切换后界面即时更新。", "同時控制本軟體介面與 Spotify 內選單的語言，切換後介面即時更新。", "Controls both the app interface and Spotify menus. The interface updates instantly.");
         Add("features.control.title", "底部控制栏二级菜单", "底部播放控制列二級選單", "Playback bar secondary menu");
-        Add("features.control.desc", "在底部播放控制栏的循环按钮上右键打开二级菜单。选项不带前置图标与“锁定”字样，保留展开箭头和勾选标记，风格与 Spotify 原生菜单一致。", "在底部播放控制列的循環按鈕上按右鍵開啟二級選單。選項不帶前置圖示與「鎖定」字樣，保留展開箭頭和勾選標記，風格與 Spotify 原生選單一致。", "Right-click the repeat button in the playback bar to open a secondary menu. Options have no leading icons or “Lock” wording, keeping the chevron and check mark in Spotify’s native style.");
+        Add("features.control.desc", "在底部播放控制栏的循环按钮上右键打开二级菜单。选项不带“锁定”字样，保留展开箭头和勾选标记，并可自定义是否显示前置图标，风格与 Spotify 原生菜单一致。", "在底部播放控制列的循環按鈕上按右鍵開啟二級選單。選項不帶「鎖定」字樣，保留展開箭頭和勾選標記，並可自訂是否顯示前置圖示，風格與 Spotify 原生選單一致。", "Right-click the repeat button in the playback bar to open a secondary menu. Options omit “Lock” wording and keep the chevron and check mark, with an optional leading icon toggle in Spotify’s native style.");
+        Add("features.controlIcons.title", "控制栏菜单前置图标", "控制列選單前置圖示", "Playback bar menu leading icons");
+        Add("features.controlIcons.desc", "为底部控制栏二级菜单显示前置图标；关闭时保持无图标的简洁原生风格。", "為底部控制列二級選單顯示前置圖示；關閉時保持無圖示的簡潔原生風格。", "Show leading icons in the playback bar secondary menu. Turn off for the clean icon-free native look.");
         Add("features.native.title", "Spotify 原生右键菜单", "Spotify 原生右鍵選單", "Spotify native context menu");
         Add("features.native.desc", "在歌曲、歌单、专辑或任意列表上点击右键，打开“循环模式锁定”二级菜单，随时开启或关闭两种锁定。可按需启用或关闭。", "在歌曲、播放清單、專輯或任意清單上按右鍵，開啟「重複播放模式鎖定」二級選單，隨時開啟或關閉兩種鎖定。可依需求啟用或關閉。", "Right-click any track, playlist, album or list to open the Repeat mode lock submenu and switch either lock on or off. Can be enabled or disabled as needed.");
         Add("features.lockOne.title", "锁定单曲循环", "鎖定單首重複播放", "Lock repeat one");

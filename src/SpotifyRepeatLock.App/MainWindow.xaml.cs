@@ -13,7 +13,7 @@ namespace SpotifyRepeatLock;
 
 public partial class MainWindow : Window
 {
-    private const string AppVersion = "v2.1.1";
+    private const string AppVersion = "v2.1.2";
     private readonly AppSettings _settings;
     private readonly DispatcherTimer _busyTimer;
     private readonly SolidColorBrush _greenBrush = new(Color.FromRgb(30, 215, 96));
@@ -149,6 +149,8 @@ public partial class MainWindow : Window
         FeaturesLanguageDesc.Text = L.T("features.language.desc");
         FeaturesControlTitle.Text = L.T("features.control.title");
         FeaturesControlDesc.Text = L.T("features.control.desc");
+        FeaturesControlIconsTitle.Text = L.T("features.controlIcons.title");
+        FeaturesControlIconsDesc.Text = L.T("features.controlIcons.desc");
         FeaturesNativeTitle.Text = L.T("features.native.title");
         FeaturesNativeDesc.Text = L.T("features.native.desc");
         LockOneTitle.Text = L.T("features.lockOne.title");
@@ -179,9 +181,11 @@ public partial class MainWindow : Window
         SegTzh.IsChecked = _settings.Language == "TZH";
         SegEn.IsChecked = _settings.Language == "EN";
         ControlToggle.IsChecked = _settings.EnableControlMenu;
+        ControlIconsToggle.IsChecked = _settings.EnableControlIcons;
         NativeToggle.IsChecked = _settings.EnableNativeMenu;
         _suppressEvents = false;
         ControlToggleState.Text = L.T(_settings.EnableControlMenu ? "state.onSentence" : "state.offSentence");
+        ControlIconsToggleState.Text = L.T(_settings.EnableControlIcons ? "state.onSentence" : "state.offSentence");
         NativeToggleState.Text = L.T(_settings.EnableNativeMenu ? "state.onSentence" : "state.offSentence");
         UpdateActionTexts();
     }
@@ -220,8 +224,9 @@ public partial class MainWindow : Window
         {
             string installedLang = string.IsNullOrEmpty(_status.InstalledLanguage) ? lang : _status.InstalledLanguage;
             string control = L.T(_status.InstalledControlMenu == true ? "state.on" : _status.InstalledControlMenu == false ? "state.off" : "state.unknown");
+            string icons = L.T(_status.InstalledControlIcons == true ? "state.on" : _status.InstalledControlIcons == false ? "state.off" : "state.unknown");
             string native = L.T(_status.InstalledNativeMenu == true ? "state.on" : _status.InstalledNativeMenu == false ? "state.off" : "state.unknown");
-            ExtensionDetail.Text = L.F("status.extension.current", installedLang, control, native);
+            ExtensionDetail.Text = L.F("status.extension.current", installedLang, control, icons, native);
             ExtensionDot.Fill = _greenBrush;
         }
         else
@@ -232,9 +237,10 @@ public partial class MainWindow : Window
 
         ConfigStatus.Text = L.LanguageDisplay(lang);
         string currentControl = L.T(_settings.EnableControlMenu ? "state.onSentence" : "state.offSentence");
+        string currentIcons = L.T(_settings.EnableControlIcons ? "state.onSentence" : "state.offSentence");
         string currentNative = L.T(_settings.EnableNativeMenu ? "state.onSentence" : "state.offSentence");
         string configSuffix;
-        bool pending = _status.ExtensionInstalled && (_status.InstalledLanguage != lang || _status.InstalledControlMenu != _settings.EnableControlMenu || _status.InstalledNativeMenu != _settings.EnableNativeMenu);
+        bool pending = _status.ExtensionInstalled && (_status.InstalledLanguage != lang || _status.InstalledControlMenu != _settings.EnableControlMenu || _status.InstalledControlIcons != _settings.EnableControlIcons || _status.InstalledNativeMenu != _settings.EnableNativeMenu);
         if (!_status.ExtensionInstalled)
         {
             configSuffix = L.T("status.config.notInstalled");
@@ -253,7 +259,7 @@ public partial class MainWindow : Window
             ApplyHintText.Text = L.T("features.applyHint.synced");
             ApplyNowButton.Visibility = Visibility.Collapsed;
         }
-        ConfigDetail.Text = L.F("status.config.summary", currentControl, currentNative) + " · " + configSuffix;
+        ConfigDetail.Text = L.F("status.config.summary", currentControl, currentIcons, currentNative) + " · " + configSuffix;
         ConfigDot.Fill = _blueBrush;
 
         UpdateActionTexts();
@@ -280,6 +286,7 @@ public partial class MainWindow : Window
         SegTzh.IsEnabled = !_busy;
         SegEn.IsEnabled = !_busy;
         ControlToggle.IsEnabled = !_busy;
+        ControlIconsToggle.IsEnabled = !_busy && _settings.EnableControlMenu;
         NativeToggle.IsEnabled = !_busy;
         AboutCheckUpdateButton.IsEnabled = !_busy && !_checkingUpdate;
     }
@@ -383,6 +390,17 @@ public partial class MainWindow : Window
         _settings.EnableControlMenu = value;
         SettingsStore.Save(_settings);
         ControlToggleState.Text = L.T(value ? "state.onSentence" : "state.offSentence");
+        RefreshStatus();
+    }
+
+    private void ControlIconsToggle_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents || !IsLoaded || _busy) return;
+        bool value = ControlIconsToggle.IsChecked == true;
+        if (_settings.EnableControlIcons == value) return;
+        _settings.EnableControlIcons = value;
+        SettingsStore.Save(_settings);
+        ControlIconsToggleState.Text = L.T(value ? "state.onSentence" : "state.offSentence");
         RefreshStatus();
     }
 
@@ -524,7 +542,7 @@ public partial class MainWindow : Window
                 Dispatcher.BeginInvoke(new Action(() => LogBox.ScrollToEnd()), DispatcherPriority.Background);
             }
         });
-        var snapshot = new AppSettings { Language = InstallerService.NormalizeLanguage(_settings.Language), EnableControlMenu = _settings.EnableControlMenu, EnableNativeMenu = _settings.EnableNativeMenu };
+        var snapshot = new AppSettings { Language = InstallerService.NormalizeLanguage(_settings.Language), EnableControlMenu = _settings.EnableControlMenu, EnableControlIcons = _settings.EnableControlIcons, EnableNativeMenu = _settings.EnableNativeMenu };
         try
         {
             if (install)

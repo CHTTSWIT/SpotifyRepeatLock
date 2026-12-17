@@ -21,7 +21,7 @@ public static class InstallerService
     private static HttpClient CreateHttpClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("SpotifyRepeatLock/2.1.1");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("SpotifyRepeatLock/2.1.2");
         return client;
     }
 
@@ -46,7 +46,8 @@ public static class InstallerService
         }
         bool extensionFile = File.Exists(Paths.ExtensionConfigPath);
         bool injectedFile = File.Exists(Paths.InjectedExtensionPath);
-        status.ExtensionInstalled = configHasExtension && extensionFile && injectedFile;
+        bool backupStale = BackupIsStale();
+        status.ExtensionInstalled = configHasExtension && extensionFile && injectedFile && !backupStale;
         if (status.ExtensionInstalled)
         {
             try
@@ -56,6 +57,8 @@ public static class InstallerService
                 if (langMatch.Success) status.InstalledLanguage = langMatch.Groups[1].Value;
                 var controlMatch = Regex.Match(text, "CONTROL_MENU_ENABLED\\s*=\\s*\"(true|false)\"");
                 if (controlMatch.Success) status.InstalledControlMenu = controlMatch.Groups[1].Value == "true";
+                var iconsMatch = Regex.Match(text, "CONTROL_ICONS_ENABLED\\s*=\\s*\"(true|false)\"");
+                if (iconsMatch.Success) status.InstalledControlIcons = iconsMatch.Groups[1].Value == "true";
                 var nativeMatch = Regex.Match(text, "NATIVE_MENU_ENABLED\\s*=\\s*\"(true|false)\"");
                 if (nativeMatch.Success) status.InstalledNativeMenu = nativeMatch.Groups[1].Value == "true";
             }
@@ -65,6 +68,25 @@ public static class InstallerService
         }
         status.CanUninstall = Directory.Exists(Paths.SpicetifyDir) || Directory.Exists(Paths.SpicetifyConfigDir) || extensionFile || injectedFile;
         return status;
+    }
+
+    private static bool BackupIsStale()
+    {
+        try
+        {
+            if (!File.Exists(Paths.SpotifyPrefs) || !File.Exists(Paths.SpicetifyConfigFile)) return false;
+            string prefs = File.ReadAllText(Paths.SpotifyPrefs);
+            var prefsMatch = Regex.Match(prefs, "app\\.last-launched-version\\s*=\\s*\"([^\"]+)\"");
+            if (!prefsMatch.Success) return false;
+            string config = File.ReadAllText(Paths.SpicetifyConfigFile);
+            var configMatch = Regex.Match(config, "(?m)^\\s*version\\s*=\\s*(.+?)\\s*$");
+            if (!configMatch.Success) return true;
+            return !string.Equals(prefsMatch.Groups[1].Value.Trim(), configMatch.Groups[1].Value.Trim(), StringComparison.OrdinalIgnoreCase);
+        }
+        catch
+        {
+            return false;
+        }
     }
 
     public static async Task InstallAsync(AppSettings settings, IProgress<ProgressUpdate> progress, CancellationToken ct = default)
@@ -78,6 +100,7 @@ public static class InstallerService
         string template = ReadExtensionTemplate();
         string lang = NormalizeLanguage(settings.Language);
         string control = settings.EnableControlMenu ? "true" : "false";
+        string controlIcons = settings.EnableControlIcons ? "true" : "false";
         string native = settings.EnableNativeMenu ? "true" : "false";
 
         progress.Report(new ProgressUpdate { StatusKey = "step.closing" });
@@ -118,28 +141,29 @@ public static class InstallerService
                 RunProcess(spicetify, SpicetifyArgs("config", "prefs_path", Path.Combine(Paths.SpotifyDir, "prefs")), 60000);
             }
 
-            if (!File.Exists(Paths.BackupPath))
+            bool hadBackup = File.Exists(Paths.BackupPath);
+            if (!hadBackup || BackupIsStale())
             {
                 progress.Report(new ProgressUpdate { StatusKey = "step.backup" });
-                EmitLog(progress, "Creating Spotify backup.");
+                EmitLog(progress, hadBackup ? "Spotify version changed. Refreshing Spotify backup." : "Creating Spotify backup.");
                 var backupResult = RunProcess(spicetify, SpicetifyArgs("backup"), 180000);
                 AppendOutput(progress, backupResult.Output);
                 if (backupResult.ExitCode != 0 || !File.Exists(Paths.BackupPath))
                 {
                     throw new InstallerException("error.backup", backupResult.Output);
                 }
-                EmitLog(progress, "Spotify backup created.");
+                EmitLog(progress, hadBackup ? "Spotify backup refreshed." : "Spotify backup created.");
             }
             else
             {
-                EmitLog(progress, "Spotify backup already exists.");
+                EmitLog(progress, "Spotify backup is up to date.");
             }
 
             progress.Report(new ProgressUpdate { StatusKey = "step.write" });
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(Paths.ExtensionConfigPath)!);
-                string content = template.Replace("__SRL_LANG__", lang).Replace("__SRL_CONTROL_MENU__", control).Replace("__SRL_NATIVE_MENU__", native);
+                string content = template.Replace("__SRL_LANG__", lang).Replace("__SRL_CONTROL_MENU__", control).Replace("__SRL_CONTROL_ICONS__", controlIcons).Replace("__SRL_NATIVE_MENU__", native);
                 File.WriteAllText(Paths.ExtensionConfigPath, content, new UTF8Encoding(false));
             }
             catch (Exception ex)

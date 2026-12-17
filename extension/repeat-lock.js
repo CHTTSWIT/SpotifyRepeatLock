@@ -12,6 +12,7 @@
   var STORE_CTX = "repeat-lock.lockContext";
   var INSTALL_LANG = "__SRL_LANG__";
   var CONTROL_MENU_ENABLED = "__SRL_CONTROL_MENU__";
+  var CONTROL_ICONS_ENABLED = "__SRL_CONTROL_ICONS__";
   var NATIVE_MENU_ENABLED = "__SRL_NATIVE_MENU__";
   var STRINGS = {
     SZH: {
@@ -57,6 +58,7 @@
   var LANG = resolveLang();
   var T = STRINGS[LANG] || STRINGS.SZH;
   var CONTROL_MENU_ON = CONTROL_MENU_ENABLED !== "false";
+  var CONTROL_ICONS_ON = CONTROL_ICONS_ENABLED === "true";
   var NATIVE_MENU_ON = NATIVE_MENU_ENABLED !== "false";
   var lockOne = true;
   var lockContext = false;
@@ -294,11 +296,17 @@
     document.head.appendChild(style);
   }
 
-  function createControlRow(text, kind) {
+  function createControlRow(text, kind, iconName) {
     var row = document.createElement("div");
     row.className = "srl-control-row";
     row.setAttribute("role", "menuitem");
     row.setAttribute("tabindex", "-1");
+    if (CONTROL_ICONS_ON && iconName) {
+      var leading = document.createElement("span");
+      leading.className = "srl-control-icon";
+      leading.appendChild(makeIcon(iconName));
+      row.appendChild(leading);
+    }
     var label = document.createElement("span");
     label.className = "srl-control-text";
     label.textContent = text;
@@ -385,7 +393,7 @@
     bottomMenuEl.setAttribute("role", "menu");
     bottomMenuEl.setAttribute("aria-label", T.controlTitle);
     bottomMenuEl.style.width = "208px";
-    bottomRootRow = createControlRow(T.controlTitle, "submenu");
+    bottomRootRow = createControlRow(T.controlTitle, "submenu", "repeat");
     bottomMenuEl.appendChild(bottomRootRow);
     bottomSubEl = document.createElement("div");
     bottomSubEl.id = "repeat-lock-control-submenu";
@@ -393,8 +401,8 @@
     bottomSubEl.setAttribute("aria-label", T.controlSubLabel);
     bottomSubEl.style.width = "180px";
     bottomSubEl.style.display = "none";
-    bottomOneRow = createControlRow(T.controlOne, "one");
-    bottomContextRow = createControlRow(T.controlContext, "context");
+    bottomOneRow = createControlRow(T.controlOne, "one", "repeat-once");
+    bottomContextRow = createControlRow(T.controlContext, "context", "repeat");
     bottomSubEl.appendChild(bottomOneRow);
     bottomSubEl.appendChild(bottomContextRow);
     document.body.appendChild(bottomMenuEl);
