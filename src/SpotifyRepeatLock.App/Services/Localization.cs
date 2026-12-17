@@ -192,7 +192,7 @@ public static class L
 
         Add("about.title", "关于", "關於", "About");
         Add("about.subtitle", "现代化、本地运行、无数据上传的 Spotify 循环模式锁定工具。", "現代化、本地執行、無資料上傳的 Spotify 重複播放模式鎖定工具。", "A modern, local-first Spotify repeat mode lock utility with no data collection.");
-        Add("about.desc", "SpotifyRepeatLock 把循环模式锁定插件、Spicetify 部署与三语配置整合到一个简洁的桌面软件中。在 Spotify 原生右键菜单或底部控制栏循环按钮的右键菜单中，即可选择锁定单曲循环或列表循环。", "SpotifyRepeatLock 把重複播放模式鎖定外掛、Spicetify 部署與三語設定整合到一個簡潔的桌面軟體中。在 Spotify 原生右鍵選單或底部控制列循環按鈕的右鍵選單中，即可選擇鎖定單首重複播放或重複播放。", "SpotifyRepeatLock brings the repeat lock extension, Spicetify setup and trilingual configuration into one clean desktop app. Use Spotify’s native context menu or right-click the playback bar repeat button to lock repeat one or repeat.");
+        Add("about.desc", "SpotifyRepeatLock 把循环模式锁定插件、Spicetify 部署与三语配置整合到一个简洁的桌面软件中。在 Spotify 原生右键菜单或底部控制栏循环按钮的右键菜单中，通过「播放方式锁定」即可选择单曲循环或列表循环。", "SpotifyRepeatLock 把重複播放模式鎖定外掛、Spicetify 部署與三語設定整合到一個簡潔的桌面軟體中。在 Spotify 原生右鍵選單或底部控制列循環按鈕的右鍵選單中，透過「播放方式鎖定」即可選擇單曲循環或列表重複播放。", "SpotifyRepeatLock brings the repeat lock extension, Spicetify setup and trilingual configuration into one clean desktop app. Use the Playback mode lock menu in Spotify’s native context menu or by right-clicking the playback bar repeat button to choose Repeat one or Repeat list.");
         Add("about.repo", "GitHub 仓库", "GitHub 儲存庫", "GitHub repository");
         Add("about.releases", "下载与更新日志", "下載與更新記錄", "Downloads & changelog");
         Add("about.version", "版本", "版本", "Version");

@@ -48,12 +48,12 @@ A modern Windows desktop app that keeps Spotify's repeat-one and repeat-all mode
 
 ## Download and Edition Comparison
 
-Get `v2.2.1` from [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases):
+Get `v2.2.2` from [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases):
 
 | Edition | File | Spicetify source | Network needed during install |
 | --- | --- | --- | --- |
-| Lite | `SpotifyRepeatLock-v2.2.1-Lite.7z` | Downloads from the official Spicetify GitHub repository only when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
-| Offline Full | `SpotifyRepeatLock-v2.2.1-Offline-Full.7z` | Embeds the official Spicetify 2.46.7 Windows x64 archive | **Not needed at all** |
+| Lite | `SpotifyRepeatLock-v2.2.2-Lite.7z` | Downloads from the official Spicetify GitHub repository only when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
+| Offline Full | `SpotifyRepeatLock-v2.2.2-Offline-Full.7z` | Embeds the official Spicetify 2.46.7 Windows x64 archive | **Not needed at all** |
 
 Both editions are self-contained single-file apps (win-x64) and do not require a separate .NET runtime. Archives use 7-Zip maximum compression (LZMA2) and can be extracted with 7-Zip or the built-in extractor on Windows 11; run `SpotifyRepeatLock.exe` after extracting.
 
@@ -110,7 +110,7 @@ On the Features page, turning on **Playback bar menu leading icons** makes **Cus
 
 **How do saved profiles relate to Reset**
 
-The Profiles page in the sidebar saves, switches, or deletes custom parameter sets. Clicking **Reset** only restores the currently active text and icons to their defaults and does not delete saved profiles. **Export** writes the current configuration and saved profiles to a JSON file; **Import** restores profiles from a JSON file, overwriting profiles with the same name and appending new ones.
+The Profiles page in the sidebar saves, switches, or deletes custom parameter sets. Clicking **Reset** only restores the currently active text and icons to their defaults and does not delete saved profiles. **Export** writes the current configuration and saved profiles to a JSON file; **Import** restores profiles from a JSON file, overwriting profiles with the same name and appending new ones. Both file dialogs open the system Downloads folder by default.
 
 **There is no submenu in the Spotify native right-click menu**
 
@@ -144,7 +144,7 @@ The script will:
 
 1. Check the local cache `build\spicetify-2.46.7-windows-x64.zip`; if missing, download it from the official Spicetify GitHub release and verify its SHA-256
 2. Publish self-contained single-file builds with `BundleSpicetify=false` (Lite) and `BundleSpicetify=true` (Offline Full)
-3. Produce `dist\SpotifyRepeatLock-v2.2.1-Lite.7z` and `dist\SpotifyRepeatLock-v2.2.1-Offline-Full.7z` using 7-Zip maximum compression (LZMA2)
+3. Produce `dist\SpotifyRepeatLock-v2.2.2-Lite.7z` and `dist\SpotifyRepeatLock-v2.2.2-Offline-Full.7z` using 7-Zip maximum compression (LZMA2)
 
 The offline Spicetify package comes from the official repository release page: <https://github.com/spicetify/cli/releases/tag/v2.46.7>. Its SHA-256 is `C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E`.
 

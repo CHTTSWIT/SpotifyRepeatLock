@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -33,7 +33,7 @@ public partial class MainWindow : Window
         public bool Expanded { get; set; }
     }
 
-    private const string AppVersion = "v2.2.1";
+    private const string AppVersion = "v2.2.2";
     private static readonly string[] MenuControlKeys = { "controlTitle", "controlOne", "controlContext" };
     private static readonly string[] MenuNativeKeys = { "nativeTitle", "nativeOne", "nativeContext" };
     private readonly AppSettings _settings;
@@ -923,6 +923,8 @@ private void SyncMenuCustomPanel()
         {
             Title = L.T("features.custom.import.dialogTitle"),
             Filter = L.T("features.custom.fileFilter"),
+            InitialDirectory = Paths.DownloadsDir,
+            RestoreDirectory = true,
             CheckFileExists = true,
             Multiselect = false
         };
@@ -992,6 +994,8 @@ private void SyncMenuCustomPanel()
         {
             Title = L.T("features.custom.export.dialogTitle"),
             Filter = L.T("features.custom.fileFilter"),
+            InitialDirectory = Paths.DownloadsDir,
+            RestoreDirectory = true,
             FileName = $"SpotifyRepeatLock-Profiles-{DateTime.Now:yyyyMMdd-HHmm}.json",
             DefaultExt = ".json",
             AddExtension = true,

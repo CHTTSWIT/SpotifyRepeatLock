@@ -1,4 +1,5 @@
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 
 namespace SpotifyRepeatLock.Services;
@@ -128,6 +129,38 @@ public static class Paths
     public static string InjectedExtensionPath => Path.Combine(SpotifyXpuiDir, "extensions", "repeat-lock.js");
     public static string BackupPath => Path.Combine(SpicetifyConfigDir, "Backup", "xpui.spa");
     public static string SettingsFile => Path.Combine(AppData, "SpotifyRepeatLock", "settings.json");
+
+    [DllImport("shell32.dll")]
+    private static extern int SHGetKnownFolderPath(ref Guid rfid, uint dwFlags, IntPtr hToken, out IntPtr ppszPath);
+
+    public static string DownloadsDir
+    {
+        get
+        {
+            try
+            {
+                var id = new Guid("374DE290-123F-4565-9164-39C4925E467B");
+                if (SHGetKnownFolderPath(ref id, 0, IntPtr.Zero, out IntPtr buffer) == 0 && buffer != IntPtr.Zero)
+                {
+                    try
+                    {
+                        string? path = Marshal.PtrToStringUni(buffer);
+                        if (!string.IsNullOrWhiteSpace(path) && Directory.Exists(path)) return path!;
+                    }
+                    finally
+                    {
+                        Marshal.FreeCoTaskMem(buffer);
+                    }
+                }
+            }
+            catch
+            {
+            }
+            string fallback = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
+            if (Directory.Exists(fallback)) return fallback;
+            return Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        }
+    }
 }
 
 public sealed class ProgressUpdate
