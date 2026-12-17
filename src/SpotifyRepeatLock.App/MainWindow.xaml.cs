@@ -13,7 +13,7 @@ namespace SpotifyRepeatLock;
 
 public partial class MainWindow : Window
 {
-    private const string AppVersion = "v2.1.0";
+    private const string AppVersion = "v2.1.1";
     private readonly AppSettings _settings;
     private readonly DispatcherTimer _busyTimer;
     private readonly SolidColorBrush _greenBrush = new(Color.FromRgb(30, 215, 96));

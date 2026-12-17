@@ -5,7 +5,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $MyInvocation.MyCommand.Path
-$version = '2.1.0'
+$version = '2.1.1'
 $spicetifyVersion = '2.46.7'
 $spicetifySha = 'C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E'
 $spicetifyUrl = "https://github.com/spicetify/cli/releases/download/v$spicetifyVersion/spicetify-$spicetifyVersion-windows-x64.zip"
@@ -16,6 +16,17 @@ $spicetifyZip = Join-Path $buildDir "spicetify-$spicetifyVersion-windows-x64.zip
 
 New-Item -ItemType Directory -Force -Path $buildDir | Out-Null
 New-Item -ItemType Directory -Force -Path $distDir | Out-Null
+
+$sevenZip = $null
+$sevenZipCommand = Get-Command '7z' -ErrorAction SilentlyContinue
+if ($sevenZipCommand) {
+    $sevenZip = $sevenZipCommand.Source
+} else {
+    foreach ($candidate in @('C:\Program Files\7-Zip\7z.exe', 'C:\Program Files (x86)\7-Zip\7z.exe')) {
+        if (Test-Path -LiteralPath $candidate) { $sevenZip = $candidate; break }
+    }
+}
+if (-not $sevenZip) { throw '7-Zip (7z.exe) is required to build release archives.' }
 
 if (-not (Test-Path $spicetifyZip)) {
     $ProgressPreference = 'SilentlyContinue'
@@ -48,7 +59,7 @@ function Build-Edition {
         '--self-contained', 'true',
         '-p:PublishSingleFile=true',
         '-p:IncludeNativeLibrariesForSelfExtract=true',
-        '-p:EnableCompressionInSingleFile=true',
+        '-p:EnableCompressionInSingleFile=false',
         '-p:DebugType=none',
         '-p:DebugSymbols=false',
         "-p:BundleSpicetify=$bundleValue",
@@ -72,12 +83,13 @@ function Build-Edition {
     New-Item -ItemType Directory -Force -Path $licenseDir | Out-Null
     Copy-Item -LiteralPath (Join-Path $repo 'third_party\Spicetify-LICENSE.txt') -Destination (Join-Path $licenseDir 'Spicetify-LICENSE.txt')
     $zipPath = Join-Path $distDir $ZipName
-    if (Test-Path $zipPath) { Remove-Item -Force -LiteralPath $zipPath }
-    Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zipPath -CompressionLevel Optimal -Force
+    if (Test-Path -LiteralPath $zipPath) { Remove-Item -Force -LiteralPath $zipPath }
+    & $sevenZip a -t7z -m0=lzma2 -mx=9 -mfb=273 -md=256m -ms=on $zipPath (Join-Path $stage '*') | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "7-Zip failed for $Name" }
     $size = (Get-Item -LiteralPath $zipPath).Length
     $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zipPath).Hash
     Write-Output "$EditionLabel $ZipName $size bytes SHA256=$hash"
 }
 
-Build-Edition -Name 'lite' -ZipName "SpotifyRepeatLock-v$version-Lite.zip" -Bundle $false -EditionLabel 'Lite'
-Build-Edition -Name 'full' -ZipName "SpotifyRepeatLock-v$version-Offline-Full.zip" -Bundle $true -EditionLabel 'Offline-Full'
+Build-Edition -Name 'lite' -ZipName "SpotifyRepeatLock-v$version-Lite.7z" -Bundle $false -EditionLabel 'Lite'
+Build-Edition -Name 'full' -ZipName "SpotifyRepeatLock-v$version-Offline-Full.7z" -Bundle $true -EditionLabel 'Offline-Full'
