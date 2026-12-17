@@ -211,6 +211,76 @@ public static class L
         Add("about.license", "基于 MIT 许可证开源", "以 MIT 授權條款開源", "Open source under the MIT License");
         Add("about.edition.lite.desc", "小巧单文件，缺少 Spicetify 时自动从官方 GitHub 仓库下载。", "輕巧單一檔案，缺少 Spicetify 時自動從官方 GitHub 儲存庫下載。", "Compact single file. Fetches Spicetify from the official GitHub repository when missing.");
         Add("about.edition.full.desc", "内嵌完整 Spicetify 安装包，不联网也能完成安装。", "內嵌完整 Spicetify 安裝包，不聯網也能完成安裝。", "Embeds the full Spicetify package so installation works completely offline.");
+
+        Add("nav.about.home", "关于软件", "關於軟體", "About the app");
+        Add("nav.about.theme", "主题", "主題", "Theme");
+        Add("nav.about.color", "颜色", "顏色", "Colors");
+        Add("nav.about.animation", "动画", "動畫", "Animations");
+
+        Add("theme.title", "主题", "主題", "Theme");
+        Add("theme.subtitle", "在浅色与深色标准主题之间切换，或选择一套精选主题配色。所有更改都会立即生效并自动保存。", "在淺色與深色標準主題之間切換，或選擇一套精選主題配色。所有變更都會立即生效並自動儲存。", "Switch between light and dark standard themes, or pick a curated color theme. Changes apply instantly and save automatically.");
+        Add("theme.mode.title", "标准主题", "標準主題", "Standard theme");
+        Add("theme.mode.desc", "选择深色、浅色，或让界面跟随 Windows 系统外观自动切换。", "選擇深色、淺色，或讓介面跟隨 Windows 系統外觀自動切換。", "Choose dark, light, or let the app follow your Windows appearance automatically.");
+        Add("theme.mode.dark", "深色", "深色", "Dark");
+        Add("theme.mode.darkDesc", "经典墨黑底色与鲜明强调色", "經典墨黑底色與鮮明強調色", "Classic ink-black base with vivid accents");
+        Add("theme.mode.light", "浅色", "淺色", "Light");
+        Add("theme.mode.lightDesc", "清爽明亮的日间界面", "清爽明亮的日間介面", "Clean and bright daytime interface");
+        Add("theme.mode.system", "跟随系统", "跟隨系統", "System");
+        Add("theme.mode.systemDesc", "随 Windows 外观设置自动切换", "隨 Windows 外觀設定自動切換", "Follows your Windows appearance setting");
+        Add("theme.preset.title", "精选主题配色", "精選主題配色", "Curated color themes");
+        Add("theme.preset.desc", "一键切换整套强调色方案；需要更精细的颜色可在「颜色」页面自定义。", "一鍵切換整套強調色方案；需要更精細的顏色可在「顏色」頁面自訂。", "Switch the whole accent palette in one click. Fine-tune any color on the Colors page.");
+        Add("theme.preview.title", "效果预览", "效果預覽", "Live preview");
+        Add("theme.preview.desc", "以下控件会实时反映当前主题与强调色。", "以下控制項會即時反映目前主題與強調色。", "These controls reflect the current theme and accent color in real time.");
+        Add("theme.preview.sample", "一键锁定", "一鍵鎖定", "Lock now");
+        Add("theme.preview.tag", "SpotifyRepeatLock", "SpotifyRepeatLock", "SpotifyRepeatLock");
+
+        Add("color.title", "颜色自定义", "顏色自訂", "Custom colors");
+        Add("color.subtitle", "自定义界面强调色。可以从预设色板中选择，也可以直接输入十六进制颜色值。", "自訂介面強調色。可以從預設色板中選擇，也可以直接輸入十六進位顏色值。", "Customize the interface accent color. Pick from the palette or enter a hex value directly.");
+        Add("color.current", "当前强调色", "目前強調色", "Current accent color");
+        Add("color.palette.title", "预设色板", "預設色板", "Preset palette");
+        Add("color.palette.desc", "点击任意色块立即应用。", "點擊任意色塊立即套用。", "Click any swatch to apply it instantly.");
+        Add("color.custom.title", "自定义颜色", "自訂顏色", "Custom color");
+        Add("color.custom.desc", "输入 6 位十六进制颜色值，例如 #3B82F6，然后点击应用或在输入框中按回车。", "輸入 6 位十六進位顏色值，例如 #3B82F6，然後點擊套用或在輸入框中按 Enter。", "Enter a 6-digit hex color such as #3B82F6, then click Apply or press Enter.");
+        Add("color.placeholder", "输入 #RRGGBB", "輸入 #RRGGBB", "Enter #RRGGBB");
+        Add("color.apply", "应用颜色", "套用顏色", "Apply color");
+        Add("color.reset", "恢复默认", "恢復預設", "Reset to default");
+        Add("color.invalid", "颜色格式无效，请输入类似 #1ED760 的 6 位十六进制颜色。", "顏色格式無效，請輸入類似 #1ED760 的 6 位十六進位顏色。", "Invalid color. Enter a 6-digit hex value such as #1ED760.");
+        Add("color.applied", "已应用颜色 {0}。", "已套用顏色 {0}。", "Applied color {0}.");
+        Add("color.resetDone", "已恢复默认强调色 {0}。", "已恢復預設強調色 {0}。", "Restored the default accent color {0}.");
+        Add("color.followPreset", "已应用主题配色「{0}」。", "已套用主題配色「{0}」。", "Applied theme color “{0}”.");
+        Add("color.customName", "自定义颜色", "自訂顏色", "Custom color");
+
+        Add("accent.green", "经典绿", "經典綠", "Classic Green");
+        Add("accent.teal", "青碧", "青碧", "Teal");
+        Add("accent.sky", "天空蓝", "天空藍", "Sky");
+        Add("accent.blue", "海洋蓝", "海洋藍", "Ocean Blue");
+        Add("accent.indigo", "靛蓝", "靛藍", "Indigo");
+        Add("accent.violet", "紫罗兰", "紫羅蘭", "Violet");
+        Add("accent.magenta", "洋红", "洋紅", "Magenta");
+        Add("accent.pink", "樱花粉", "櫻花粉", "Pink");
+        Add("accent.rose", "玫瑰红", "玫瑰紅", "Rose");
+        Add("accent.red", "绯红", "緋紅", "Red");
+        Add("accent.orange", "落日橙", "落日橙", "Sunset Orange");
+        Add("accent.amber", "琥珀金", "琥珀金", "Amber");
+        Add("accent.yellow", "柠檬黄", "檸檬黃", "Lemon");
+        Add("accent.lime", "青柠", "青檸", "Lime");
+        Add("accent.slate", "石墨灰", "石墨灰", "Graphite");
+
+        Add("anim.title", "动画效果", "動畫效果", "Animations");
+        Add("anim.subtitle", "控制界面的过渡与动效。关闭后页面将立即切换，背景光晕与卡片悬停动效也会停止。", "控制介面的過渡與動效。關閉後頁面將立即切換，背景光暈與卡片懸停動效也會停止。", "Control interface transitions and motion. When turned off, pages switch instantly and the ambient glow and card hover effects stop.");
+        Add("anim.toggle.title", "启用动画效果", "啟用動畫效果", "Enable animations");
+        Add("anim.toggle.desc", "包括页面切换动画、卡片悬停浮起、侧栏按钮按压缩放以及背景光晕呼吸效果。", "包括頁面切換動畫、卡片懸停浮起、側欄按鈕按壓縮放以及背景光暈呼吸效果。", "Includes page transitions, card hover lift, button press scaling and the breathing ambient glow.");
+        Add("anim.speed.title", "动画速度", "動畫速度", "Animation speed");
+        Add("anim.speed.desc", "调整页面切换等过渡效果的持续时间。", "調整頁面切換等過渡效果的持續時間。", "Adjust how long page transitions and other motion effects last.");
+        Add("anim.speed.slow", "慢", "慢", "Slow");
+        Add("anim.speed.normal", "标准", "標準", "Standard");
+        Add("anim.speed.fast", "快", "快", "Fast");
+        Add("anim.transition.title", "页面切换效果", "頁面切換效果", "Page transition");
+        Add("anim.transition.desc", "选择切换侧边栏页面时的入场动画。", "選擇切換側邊欄頁面時的入場動畫。", "Choose the entrance animation when switching sidebar pages.");
+        Add("anim.transition.slide", "滑动", "滑動", "Slide");
+        Add("anim.transition.fade", "淡入", "淡入", "Fade");
+        Add("anim.transition.zoom", "缩放", "縮放", "Zoom");
+        Add("anim.transition.none", "无", "無", "None");
     }
 
     private static void Add(string key, string szh, string tzh, string en)

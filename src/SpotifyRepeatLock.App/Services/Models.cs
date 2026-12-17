@@ -14,6 +14,11 @@ public sealed class AppSettings
     public MenuConfig MenuCustom { get; set; } = new();
     public List<MenuProfile> MenuProfiles { get; set; } = new();
     public string ActiveMenuProfile { get; set; } = "";
+    public string ThemeMode { get; set; } = "dark";
+    public string AccentColor { get; set; } = "";
+    public bool AnimationsEnabled { get; set; } = true;
+    public string AnimationSpeed { get; set; } = "normal";
+    public string PageTransition { get; set; } = "slide";
 }
 
 public sealed class MenuConfig
@@ -80,6 +85,10 @@ public static class SettingsStore
                     data.MenuProfiles = data.MenuProfiles.Where(p => p != null && !string.IsNullOrWhiteSpace(p.Name)).ToList();
                     foreach (var profile in data.MenuProfiles) profile.Config ??= new MenuConfig();
                     data.ActiveMenuProfile ??= "";
+                    if (data.ThemeMode is not ("dark" or "light" or "system")) data.ThemeMode = "dark";
+                    data.AccentColor = ThemeService.NormalizeHex(data.AccentColor) ?? "";
+                    if (data.AnimationSpeed is not ("slow" or "normal" or "fast")) data.AnimationSpeed = "normal";
+                    if (data.PageTransition is not ("slide" or "fade" or "zoom" or "none")) data.PageTransition = "slide";
                     return data;
                 }
             }
