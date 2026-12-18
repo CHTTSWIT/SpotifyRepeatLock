@@ -1726,6 +1726,21 @@
 .demo-onboarding-continue { margin-top: 22px; width: 186px; height: 38px; border: 0; border-radius: 999px; background: linear-gradient(180deg, var(--demo-accent-grad-top), var(--demo-accent-grad-bot)); color: var(--demo-accent-contrast); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
 .demo-onboarding-continue:hover { filter: brightness(1.05); }
 .demo-onboarding-foot { margin-top: 14px; font-size: 10.5px; color: var(--demo-muted); }
+
+.demo-window { aspect-ratio: 1116 / 696; }
+.d-page .mt10 { margin-top: 10px !important; }
+.d-page .mt12 { margin-top: 12px !important; }
+.d-page .mt16 { margin-top: 16px !important; }
+.d-page .mt18 { margin-top: 18px !important; }
+.d-page .mt20 { margin-top: 20px !important; }
+.d-page .d-card.mt12 { margin-top: 12px !important; }
+.d-page .d-card.mt20 { margin-top: 20px !important; }
+.d-btn.primary { height: 42px; padding: 0 20px; font-size: 13px; }
+.d-btn.sm36.primary { height: 36px; padding: 0 16px; font-size: 13px; }
+.d-btn.sm.primary { height: 34px; padding: 0 14px; font-size: 12px; }
+
+.d-about-btns .d-btn { height: 38px; padding: 0 13px; font-size: 12.5px; }
+.d-about-btns .d-btn.primary { height: 38px; padding: 0 16px; font-size: 13px; }
 </style>
 
 </head>
@@ -2607,7 +2622,8 @@
     vars['--radius-medium'] = Math.round(card * 0.70) + 'px';
     vars['--radius-small'] = Math.round(card * 0.50) + 'px';
     vars['--ctrl-radius'] = vars['--radius-small'];
-    vars['--ui-scale'] = demo.uiScaleEnabled ? String(demo.uiScale) : '1';
+    var fitBase = win.clientWidth > 0 ? win.clientWidth / 1116 : 1;
+    vars['--ui-scale'] = String((demo.uiScaleEnabled ? demo.uiScale : 1) * fitBase);
     var dur = 0;
     if (demo.animationsEnabled) dur = demo.animSpeed === 'slow' ? 374 : demo.animSpeed === 'fast' ? 121 : 220;
     vars['--anim-dur'] = dur + 'ms';
@@ -3969,12 +3985,12 @@ function emptyOverrides() {
       activePage: 'overview', aboutOpen: false, language: initialLang,
       standardTheme: 'dark', customThemeEnabled: false, customThemeColor: '#5B21B6', themeHSV: hexToHsv('#5B21B6'), themePickerMode: 'wheel', themeExpanded: false,
       themeSaved: ['#5B21B6', '#0F766E', '#B45309'], themeStatus: '', themeStatusErr: false,
-      accentEnabled: true, accent: '#38BDF8', accentHSV: hexToHsv('#38BDF8'), accentPickerMode: 'classic', accentExpanded: true,
+      accentEnabled: true, accent: '#38BDF8', accentHSV: hexToHsv('#38BDF8'), accentPickerMode: 'wheel', accentExpanded: true,
       accentSaved: ['#38BDF8', '#818CF8', '#C084FC', '#F472B6', '#FB923C'], accentStatus: '', accentStatusErr: false,
       appIconEnabled: true, appIconMode: 'theme', appIconCustomColor: '#1ED760', iconHSV: hexToHsv('#1ED760'), appIconExpanded: false, iconStatus: '', iconStatusErr: false,
       windowCornerEnabled: true, cornerRadius: 28, cornerExpanded: false, cardRoundingEnabled: true, cardRoundingExpanded: false,
       uiScaleEnabled: true, uiScale: 0.85, uiScaleExpanded: false,
-      animationsEnabled: true, animSpeed: 'normal', pageTransition: 'slide', animationExpanded: false, startupAnim: true,
+      animationsEnabled: true, animSpeed: 'normal', pageTransition: 'slide', animationExpanded: true, startupAnim: true,
       controlMenuEnabled: true, controlIconsEnabled: true, controlCustomExpanded: false,
       nativeMenuEnabled: true, nativeCustomExpanded: false,
       menus: emptyOverrides(), openIconMenu: null, iconSelectUp: false,
@@ -4045,6 +4061,13 @@ function emptyOverrides() {
           render(false);
         }
       }).observe(document.body, { attributes: true, attributeFilter: ['data-lang'] });
+    }
+    var fitRo = null;
+    if (window.ResizeObserver) {
+      fitRo = new ResizeObserver(function () { if (!demo) return; applyThemeState(); });
+      fitRo.observe(win);
+    } else {
+      window.addEventListener('resize', function () { if (demo) applyThemeState(); });
     }
     render(true);
   }
