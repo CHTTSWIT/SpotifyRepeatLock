@@ -1367,8 +1367,8 @@
                                             <RadioButton x:Name="UiScale50" GroupName="UiScale" Style="{StaticResource LangSegment}" Tag="0.5" Checked="UiScaleOption_Checked" Margin="0,0,8,0"/>
                                             <RadioButton x:Name="UiScale75" GroupName="UiScale" Style="{StaticResource LangSegment}" Tag="0.75" Checked="UiScaleOption_Checked" Margin="0,0,8,0"/>
                                             <RadioButton x:Name="UiScale85" GroupName="UiScale" Style="{StaticResource LangSegment}" Tag="0.85" Checked="UiScaleOption_Checked" Margin="0,0,8,0"/>
-                                            <RadioButton x:Name="UiScale100" GroupName="UiScale" Style="{StaticResource LangSegment}" Tag="1.0" Checked="UiScaleOption_Checked" Margin="0,0,8,0"/>
-                                            <RadioButton x:Name="UiScale125" GroupName="UiScale" Style="{StaticResource LangSegment}" Tag="1.25" Checked="UiScaleOption_Checked"/>
+                                            <RadioButton x:Name="UiScale95" GroupName="UiScale" Style="{StaticResource LangSegment}" Tag="0.95" Checked="UiScaleOption_Checked" Margin="0,0,8,0"/>
+                                            <RadioButton x:Name="UiScale100" GroupName="UiScale" Style="{StaticResource LangSegment}" Tag="1.0" Checked="UiScaleOption_Checked"/>
                                         </StackPanel>
                                     </StackPanel>
                                 </StackPanel>

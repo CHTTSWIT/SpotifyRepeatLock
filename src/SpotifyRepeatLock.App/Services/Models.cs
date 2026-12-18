@@ -126,7 +126,7 @@ public static class SettingsStore
                         .ToList();
                     if (data.AppIconColorMode is not ("theme" or "accent" or "brand" or "custom")) data.AppIconColorMode = "accent";
                     data.CustomIconColor = ThemeService.NormalizeHex(data.CustomIconColor) ?? ThemeService.DefaultAccent;
-                    double[] scales = { 0.5, 0.75, 0.85, 1.0, 1.25 };
+                    double[] scales = { 0.5, 0.75, 0.85, 0.95, 1.0 };
                     if (double.IsNaN(data.UiScale) || double.IsInfinity(data.UiScale)) data.UiScale = 1.0;
                     data.UiScale = scales.OrderBy(s => Math.Abs(s - data.UiScale)).First();
                     if (data.CornerRadius < ThemeService.MinCornerRadius || data.CornerRadius > ThemeService.MaxCornerRadius) data.CornerRadius = ThemeService.DefaultCornerRadius;

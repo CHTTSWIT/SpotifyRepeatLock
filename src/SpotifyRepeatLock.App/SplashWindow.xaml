@@ -113,21 +113,21 @@
                 </Border.RenderTransform>
             </Border>
 
-            <Border x:Name="IconHalo" Width="184" Height="184" CornerRadius="46" BorderBrush="#24FFFFFF" BorderThickness="1" Background="#14000000" Opacity="0" RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False">
+            <Border x:Name="IconHalo" Width="184" Height="184" CornerRadius="46" BorderBrush="#24FFFFFF" BorderThickness="1" Background="#14000000" Opacity="0" Visibility="Collapsed" RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False">
                 <Border.RenderTransform>
                     <ScaleTransform x:Name="IconHaloScale" ScaleX="0.8" ScaleY="0.8"/>
                 </Border.RenderTransform>
             </Border>
 
-            <Border x:Name="IconCard" Width="170" Height="170" CornerRadius="42" Background="#0A120E" BorderThickness="1" BorderBrush="#4DFFFFFF" RenderTransformOrigin="0.5,0.5">
+            <Border x:Name="IconCard" Width="170" Height="170" CornerRadius="0" Background="Transparent" BorderThickness="0" RenderTransformOrigin="0.5,0.5">
                 <Border.RenderTransform>
                     <TransformGroup>
                         <RotateTransform x:Name="IconTilt" Angle="0"/>
                         <ScaleTransform x:Name="IconScale" ScaleX="0.55" ScaleY="0.55"/>
                     </TransformGroup>
                 </Border.RenderTransform>
-                <Grid ClipToBounds="True">
-                    <Ellipse x:Name="Highlight" Width="154" Height="154" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" IsHitTestVisible="False">
+                <Grid>
+                    <Ellipse x:Name="Highlight" Width="154" Height="154" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" Visibility="Collapsed" IsHitTestVisible="False">
                         <Ellipse.Fill>
                             <RadialGradientBrush>
                                 <GradientStop Color="#70FFFFFF" Offset="0"/>
@@ -138,7 +138,7 @@
                             <TranslateTransform x:Name="HighlightShift" X="-160"/>
                         </Ellipse.RenderTransform>
                     </Ellipse>
-                    <controls:BrandIcon x:Name="IconImage" Margin="8"/>
+                    <controls:BrandIcon x:Name="IconImage" Margin="0" ShowBadge="False"/>
                 </Grid>
             </Border>
         </Grid>

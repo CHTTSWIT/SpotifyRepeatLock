@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -36,7 +36,7 @@ public partial class MainWindow : Window
         public bool Expanded { get; set; }
     }
 
-    private const string AppVersion = "v2.3.0-beta.5";
+    private const string AppVersion = "v2.3.0-beta.6";
     private static readonly string[] MenuControlKeys = { "controlTitle", "controlOne", "controlContext" };
     private static readonly string[] MenuNativeKeys = { "nativeTitle", "nativeOne", "nativeContext" };
     private readonly AppSettings _settings;
@@ -201,7 +201,7 @@ public partial class MainWindow : Window
 
     private static double NormalizeUiScale(double scale)
     {
-        double[] scales = { 0.5, 0.75, 0.85, 1.0, 1.25 };
+        double[] scales = { 0.5, 0.75, 0.85, 0.95, 1.0 };
         if (double.IsNaN(scale) || double.IsInfinity(scale)) return 1.0;
         return scales.OrderBy(s => Math.Abs(s - scale)).First();
     }
@@ -236,7 +236,7 @@ public partial class MainWindow : Window
         RootGrid.Clip = null;
         RootGrid.OpacityMask = null;
         if (TitleBarBorder != null) TitleBarBorder.CornerRadius = new CornerRadius(inner, inner, 0, 0);
-        if (SidebarBorder != null) SidebarBorder.CornerRadius = new CornerRadius(0, 0, inner, 0);
+        if (SidebarBorder != null) SidebarBorder.CornerRadius = new CornerRadius(0, 0, 0, inner);
         if (GlowTop != null) GlowTop.CornerRadius = new CornerRadius(inner);
         if (GlowBottom != null) GlowBottom.CornerRadius = new CornerRadius(inner);
     }
@@ -453,7 +453,7 @@ public partial class MainWindow : Window
         UiScale75.Content = "75%";
         UiScale85.Content = "85%";
         UiScale100.Content = "100%";
-        UiScale125.Content = "125%";
+        UiScale95.Content = "95%";
         UiScaleTitle.Text = L.T("theme.scale.title");
         UiScaleDesc.Text = L.T("theme.scale.desc");
         ThemeCornerTitle.Text = L.T("theme.corner.title");
@@ -1939,7 +1939,7 @@ private Style? _cardBorderStyle;
         UiScale75.IsChecked = Math.Abs(scale - 0.75) < 0.001;
         UiScale85.IsChecked = Math.Abs(scale - 0.85) < 0.001;
         UiScale100.IsChecked = Math.Abs(scale - 1.0) < 0.001;
-        UiScale125.IsChecked = Math.Abs(scale - 1.25) < 0.001;
+        UiScale95.IsChecked = Math.Abs(scale - 0.95) < 0.001;
         UiScaleToggle.IsChecked = _settings.UiScaleEnabled;
         AccentCustomToggle.IsChecked = _settings.AccentCustomEnabled;
         AnimationToggle.IsChecked = _settings.AnimationsEnabled;

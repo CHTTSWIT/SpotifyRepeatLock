@@ -18,6 +18,10 @@ public sealed class BrandIcon : FrameworkElement
         nameof(BackgroundBrush), typeof(Brush), typeof(BrandIcon),
         new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
 
+    public static readonly DependencyProperty ShowBadgeProperty = DependencyProperty.Register(
+        nameof(ShowBadge), typeof(bool), typeof(BrandIcon),
+        new FrameworkPropertyMetadata(true, FrameworkPropertyMetadataOptions.AffectsRender));
+
     public Brush? IconBrush
     {
         get => (Brush?)GetValue(IconBrushProperty);
@@ -28,6 +32,12 @@ public sealed class BrandIcon : FrameworkElement
     {
         get => (Brush?)GetValue(BackgroundBrushProperty);
         set => SetValue(BackgroundBrushProperty, value);
+    }
+
+    public bool ShowBadge
+    {
+        get => (bool)GetValue(ShowBadgeProperty);
+        set => SetValue(ShowBadgeProperty, value);
     }
 
     public BrandIcon()
@@ -55,37 +65,42 @@ public sealed class BrandIcon : FrameworkElement
         Brush fg = IconBrush ?? Brushes.White;
         dc.PushTransform(new TranslateTransform(ox, oy));
         dc.PushTransform(new ScaleTransform(size / 100.0, size / 100.0));
+        if (!ShowBadge) dc.PushTransform(new TranslateTransform(9, -8));
 
         dc.DrawGeometry(fg, null, MarkOuter);
         dc.DrawGeometry(bg, null, MarkWaves);
+        if (!ShowBadge) dc.Pop();
 
-        Point badgeCenter = new(77, 23);
-        double badgeRadius = 20.5;
-        var badgeBorder = new Pen(fg, 3.0);
-        dc.DrawEllipse(bg, badgeBorder, badgeCenter, badgeRadius, badgeRadius);
-
-        var loopPen = new Pen(fg, 2.5) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round };
-        double loopR = 8.4;
-        Point topStart = Polar(badgeCenter, loopR, 190);
-        Point topEnd = Polar(badgeCenter, loopR, 335);
-        DrawArc(dc, loopPen, badgeCenter, topStart, topEnd, SweepDirection.Clockwise);
-        DrawArrow(dc, fg, badgeCenter, loopR, 335, 4.4);
-
-        Point bottomStart = Polar(badgeCenter, loopR, 10);
-        Point bottomEnd = Polar(badgeCenter, loopR, 155);
-        DrawArc(dc, loopPen, badgeCenter, bottomStart, bottomEnd, SweepDirection.Clockwise);
-        DrawArrow(dc, fg, badgeCenter, loopR, 155, 4.4);
-
-        var onePen = new Pen(fg, 2.4) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round };
-        var one = new StreamGeometry();
-        using (StreamGeometryContext ctx = one.Open())
+        if (ShowBadge)
         {
-            ctx.BeginFigure(new Point(75.2, 20.6), false, false);
-            ctx.LineTo(new Point(78.4, 18.2), true, false);
-            ctx.LineTo(new Point(78.4, 28.2), true, false);
+            Point badgeCenter = new(77, 23);
+            double badgeRadius = 20.5;
+            var badgeBorder = new Pen(fg, 3.0);
+            dc.DrawEllipse(bg, badgeBorder, badgeCenter, badgeRadius, badgeRadius);
+
+            var loopPen = new Pen(fg, 2.5) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round };
+            double loopR = 8.4;
+            Point topStart = Polar(badgeCenter, loopR, 190);
+            Point topEnd = Polar(badgeCenter, loopR, 335);
+            DrawArc(dc, loopPen, badgeCenter, topStart, topEnd, SweepDirection.Clockwise);
+            DrawArrow(dc, fg, badgeCenter, loopR, 335, 4.4);
+
+            Point bottomStart = Polar(badgeCenter, loopR, 10);
+            Point bottomEnd = Polar(badgeCenter, loopR, 155);
+            DrawArc(dc, loopPen, badgeCenter, bottomStart, bottomEnd, SweepDirection.Clockwise);
+            DrawArrow(dc, fg, badgeCenter, loopR, 155, 4.4);
+
+            var onePen = new Pen(fg, 2.4) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round };
+            var one = new StreamGeometry();
+            using (StreamGeometryContext ctx = one.Open())
+            {
+                ctx.BeginFigure(new Point(75.2, 20.6), false, false);
+                ctx.LineTo(new Point(78.4, 18.2), true, false);
+                ctx.LineTo(new Point(78.4, 28.2), true, false);
+            }
+            one.Freeze();
+            dc.DrawGeometry(null, onePen, one);
         }
-        one.Freeze();
-        dc.DrawGeometry(null, onePen, one);
 
         dc.Pop();
         dc.Pop();
