@@ -36,7 +36,7 @@ public partial class MainWindow : Window
         public bool Expanded { get; set; }
     }
 
-    private const string AppVersion = "v2.3.0-beta.6";
+    private const string AppVersion = "v2.3.0-beta.7";
     private static readonly string[] MenuControlKeys = { "controlTitle", "controlOne", "controlContext" };
     private static readonly string[] MenuNativeKeys = { "nativeTitle", "nativeOne", "nativeContext" };
     private readonly AppSettings _settings;
@@ -228,9 +228,9 @@ public partial class MainWindow : Window
         WindowShadow2.CornerRadius = new CornerRadius(radius > 0 ? radius + 3 : 0);
         WindowShadow3.CornerRadius = new CornerRadius(radius > 0 ? radius + 2 : 0);
         WindowShadow4.CornerRadius = new CornerRadius(radius > 0 ? radius + 1 : 0);
-        WindowSurface.BorderThickness = maximized ? new Thickness(0) : new Thickness(1);
+        WindowSurface.BorderThickness = new Thickness(0);
         double scale = _uiScale > 0 ? _uiScale : 1.0;
-        double inner = radius > 0 ? Math.Max(0, (radius - 1) / scale) : 0;
+        double inner = radius > 0 ? radius / scale : 0;
         WindowSurface.Clip = null;
         WindowSurface.OpacityMask = null;
         RootGrid.Clip = null;

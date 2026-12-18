@@ -27,7 +27,7 @@
             <Border x:Name="WindowShadow3" CornerRadius="18" Background="#12000000" Margin="-2"/>
             <Border x:Name="WindowShadow4" CornerRadius="17" Background="#1A000000" Margin="-1"/>
         </Grid>
-        <Border x:Name="WindowSurface" CornerRadius="16" Background="{DynamicResource BgBrush}" BorderBrush="{DynamicResource WindowEdgeBrush}" BorderThickness="1">
+        <Border x:Name="WindowSurface" CornerRadius="16" Background="{DynamicResource BgBrush}">
             <Grid x:Name="RootGrid" Background="Transparent">
         <Grid.RowDefinitions>
             <RowDefinition Height="46"/>

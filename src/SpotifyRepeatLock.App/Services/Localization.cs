@@ -258,7 +258,7 @@ public static class L
         Add("theme.scale.title", "界面缩放", "介面縮放", "Interface scale");
         Add("theme.scale.desc", "开启总开关并展开二级菜单后，可在 50%、75%、85%、95%、100% 五档之间切换；仅缩放软件内容，窗口本身尺寸保持不变，关闭总开关则恢复 100%，设置自动保存。", "開啟總開關並展開二級選單後，可在 50%、75%、85%、95%、100% 五檔之間切換；僅縮放軟體內容，視窗本身尺寸保持不變，關閉總開關則恢復 100%，設定自動儲存。", "Turn on the master switch and open the secondary menu to pick from 50%, 75%, 85%, 95% or 100%. Only the app content scales while the window itself keeps its size; turning the switch off restores 100%. The setting is saved automatically.");
         Add("theme.corner.title", "边角圆润度", "邊角圓潤度", "Corner roundness");
-        Add("theme.corner.desc", "调整软件窗口外边缘的圆角。开启窗口边缘圆角后，可在下方二级菜单中进一步选择是否让卡片圆角同步启用。", "調整軟體視窗邊緣的圓角。開啟視窗邊緣圓角後，可在下方二級選單中進一步選擇是否讓卡片圓角同步啟用。", "Adjust the outer edge corners of the app window. Once window edge rounding is on, open the secondary menu below to optionally enable card rounding too.");
+        Add("theme.corner.desc", "调整软件窗口外边缘的圆角，外缘不额外显示描边。开启窗口边缘圆角后，可在下方二级菜单中进一步选择是否让卡片圆角同步启用。", "調整軟體視窗邊緣的圓角，外緣不額外顯示描邊。開啟視窗邊緣圓角後，可在下方二級選單中進一步選擇是否讓卡片圓角同步啟用。", "Adjust the outer edge corners of the app window without an extra outline around the edge. Once window edge rounding is on, open the secondary menu below to optionally enable card rounding too.");
         Add("theme.corner.sharp", "利落", "俐落", "Sharp");
         Add("theme.corner.round", "圆润", "圓潤", "Round");
         Add("theme.corner.menuTitle", "卡片圆角", "卡片圓角", "Card corners");
