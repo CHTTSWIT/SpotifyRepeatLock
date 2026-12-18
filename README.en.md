@@ -24,7 +24,7 @@ A modern Windows desktop app that keeps Spotify's repeat-one and repeat-all mode
 | **Profiles** | **About** |
 | ![Profiles page in English](assets/screenshot-config-en.png?v=3) | ![About page in English](assets/screenshot-about-en.png?v=3) |
 
-**Full feature showcase:** [Open the complete feature showcase](https://chttswit.github.io/SpotifyRepeatLock/showcase.html?lang=en&v=5) — includes an interactive live demo: adjust standard and custom themes, accent color, app icon color, window and card corners, interface content scaling, animations, menu labels and native built-in Spotify icons, and profiles directly in the browser with instant preview (loop-locking is locked and display-only in the web demo). Also includes 17 complete in-app screenshots and features covering first-run setup, feature settings and menu customization, profiles, About, themes, app icon, corners and UI scale, accent colors, animations, and startup animation, in Chinese and English.
+**Full feature showcase:** [Open the complete feature showcase](https://chttswit.github.io/SpotifyRepeatLock/showcase.html?lang=en&v=6) — includes an interactive live demo: adjust standard and custom themes, accent color, app icon color, window and card corners, interface content scaling, animations, menu labels and native built-in Spotify icons, and profiles directly in the browser with instant preview (loop-locking is locked and display-only in the web demo). Also includes 17 complete in-app screenshots and features covering first-run setup, feature settings and menu customization, profiles, About, themes, app icon, corners and UI scale, accent colors, animations, and startup animation, in Chinese and English.
 
 ## Features
 
