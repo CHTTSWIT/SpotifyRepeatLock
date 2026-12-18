@@ -696,7 +696,11 @@
   }
   var saved = null;
   try { saved = localStorage.getItem('srl-showcase-lang'); } catch (e) {}
-  if (saved === 'en' || saved === 'zh') {
+  var queryLang = '';
+  try { queryLang = new URLSearchParams(window.location.search).get('lang') || ''; } catch (e) {}
+  if (queryLang === 'en' || queryLang === 'zh') {
+    applyLang(queryLang, false);
+  } else if (saved === 'en' || saved === 'zh') {
     applyLang(saved, false);
   } else if ((navigator.language || '').toLowerCase().indexOf('en') === 0) {
     applyLang('en', false);
