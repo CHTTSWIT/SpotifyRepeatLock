@@ -20,11 +20,11 @@
 
 | 概览 | 功能设置 |
 | :---: | :---: |
-| ![简体中文 · 概览](assets/screenshot-zh.png) | ![简体中文 · 功能设置](assets/screenshot-features-zh.png) |
+| ![简体中文 · 概览](assets/screenshot-zh.png?v=3) | ![简体中文 · 功能设置](assets/screenshot-features-zh.png?v=3) |
 | **配置方案** | **关于软件** |
-| ![简体中文 · 配置方案](assets/screenshot-config-zh.png) | ![简体中文 · 关于软件](assets/screenshot-about-zh.png) |
+| ![简体中文 · 配置方案](assets/screenshot-config-zh.png?v=3) | ![简体中文 · 关于软件](assets/screenshot-about-zh.png?v=3) |
 
-**完整功能展示：** [打开完整功能展示页](https://chttswit.github.io/SpotifyRepeatLock/showcase.html?lang=zh) — 单页查看全部界面与功能，含主题、自定义主题色、强调色、动画、启动动画与关于界面，中英文对照。
+**完整功能展示：** [打开完整功能展示页](https://chttswit.github.io/SpotifyRepeatLock/showcase.html?lang=zh&v=3) — 单页查看 17 组完整界面与功能，覆盖首次启动、功能设置与菜单自定义、多套配置、关于软件、标准与自定义主题、应用图标、圆角与界面缩放、强调色、动画效果及启动动画，中英文对照。
 
 ## 功能特性
 
