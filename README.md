@@ -18,11 +18,13 @@
 
 ## 预览
 
-![简体中文主界面](assets/screenshot-zh.png)
+| 概览 | 功能设置 |
+| :---: | :---: |
+| ![简体中文 · 概览](assets/screenshot-zh.png) | ![简体中文 · 功能设置](assets/screenshot-features-zh.png) |
+| **配置方案** | **关于软件** |
+| ![简体中文 · 配置方案](assets/screenshot-config-zh.png) | ![简体中文 · 关于软件](assets/screenshot-about-zh.png) |
 
-![简体中文功能设置](assets/screenshot-features-zh.png)
-
-![简体中文配置页面](assets/screenshot-config-zh.png)
+**完整功能展示：** [打开完整功能展示页](https://chttswit.github.io/SpotifyRepeatLock/showcase.html) — 单页查看全部界面与功能，含主题、自定义主题色、强调色、动画、启动动画与关于界面，中英文对照。
 
 ## 功能特性
 

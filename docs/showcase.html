@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpotifyRepeatLock · Feature Showcase</title>
+<meta name="description" content="SpotifyRepeatLock v2.3.0 complete feature showcase with Chinese and English interface screenshots.">
+<style>
+  :root {
+    --bg: #070a0f;
+    --panel: #0e131b;
+    --panel-2: #121924;
+    --line: rgba(255,255,255,.08);
+    --line-strong: rgba(255,255,255,.14);
+    --text: #eef2f7;
+    --secondary: #a7b3c4;
+    --muted: #758397;
+    --accent: #1ed760;
+    --accent-soft: rgba(30,215,96,.12);
+    --sky: #38bdf8;
+    --radius: 20px;
+    --max: 1180px;
+    --font: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    --mono: Consolas, "SFMono-Regular", "Cascadia Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 132px; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 520px at 85% -120px, rgba(56,189,248,.13), transparent 60%),
+      radial-gradient(760px 480px at 8% 0px, rgba(30,215,96,.10), transparent 62%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+  body[data-lang="zh"] .en { display: none !important; }
+  body[data-lang="en"] .zh { display: none !important; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(7,10,15,.82);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .topbar-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand img { width: 32px; height: 32px; border-radius: 9px; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+  .brand-name { font-size: 14px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; }
+  .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .lang-switch {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.035);
+    border-radius: 11px;
+    gap: 2px;
+  }
+  .lang-switch button {
+    border: 0;
+    background: transparent;
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease;
+    white-space: nowrap;
+  }
+  .lang-switch button:hover { color: var(--text); }
+  .lang-switch button[aria-pressed="true"] {
+    background: rgba(255,255,255,.10);
+    color: var(--text);
+  }
+  .top-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--secondary);
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    border-radius: 10px;
+    transition: border-color .18s ease, color .18s ease, background .18s ease;
+    white-space: nowrap;
+  }
+  .top-link:hover { color: var(--text); border-color: var(--line-strong); background: rgba(255,255,255,.04); }
+
+  .section-nav {
+    position: sticky;
+    top: 57px;
+    z-index: 40;
+    background: rgba(7,10,15,.72);
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .section-nav-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 9px 24px;
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .section-nav-inner::-webkit-scrollbar { display: none; }
+  .section-nav a {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--secondary);
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    transition: color .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .section-nav a:hover { color: var(--text); background: rgba(255,255,255,.05); border-color: var(--line); }
+
+  main { max-width: var(--max); margin: 0 auto; padding: 0 24px 96px; }
+
+  .hero { padding: 72px 0 46px; max-width: 860px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(30,215,96,.24);
+    padding: 6px 11px;
+    border-radius: 999px;
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(30,215,96,.8); }
+  h1 {
+    font-size: clamp(36px, 5.4vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    margin: 22px 0 16px;
+    font-weight: 750;
+  }
+  .hero p.lead { font-size: clamp(15px, 1.6vw, 18px); color: var(--secondary); margin: 0; max-width: 760px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 17px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid var(--line-strong);
+    transition: transform .16s ease, background .16s ease, border-color .16s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: #05130a; border-color: transparent; }
+  .btn.primary:hover { background: #29e36b; }
+  .btn.ghost { background: rgba(255,255,255,.035); color: var(--text); }
+  .btn.ghost:hover { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.22); }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .meta-chip {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--secondary);
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.028);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+
+  .showcase-section {
+    padding: 42px 0 14px;
+    border-top: 1px solid var(--line);
+  }
+  .section-head { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 20px; }
+  .section-index {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(30,215,96,.22);
+    padding: 5px 9px;
+    border-radius: 9px;
+    margin-top: 5px;
+    flex: 0 0 auto;
+  }
+  .section-head h2 { margin: 0; font-size: clamp(23px, 2.7vw, 30px); letter-spacing: -.01em; font-weight: 720; }
+  .section-head p { margin: 7px 0 0; color: var(--secondary); font-size: 14px; max-width: 760px; }
+
+  .feature-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+  }
+  .feature-list li {
+    font-size: 12px;
+    font-weight: 600;
+    color: #c8d2df;
+    background: rgba(255,255,255,.032);
+    border: 1px solid var(--line);
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+  .shot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .shot-grid.single { grid-template-columns: minmax(0, 1fr); }
+  .shot-grid.wide-left { grid-template-columns: 1.25fr .75fr; }
+  figure.shot-card {
+    margin: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.015));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 10px;
+    overflow: hidden;
+  }
+  figure.shot-card img.shot {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 13px;
+    border: 1px solid rgba(255,255,255,.07);
+    cursor: zoom-in;
+    transition: filter .18s ease, transform .25s ease;
+  }
+  figure.shot-card img.shot:hover { filter: brightness(1.06); }
+  figure.shot-card figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 4px 2px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .cap-tag { color: var(--secondary); font-weight: 600; }
+  .cap-meta { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+
+  .note-panel {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-top: 22px;
+    background: rgba(56,189,248,.055);
+    border: 1px solid rgba(56,189,248,.16);
+    border-radius: 16px;
+    padding: 15px 17px;
+  }
+  .note-mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: rgba(56,189,248,.14);
+    color: var(--sky);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex: 0 0 auto;
+    margin-top: 1px;
+  }
+  .note-panel p { margin: 0; font-size: 12.5px; color: var(--secondary); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    margin-top: 46px;
+    padding-top: 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  footer .foot-links { display: flex; gap: 14px; flex-wrap: wrap; }
+  footer a { color: var(--secondary); }
+  footer a:hover { color: var(--text); }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(4,6,10,.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 26px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner { position: relative; max-width: min(1320px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .lightbox img { max-width: 100%; max-height: calc(100vh - 110px); border-radius: 14px; border: 1px solid var(--line-strong); box-shadow: 0 30px 90px rgba(0,0,0,.55); background: #0b0f15; }
+  .lightbox-cap { color: var(--secondary); font-size: 12.5px; text-align: center; padding: 0 10px; }
+  .lightbox-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: #121923;
+    color: var(--text);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .lightbox-close:hover { background: #1a2433; }
+
+  @media (max-width: 760px) {
+    .topbar-inner { padding: 10px 16px; gap: 10px; }
+    .brand-sub { display: none; }
+    .top-link { display: none; }
+    .section-nav { top: 53px; }
+    .section-nav-inner { padding: 8px 16px; }
+    main { padding: 0 16px 72px; }
+    .hero { padding: 44px 0 30px; }
+    .shot-grid, .shot-grid.wide-left { grid-template-columns: minmax(0, 1fr); }
+    .section-head { gap: 12px; }
+    .lightbox { padding: 14px; }
+    .lightbox-close { top: 6px; right: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body data-lang="zh">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="SpotifyRepeatLock">
+      <img src="assets/app-icon.png" alt="SpotifyRepeatLock">
+      <span class="brand-text">
+        <span class="brand-name">SpotifyRepeatLock</span>
+        <span class="brand-sub"><span class="zh">完整功能展示 · v2.3.0</span><span class="en">Feature Showcase · v2.3.0</span></span>
+      </span>
+    </a>
+    <div class="top-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="zh" aria-pressed="true">简体中文</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+      </div>
+      <a class="top-link" href="https://github.com/CHTTSWIT/SpotifyRepeatLock" target="_blank" rel="noopener"><span class="zh">GitHub 仓库</span><span class="en">GitHub</span></a>
+    </div>
+  </div>
+</header>
+
+<nav class="section-nav" aria-label="Sections">
+  <div class="section-nav-inner">
+    <a href="#overview"><span class="zh">概览</span><span class="en">Overview</span></a>
+    <a href="#features"><span class="zh">功能</span><span class="en">Features</span></a>
+    <a href="#profiles"><span class="zh">配置</span><span class="en">Profiles</span></a>
+    <a href="#about"><span class="zh">关于</span><span class="en">About</span></a>
+    <a href="#theme"><span class="zh">主题</span><span class="en">Theme</span></a>
+    <a href="#colors"><span class="zh">颜色</span><span class="en">Colors</span></a>
+    <a href="#animations"><span class="zh">动画</span><span class="en">Animations</span></a>
+    <a href="#startup"><span class="zh">启动动画</span><span class="en">Startup</span></a>
+  </div>
+</nav>
+
+<main id="top">
+
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span><span class="zh">官方功能展示</span><span class="en">Official Feature Showcase</span></span>
+    <h1>
+      <span class="zh">全部功能，一页尽览。</span>
+      <span class="en">Every feature, in one place.</span>
+    </h1>
+    <p class="lead">
+      <span class="zh">SpotifyRepeatLock 是一款现代化的 Windows 桌面工具，用于在 Spotify 中稳定锁定单曲循环与列表循环，并提供完整的外观自定义、配置方案与多语言支持。以下为 v2.3.0 正式版全部界面与功能预览。</span>
+      <span class="en">SpotifyRepeatLock is a modern Windows desktop utility that keeps Spotify repeat-one and repeat-all modes exactly how you set them, with complete appearance customization, saved profiles, and trilingual support. This page presents every screen and feature in v2.3.0.</span>
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="https://github.com/CHTTSWIT/SpotifyRepeatLock/releases/tag/v2.3.0" target="_blank" rel="noopener"><span class="zh">下载 v2.3.0</span><span class="en">Download v2.3.0</span></a>
+      <a class="btn ghost" href="https://github.com/CHTTSWIT/SpotifyRepeatLock" target="_blank" rel="noopener"><span class="zh">查看源码仓库</span><span class="en">View repository</span></a>
+    </div>
+    <div class="meta-row">
+      <span class="meta-chip">Windows 10 / 11 · x64</span>
+      <span class="meta-chip"><span class="zh">简体中文 · 繁體中文 · English</span><span class="en">SZH · TZH · English</span></span>
+      <span class="meta-chip">Lite · Offline Full</span>
+      <span class="meta-chip">WPF · .NET 8</span>
+    </div>
+  </section>
+
+  <section class="showcase-section" id="overview">
+    <div class="section-head">
+      <span class="section-index">01</span>
+      <div>
+        <h2><span class="zh">概览</span><span class="en">Overview</span></h2>
+        <p><span class="zh">集中查看 Spotify 客户端、Spicetify 运行环境、循环锁定扩展与当前设置状态，一键应用设置或完整卸载。</span><span class="en">Review the Spotify client, Spicetify runtime, repeat-lock extension, and current settings at a glance, then apply settings or uninstall in one click.</span></p>
+      </div>
+    </div>
+    <ul class="feature-list">
+      <li><span class="zh">运行状态实时检测</span><span class="en">Live status detection</span></li>
+      <li><span class="zh">一键应用设置</span><span class="en">One-click apply</span></li>
+      <li><span class="zh">一键完整卸载</span><span class="en">One-click uninstall</span></li>
+      <li><span class="zh">深色 / 浅色主题</span><span class="en">Dark / light themes</span></li>
+    </ul>
+    <div class="shot-grid">
+      <figure class="shot-card">
+        <img class="shot zh" src="assets/showcase-zh-overview.png" alt="简体中文概览界面" loading="lazy">
+        <img class="shot en" src="assets/showcase-en-overview.png" alt="English overview screen" loading="lazy">
+        <figcaption>
+          <span class="cap-tag zh">深色主题 · 概览</span>
+          <span class="cap-tag en">Dark theme · Overview</span>
+          <span class="cap-meta">1200 × 780</span>
+        </figcaption>
+      </figure>
+      <figure class="shot-card">
+        <img class="shot zh" src="assets/showcase-zh-overview-light.png" alt="简体中文浅色主题概览界面" loading="lazy">
+        <img class="shot en" src="assets/showcase-en-overview-light.png" alt="English light theme overview screen" loading="lazy">
+        <figcaption>
+          <span class="cap-tag zh">浅色主题 · 概览</span>
+          <span class="cap-tag en">Light theme · Overview</span>
+          <span class="cap-meta">1200 × 780</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="showcase-section" id="features">
+    <div class="section-head">
+      <span class="section-index">02</span>
+      <div>
+        <h2><span class="zh">功能设置与菜单自定义</span><span class="en">Feature Settings &amp; Menu Customization</span></h2>
+        <p><span class="zh">配置扩展语言、底部控制栏二级菜单、前置图标与 Spotify 原生右键菜单，并可实时预览自定义文本与图标。</span><span class="en">Configure the extension language, playback bar secondary menu, leading icons, and Spotify native context menu, with a live preview for custom labels and icons.</span></p>
+      </div>
+    </div>
+    <ul class="feature-list">
+      <li><span class="zh">SZH / TZH / EN 即时切换</span><span class="en">Instant SZH / TZH / EN switch</span></li>
+      <li><span class="zh">单曲循环锁定</span><span class="en">Repeat-one lock</span></li>
+      <li><span class="zh">列表循环锁定</span><span class="en">Repeat-all lock</span></li>
+      <li><span class="zh">底部控制栏二级菜单</span><span class="en">Playback bar submenu</span></li>
+      <li><span class="zh">原生右键二级菜单</span><span class="en">Native context submenu</span></li>
+      <li><span class="zh">文本与内置图标自定义</span><span class="en">Custom labels &amp; built-in icons</span></li>
+      <li><span class="zh">右侧实时预览</span><span class="en">Live preview</span></li>
+    </ul>
+    <div class="shot-grid single">
+      <figure class="shot-card">
+        <img class="shot zh" src="assets/showcase-zh-features.png" alt="简体中文功能设置界面" loading="lazy">
+        <img class="shot en" src="assets/showcase-en-features.png" alt="English feature settings screen" loading="lazy">
+        <figcaption>
+          <span class="cap-tag zh">功能设置 · 展开自定义底部控制栏二级菜单</span>
+          <span class="cap-tag en">Feature settings · Playback bar submenu expanded</span>
+          <span class="cap-meta">1200 × 780</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="showcase-section" id="profiles">
+    <div class="section-head">
+      <span class="section-index">03</span>
+      <div>
+        <h2><span class="zh">多套配置方案</span><span class="en">Multiple Profiles</span></h2>
+        <p><span class="zh">保存多套自定义菜单参数，按名称切换或删除，支持导入与导出 JSON 配置文件，并可一键还原默认值。</span><span class="en">Save multiple sets of menu parameters, switch or delete them by name, import and export JSON profiles, and restore defaults in one click.</span></p>
+      </div>
+    </div>
+    <ul class="feature-list">
+      <li><span class="zh">保存多套配置</span><span class="en">Multiple saved profiles</span></li>
+      <li><span class="zh">按名称即时切换</span><span class="en">Switch by name</span></li>
+      <li><span class="zh">导入 / 导出 JSON</span><span class="en">Import / export JSON</span></li>
+      <li><span class="zh">一键还原默认菜单</span><span class="en">One-click default restore</span></li>
+    </ul>
+    <div class="shot-grid single">
+      <figure class="shot-card">
+        <img class="shot zh" src="assets/showcase-zh-profiles.png" alt="简体中文配置页面" loading="lazy">
+        <img class="shot en" src="assets/showcase-en-profiles.png" alt="English profiles screen" loading="lazy">
+        <figcaption>
+          <span class="cap-tag zh">配置方案</span>
+          <span class="cap-tag en">Profiles</span>
+          <span class="cap-meta">1200 × 780</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="showcase-section" id="about">
+    <div class="section-head">
+      <span class="section-index">04</span>
+      <div>
+        <h2><span class="zh">关于软件</span><span class="en">About</span></h2>
+        <p><span class="zh">展开「关于」后可进入「关于软件 / 主题 / 颜色 / 动画」四个分类；关于软件页展示版本信息、网络与隐私说明、版本类型及第三方声明。</span><span class="en">Expanding About reveals four categories: About app, Theme, Colors, and Animations. The About app page presents version details, network and privacy notes, edition information, and third-party notices.</span></p>
+      </div>
+    </div>
+    <ul class="feature-list">
+      <li><span class="zh">版本与版本类型</span><span class="en">Version &amp; edition</span></li>
+      <li><span class="zh">GitHub 仓库与更新日志</span><span class="en">Repository &amp; changelog</span></li>
+      <li><span class="zh">检查更新</span><span class="en">Check for updates</span></li>
+      <li><span class="zh">网络与隐私说明</span><span class="en">Network &amp; privacy</span></li>
+      <li><span class="zh">离线完整版说明</span><span class="en">Offline Full notes</span></li>
+      <li><span class="zh">第三方声明与许可</span><span class="en">Third-party notice &amp; license</span></li>
+    </ul>
+    <div class="shot-grid single">
+      <figure class="shot-card">
+        <img class="shot zh" src="assets/showcase-zh-about.png" alt="简体中文关于界面" loading="lazy">
+        <img class="shot en" src="assets/showcase-en-about.png" alt="English about screen" loading="lazy">
+        <figcaption>
+          <span class="cap-tag zh">关于软件 · 四大分类导航</span>
+          <span class="cap-tag en">About app · four-category navigation</span>
+          <span class="cap-meta">1200 × 780</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="showcase-section" id="theme">
+    <div class="section-head">
+      <span class="section-index">05</span>
+      <div>
+        <h2><span class="zh">主题、自定义主题色与边角圆润度</span><span class="en">Theme, Custom Theme Colors &amp; Corner Roundness</span></h2>
+        <p><span class="zh">主题控制整套界面的整体颜色，可在深色、浅色、跟随系统与自定义主题色之间切换；同时可分别设置应用图标颜色、窗口与卡片圆角以及界面缩放。</span><span class="en">Theme controls the overall interface color across dark, light, follow-system, and custom theme colors. App icon color, window and card corner rounding, and interface scale are configured independently.</span></p>
+      </div>
+    </div>
+    <ul class="feature-list">
+      <li><span class="zh">深色 / 浅色 / 跟随系统</span><span class="en">Dark / Light / System</span></li>
+      <li><span class="zh">自定义主题色与标准主题互斥</span><span class="en">Custom theme exclusive with standard themes</span></li>
+      <li><span class="zh">调色轮盘 / 自定义调色盘</span><span class="en">Color wheel / custom palette</span></li>
+      <li><span class="zh">应用图标跟随主题 / 强调色 / 自定义</span><span class="en">App icon: theme / accent / custom</span></li>
+      <li><span class="zh">窗口圆角 4–28 px</span><span class="en">Window radius 4–28 px</span></li>
+      <li><span class="zh">卡片圆角二级开关</span><span class="en">Card rounding submenu</span></li>
+      <li><span class="zh">内容缩放 50% / 75% / 85% / 95% / 100%</span><span class="en">Content scale 50% / 75% / 85% / 95% / 100%</span></li>
+    </ul>
+    <div class="shot-grid">
+      <figure class="shot-card">
+        <img class="shot zh" src="assets/showcase-zh-theme.png" alt="简体中文主题页展开圆角与缩放子菜单" loading="lazy">
+        <img class="shot en" src="assets/showcase-en-theme.png" alt="English theme page with corner and scale settings expanded" loading="lazy">
+        <figcaption>
+          <span class="cap-tag zh">窗口圆角、卡片圆角与界面缩放</span>
+          <span class="cap-tag en">Window corners, card rounding &amp; UI scale</span>
+          <span class="cap-meta">1200 × 780</span>
+        </figcaption>
+      </figure>
+      <figure class="shot-card">
+        <img class="shot zh" src="assets/showcase-zh-theme-custom.png" alt="简体中文自定义主题色界面" loading="lazy">
+        <img class="shot en" src="assets/showcase-en-theme-custom.png" alt="English custom theme color screen" loading="lazy">
+        <figcaption>
+          <span class="cap-tag zh">自定义主题色 · 调色轮盘与精选主题色彩</span>
+          <span class="cap-tag en">Custom theme color · wheel &amp; curated presets</span>
+          <span class="cap-meta">1200 × 780</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="showcase-section" id="colors">
+    <div class="section-head">
+      <span class="section-index">06</span>
+      <div>
+        <h2><span class="zh">强调色自定义</span><span class="en">Accent Color</span></h2>
+        <p><span class="zh">强调色独立于主题色，用于按钮、选中态与高亮元素；提供调色轮盘、自定义调色盘（色谱、明度条、HSV / RGB / HEX 输入）、预设色板与最多 24 个已保存颜色。</span><span class="en">Accent color is independent of the theme color and drives buttons, selections, and highlights. It offers a color wheel, custom palette (spectrum, brightness bar, HSV / RGB / HEX inputs), preset swatches, and up to 24 saved colors.</span></p>
+      </div>
+    </div>
+    <ul class="feature-list">
+      <li><span class="zh">与主题色独立</span><span class="en">Separate from theme color</span></li>
+      <li><span class="zh">16 色预设色板</span><span class="en">16-color preset palette</span></li>
+      <li><span class="zh">HSV / RGB / HEX 精确输入</span><span class="en">HSV / RGB / HEX input</span></li>
+      <li><span class="zh">保存常用颜色（最多 24 个）</span><span class="en">Save up to 24 colors</span></li>
+      <li><span class="zh">总开关关闭恢复默认强调色</span><span class="en">Master switch restores default</span></li>
+    </ul>
+    <div class="shot-grid">
+      <figure class="shot-card">
+        <img class="shot zh" src="assets/showcase-zh-colors.png" alt="简体中文颜色自定义自定义调色盘" loading="lazy">
+        <img class="shot en" src="assets/showcase-en-colors.png" alt="English custom palette screen" loading="lazy">
+        <figcaption>
+          <span class="cap-tag zh">自定义调色盘 · 色谱与 HSV / RGB 输入</span>
+          <span class="cap-tag en">Custom palette · spectrum &amp; HSV / RGB inputs</span>
+          <span class="cap-meta">1200 × 780</span>
+        </figcaption>
+      </figure>
+      <figure class="shot-card">
+        <img class="shot zh" src="assets/showcase-zh-colors-wheel.png" alt="简体中文颜色自定义调色轮盘" loading="lazy">
+        <img class="shot en" src="assets/showcase-en-colors-wheel.png" alt="English color wheel screen" loading="lazy">
+        <figcaption>
+          <span class="cap-tag zh">调色轮盘 · 亮度调节</span>
+          <span class="cap-tag en">Color wheel · brightness slider</span>
+          <span class="cap-meta">1200 × 780</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="showcase-section" id="animations">
+    <div class="section-head">
+      <span class="section-index">07</span>
+      <div>
+        <h2><span class="zh">动画效果</span><span class="en">Animations</span></h2>
+        <p><span class="zh">通过总开关控制界面过渡与动效；开启后可在二级菜单中调整动画速度与页面切换效果，也可单独控制启动动画。</span><span class="en">A master switch controls interface transitions and motion. When enabled, the secondary menu adjusts animation speed and page transitions, with a separate startup animation toggle.</span></p>
+      </div>
+    </div>
+    <ul class="feature-list">
+      <li><span class="zh">动画总开关</span><span class="en">Animation master switch</span></li>
+      <li><span class="zh">速度：慢 / 标准 / 快</span><span class="en">Speed: Slow / Standard / Fast</span></li>
+      <li><span class="zh">页面切换：滑动 / 淡入 / 缩放 / 无</span><span class="en">Transition: Slide / Fade / Zoom / None</span></li>
+      <li><span class="zh">启动动画开关</span><span class="en">Startup animation toggle</span></li>
+    </ul>
+    <div class="shot-grid single">
+      <figure class="shot-card">
+        <img class="shot zh" src="assets/showcase-zh-animations.png" alt="简体中文动画效果设置" loading="lazy">
+        <img class="shot en" src="assets/showcase-en-animations.png" alt="English animations settings" loading="lazy">
+        <figcaption>
+          <span class="cap-tag zh">动画效果 · 二级菜单展开</span>
+          <span class="cap-tag en">Animations · secondary menu expanded</span>
+          <span class="cap-meta">1200 × 780</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="showcase-section" id="startup">
+    <div class="section-head">
+      <span class="section-index">08</span>
+      <div>
+        <h2><span class="zh">启动动画</span><span class="en">Startup Animation</span></h2>
+        <p><span class="zh">启动时播放约 4 秒的无文字、无语音开场动画，仅居中显示原生 Spotify 图标，无外框与单曲循环徽标；点击或按任意键即可跳过。</span><span class="en">A roughly four-second text-free, voice-free intro plays on launch, showing only the centered native Spotify mark without an outer frame or repeat badge. Click or press any key to skip.</span></p>
+      </div>
+    </div>
+    <div class="shot-grid single">
+      <figure class="shot-card">
+        <img class="shot" src="assets/showcase-zh-splash.png" alt="SpotifyRepeatLock 启动动画" loading="lazy">
+        <figcaption>
+          <span class="cap-tag zh">启动动画 · 居中纯原生 Spotify 图标</span>
+          <span class="cap-tag en">Startup animation · centered native Spotify mark</span>
+          <span class="cap-meta">960 × 540</span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="note-panel">
+      <span class="note-mark">i</span>
+      <p><span class="zh">所有截图均取自 SpotifyRepeatLock v2.3.0 正式版实际界面。Offline Full 标签表示本次截图使用离线完整版，Lite 版界面与功能完全一致。</span><span class="en">All screenshots are captured from the released SpotifyRepeatLock v2.3.0 build. The Offline Full label reflects the edition used for capture; the Lite edition shares the same interface and features.</span></p>
+    </div>
+  </section>
+
+  <footer>
+    <span>SpotifyRepeatLock v2.3.0 · MIT License</span>
+    <span class="foot-links">
+      <a href="https://github.com/CHTTSWIT/SpotifyRepeatLock" target="_blank" rel="noopener"><span class="zh">源码仓库</span><span class="en">Repository</span></a>
+      <a href="https://github.com/CHTTSWIT/SpotifyRepeatLock/releases" target="_blank" rel="noopener"><span class="zh">发布页面</span><span class="en">Releases</span></a>
+      <a href="https://github.com/CHTTSWIT/SpotifyRepeatLock/blob/main/README.md" target="_blank" rel="noopener"><span class="zh">简体中文说明</span><span class="en">Chinese README</span></a>
+      <a href="https://github.com/CHTTSWIT/SpotifyRepeatLock/blob/main/README.en.md" target="_blank" rel="noopener"><span class="zh">English README</span><span class="en">English README</span></a>
+    </span>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <div class="lightbox-inner">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <img id="lightboxImg" alt="">
+    <span class="lightbox-cap" id="lightboxCap"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var body = document.body;
+  function applyLang(lang, persist) {
+    var isEn = lang === 'en';
+    body.setAttribute('data-lang', isEn ? 'en' : 'zh');
+    document.documentElement.setAttribute('lang', isEn ? 'en' : 'zh-CN');
+    document.title = isEn ? 'SpotifyRepeatLock · Feature Showcase' : 'SpotifyRepeatLock · 完整功能展示';
+    var buttons = document.querySelectorAll('[data-set-lang]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute('data-set-lang') === (isEn ? 'en' : 'zh') ? 'true' : 'false');
+    }
+    if (persist) { try { localStorage.setItem('srl-showcase-lang', isEn ? 'en' : 'zh'); } catch (e) {} }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('srl-showcase-lang'); } catch (e) {}
+  if (saved === 'en' || saved === 'zh') {
+    applyLang(saved, false);
+  } else if ((navigator.language || '').toLowerCase().indexOf('en') === 0) {
+    applyLang('en', false);
+  } else {
+    applyLang('zh', false);
+  }
+  var switches = document.querySelectorAll('[data-set-lang]');
+  for (var i = 0; i < switches.length; i++) {
+    switches[i].addEventListener('click', function () {
+      applyLang(this.getAttribute('data-set-lang'), true);
+    });
+  }
+
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxCap = document.getElementById('lightboxCap');
+  var closeBtn = document.getElementById('lightboxClose');
+  function closeLightbox() { lightbox.classList.remove('open'); lightboxImg.removeAttribute('src'); }
+  var shots = document.querySelectorAll('img.shot');
+  for (var j = 0; j < shots.length; j++) {
+    shots[j].addEventListener('click', function () {
+      var fig = this.closest('figure');
+      var cap = fig ? fig.querySelector('.cap-tag:not([style*="none"])') : null;
+      var visibleCap = null;
+      if (fig) {
+        var tags = fig.querySelectorAll('.cap-tag');
+        for (var k = 0; k < tags.length; k++) {
+          if (tags[k].offsetParent !== null) { visibleCap = tags[k]; break; }
+        }
+      }
+      lightboxImg.src = this.getAttribute('src');
+      lightboxImg.alt = this.getAttribute('alt') || '';
+      lightboxCap.textContent = visibleCap ? visibleCap.textContent : '';
+      lightbox.classList.add('open');
+    });
+  }
+  closeBtn.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+})();
+</script>
+</body>
+</html>
