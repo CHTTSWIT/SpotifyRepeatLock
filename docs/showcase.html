@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SpotifyRepeatLock · Feature Showcase</title>
-<meta name="description" content="SpotifyRepeatLock v2.3.0 complete feature showcase with 17 Chinese and English in-app screenshots covering every feature.">
+<meta name="description" content="SpotifyRepeatLock v2.3.0 complete feature showcase with an interactive live customization demo and 17 Chinese and English in-app screenshots covering every feature.">
 <link rel="icon" type="image/png" href="assets/app-icon.png?v=2">
 <link rel="apple-touch-icon" href="assets/app-icon.png?v=2">
 <style>
@@ -357,6 +357,700 @@
     html { scroll-behavior: auto; }
     * { transition: none !important; }
   }
+/* ===== Interactive demo ===== */
+  .demo-section { padding-top: 40px; }
+  .demo-frame {
+    background: radial-gradient(700px 340px at 85% 0%, rgba(56,189,248,.10), transparent 62%), linear-gradient(180deg, #0c1118, #090d13);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 14px;
+    overflow: hidden;
+  }
+  .demo-frame-scroll { overflow-x: auto; padding-bottom: 2px; }
+  .demo-window {
+    --demo-bg: #0b0e13;
+    --demo-sidebar: #0c1016;
+    --demo-titlebar: #0b0f15;
+    --demo-surface: #11161f;
+    --demo-surface-2: #161d28;
+    --demo-border: rgba(255,255,255,.08);
+    --demo-border-strong: rgba(255,255,255,.15);
+    --demo-text: #eef2f7;
+    --demo-muted: #8b97aa;
+    --demo-input: #0b1017;
+    --demo-menu-bg: #0b1017;
+    --demo-badge-bg: #0e131b;
+    --demo-accent: #38bdf8;
+    --demo-accent-soft: rgba(56,189,248,.14);
+    --demo-accent-border: rgba(56,189,248,.45);
+    --demo-accent-contrast: #061018;
+    --demo-accent-glow: rgba(56,189,248,.13);
+    --icon-color: #38bdf8;
+    --corner: 28px;
+    --card-radius: 0px;
+    --ctrl-radius: 0px;
+    --ui-scale: .85;
+    --anim-dur: 280ms;
+    position: relative;
+    height: 700px;
+    min-width: 960px;
+    border-radius: var(--corner);
+    border: 1px solid var(--demo-border-strong);
+    background: var(--demo-bg);
+    color: var(--demo-text);
+    overflow: hidden;
+    font-size: 12.5px;
+    line-height: 1.5;
+    box-shadow: 0 26px 70px rgba(0,0,0,.45);
+    transition: background-color var(--anim-dur) ease, border-color var(--anim-dur) ease, border-radius .16s ease;
+  }
+  .demo-window *, .demo-window *::before, .demo-window *::after { box-sizing: border-box; }
+  .demo-scale-wrap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(100% / var(--ui-scale));
+    height: calc(100% / var(--ui-scale));
+    transform: scale(var(--ui-scale));
+    transform-origin: top left;
+    display: flex;
+    flex-direction: column;
+    transition: transform .18s ease;
+  }
+  .demo-titlebar {
+    height: 42px;
+    flex: 0 0 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px 0 16px;
+    background: var(--demo-titlebar);
+    border-bottom: 1px solid var(--demo-border);
+  }
+  .demo-title-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .demo-title-left .demo-title-text { font-size: 12px; font-weight: 700; letter-spacing: .2px; }
+  .demo-edition {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--demo-accent);
+    background: var(--demo-accent-soft);
+    border: 1px solid var(--demo-accent-border);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .demo-win-controls { display: flex; align-items: center; gap: 14px; color: var(--demo-muted); font-size: 13px; user-select: none; }
+  .demo-win-controls span { display: inline-flex; width: 14px; justify-content: center; }
+
+  .brand-svg { display: inline-block; flex: 0 0 auto; }
+  .brand-svg.small { width: 20px; height: 20px; }
+  .brand-svg.medium { width: 46px; height: 46px; }
+  .brand-svg.large { width: 48px; height: 48px; }
+  .brand-svg.tiny { width: 16px; height: 16px; }
+  .brand-mark { fill: var(--icon-color); }
+  .brand-badge-bg { fill: var(--demo-badge-bg); }
+  .brand-badge-ring { fill: none; stroke: var(--icon-color); stroke-width: 3; }
+  .brand-badge-loop { fill: none; stroke: var(--icon-color); stroke-width: 2.5; stroke-linecap: round; }
+  .brand-badge-arrow { fill: var(--icon-color); }
+  .brand-badge-one { fill: none; stroke: var(--icon-color); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .brand-plain-mark { fill: var(--demo-accent); }
+
+  .demo-body { flex: 1; min-height: 0; display: flex; }
+  .demo-sidebar {
+    width: 218px;
+    flex: 0 0 218px;
+    background: var(--demo-sidebar);
+    border-right: 1px solid var(--demo-border);
+    padding: 18px 11px 14px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .demo-brand { display: flex; align-items: center; gap: 8px; padding: 0 5px 15px; }
+  .demo-brand-name { font-size: 14.5px; font-weight: 750; line-height: 1.15; letter-spacing: -.01em; white-space: nowrap; }
+  .demo-brand-sub { font-size: 10.5px; color: var(--demo-muted); margin-top: 2px; }
+  .demo-nav { display: flex; flex-direction: column; gap: 3px; }
+  .demo-nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--demo-muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 11px;
+    border-radius: var(--ctrl-radius);
+    cursor: pointer;
+    transition: background-color var(--anim-dur) ease, color var(--anim-dur) ease, border-color var(--anim-dur) ease;
+  }
+  .demo-nav-item:hover { color: var(--demo-text); background: rgba(255,255,255,.04); }
+  .demo-nav-item.active {
+    color: var(--demo-text);
+    background: var(--demo-accent-soft);
+    border-color: var(--demo-accent-border);
+  }
+  .demo-nav-item .nav-ico { width: 15px; height: 15px; flex: 0 0 auto; opacity: .9; }
+  .demo-nav-item .chev { margin-left: auto; font-size: 13px; transition: transform var(--anim-dur) ease; }
+  .demo-nav-item.open .chev { transform: rotate(90deg); }
+  .demo-subnav { display: flex; flex-direction: column; gap: 2px; padding: 3px 0 4px 12px; }
+  .demo-subnav[hidden] { display: none; }
+  .demo-subnav button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--demo-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-align: left;
+    padding: 7px 10px;
+    border-radius: var(--ctrl-radius);
+    cursor: pointer;
+    transition: background-color var(--anim-dur) ease, color var(--anim-dur) ease, border-color var(--anim-dur) ease;
+  }
+  .demo-subnav button:hover { color: var(--demo-text); background: rgba(255,255,255,.04); }
+  .demo-subnav button.active { color: var(--demo-text); background: var(--demo-accent-soft); border-color: var(--demo-accent-border); }
+  .demo-subnav .sub-ico { width: 13px; height: 13px; flex: 0 0 auto; opacity: .85; }
+  .demo-side-foot {
+    margin-top: auto;
+    border: 1px solid var(--demo-border);
+    background: var(--demo-surface);
+    border-radius: var(--card-radius);
+    padding: 10px 11px;
+  }
+  .demo-side-badge { font-size: 10.5px; font-weight: 700; color: var(--demo-text); }
+  .demo-side-desc { font-size: 9.5px; color: var(--demo-muted); margin-top: 2px; }
+  .demo-side-ver { font-size: 10.5px; color: var(--demo-text); margin-top: 7px; font-weight: 600; }
+  .demo-side-foot a { display: inline-block; margin-top: 6px; font-size: 10px; color: var(--demo-accent); font-weight: 600; }
+  .demo-side-foot a:hover { text-decoration: underline; }
+
+  .demo-main {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px 24px 26px;
+    background: radial-gradient(520px 250px at 88% -30px, var(--demo-accent-glow), transparent 62%), var(--demo-bg);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,.16) transparent;
+  }
+  .demo-main::-webkit-scrollbar { width: 7px; }
+  .demo-main::-webkit-scrollbar-thumb { background: rgba(255,255,255,.16); border-radius: 999px; }
+  .demo-main::-webkit-scrollbar-track { background: transparent; }
+
+  .demo-page-head { margin-bottom: 14px; }
+  .demo-page-head h2 { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 750; letter-spacing: -.01em; }
+  .demo-page-head h2::before {
+    content: "";
+    display: inline-block;
+    width: 3px;
+    height: 17px;
+    margin-right: 8px;
+    vertical-align: -2px;
+    background: var(--demo-accent);
+    border-radius: 999px;
+  }
+  .demo-page-head p { margin: 5px 0 0; font-size: 11.5px; color: var(--demo-muted); max-width: 760px; }
+  .demo-card {
+    background: var(--demo-surface);
+    border: 1px solid var(--demo-border);
+    border-radius: var(--card-radius);
+    padding: 13px 15px;
+    margin-bottom: 11px;
+    transition: background-color var(--anim-dur) ease, border-color var(--anim-dur) ease, border-radius .16s ease;
+  }
+  .demo-card:last-child { margin-bottom: 0; }
+  .demo-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .demo-row h3 { margin: 0; font-size: 13px; font-weight: 700; }
+  .demo-row h4, .demo-card h4 { margin: 0 0 5px; font-size: 12.5px; font-weight: 700; }
+  .demo-row p, .demo-card p { margin: 3px 0 0; font-size: 10.5px; color: var(--demo-muted); }
+  .demo-card-title { font-size: 12.5px; font-weight: 700; margin-bottom: 2px; }
+  .demo-card-sub { margin: 0 0 10px; font-size: 10.5px; color: var(--demo-muted); }
+  .demo-row-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+  .state-text { font-size: 10.5px; color: var(--demo-muted); white-space: nowrap; }
+  .demo-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-bottom: 11px; }
+  .demo-grid-2 .demo-card { margin-bottom: 0; }
+  .demo-status-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 11px; }
+  .demo-status-grid .demo-card { margin-bottom: 0; }
+  .demo-status-title { display: flex; align-items: center; gap: 7px; font-size: 10.5px; color: var(--demo-muted); }
+  .demo-status-val { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; margin-top: 5px; }
+  .demo-status-sub { font-size: 10px; color: var(--demo-muted); margin-top: 2px; }
+  .demo-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--demo-accent); box-shadow: 0 0 10px var(--demo-accent); flex: 0 0 auto; }
+  .demo-dot.locked { background: #f59e0b; box-shadow: 0 0 10px rgba(245,158,11,.5); }
+
+  .demo-switch {
+    width: 38px;
+    height: 21px;
+    flex: 0 0 auto;
+    border-radius: 999px;
+    border: 1px solid var(--demo-border-strong);
+    background: rgba(120,130,150,.24);
+    position: relative;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color var(--anim-dur) ease, border-color var(--anim-dur) ease;
+  }
+  .demo-switch::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    top: 2px;
+    left: 2px;
+    border-radius: 50%;
+    background: #eef2f7;
+    transition: transform var(--anim-dur) ease;
+  }
+  .demo-switch.on { background: var(--demo-accent); border-color: transparent; }
+  .demo-switch.on::after { transform: translateX(17px); background: #fff; }
+  .demo-switch:disabled, .demo-switch.locked { opacity: .45; cursor: not-allowed; }
+  .demo-switch:focus-visible, .demo-btn:focus-visible, .demo-chevron:focus-visible, .demo-nav-item:focus-visible, .demo-subnav button:focus-visible, .demo-tab:focus-visible, .demo-seg button:focus-visible, .theme-card:focus-visible, .preset-swatch:focus-visible, .curated-btn:focus-visible, .demo-mode-btn:focus-visible { outline: 2px solid var(--demo-accent); outline-offset: 2px; }
+  .demo-chevron {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--demo-muted);
+    border-radius: var(--ctrl-radius);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    transition: transform var(--anim-dur) ease, color var(--anim-dur) ease, background-color var(--anim-dur) ease;
+  }
+  .demo-chevron:hover { color: var(--demo-text); background: rgba(255,255,255,.05); }
+  .demo-chevron.open { transform: rotate(90deg); }
+  .demo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--demo-border-strong);
+    background: var(--demo-surface-2);
+    color: var(--demo-text);
+    font-size: 11px;
+    font-weight: 650;
+    padding: 7px 12px;
+    border-radius: var(--ctrl-radius);
+    cursor: pointer;
+    transition: background-color var(--anim-dur) ease, border-color var(--anim-dur) ease, transform var(--anim-dur) ease;
+  }
+  .demo-btn:hover { background: rgba(255,255,255,.08); }
+  .demo-btn.primary { background: var(--demo-accent); color: var(--demo-accent-contrast); border-color: transparent; }
+  .demo-btn.primary:hover { filter: brightness(1.06); }
+  .demo-btn:disabled, .demo-btn.disabled { opacity: .48; cursor: not-allowed; filter: grayscale(.2); }
+  .demo-btn:active:not(:disabled) { transform: scale(.97); }
+  .demo-ico { width: 13px; height: 13px; display: inline-block; vertical-align: -2px; flex: 0 0 auto; }
+  .locked-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #fbbf24;
+    background: rgba(245,158,11,.10);
+    border: 1px solid rgba(245,158,11,.32);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .demo-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 13px;
+    margin-bottom: 11px;
+    border-radius: var(--card-radius);
+    border: 1px solid rgba(245,158,11,.28);
+    background: rgba(245,158,11,.075);
+  }
+  .demo-notice .notice-mark { color: #fbbf24; margin-top: 1px; }
+  .demo-notice strong { display: block; font-size: 11.5px; color: #fcd34d; font-weight: 700; }
+  .demo-notice span { display: block; font-size: 10.5px; color: var(--demo-muted); margin-top: 2px; }
+  .demo-locked-card { position: relative; }
+  .demo-locked-card .locked-row { display: flex; align-items: center; gap: 10px; }
+  .demo-locked-card .demo-switch { pointer-events: none; }
+  .demo-lock-chip { display: inline-flex; align-items: center; gap: 4px; color: #fbbf24; font-size: 10px; font-weight: 700; }
+
+  .theme-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .theme-card {
+    border: 1px solid var(--demo-border);
+    background: var(--demo-surface-2);
+    border-radius: var(--card-radius);
+    padding: 9px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--demo-text);
+    transition: border-color var(--anim-dur) ease, background-color var(--anim-dur) ease;
+  }
+  .theme-card:hover { border-color: var(--demo-border-strong); }
+  .theme-card.active { border-color: var(--demo-accent); box-shadow: 0 0 0 1px var(--demo-accent) inset; background: var(--demo-accent-soft); }
+  .theme-thumb { display: block; height: 40px; border-radius: calc(var(--ctrl-radius) / 2); border: 1px solid var(--demo-border); margin-bottom: 7px; position: relative; overflow: hidden; }
+  .theme-thumb.dark { background: #0b0e13; }
+  .theme-thumb.light { background: #f7f9fc; }
+  .theme-thumb.system { background: linear-gradient(90deg, #0b0e13 50%, #f7f9fc 50%); }
+  .theme-thumb i { position: absolute; left: 8px; top: 10px; width: 30px; height: 4px; border-radius: 2px; background: var(--demo-accent); display: block; }
+  .theme-thumb i::after { content: ""; display: block; width: 18px; height: 3px; margin-top: 6px; border-radius: 2px; background: rgba(150,160,175,.45); }
+  .theme-thumb.light i::after { background: rgba(100,116,139,.4); }
+  .theme-card strong { display: block; font-size: 11.5px; font-weight: 700; }
+  .theme-card small { display: block; font-size: 9.5px; color: var(--demo-muted); margin-top: 2px; }
+
+  .demo-mode-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .demo-mode-btn {
+    border: 1px solid var(--demo-border);
+    background: var(--demo-surface-2);
+    color: var(--demo-muted);
+    font-size: 10.5px;
+    font-weight: 650;
+    padding: 6px 10px;
+    border-radius: var(--ctrl-radius);
+    cursor: pointer;
+    transition: color var(--anim-dur) ease, border-color var(--anim-dur) ease, background-color var(--anim-dur) ease;
+  }
+  .demo-mode-btn:hover { color: var(--demo-text); }
+  .demo-mode-btn.active { color: var(--demo-text); border-color: var(--demo-accent); background: var(--demo-accent-soft); }
+  .icon-preview-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .icon-preview-box {
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--demo-border);
+    border-radius: var(--card-radius);
+    background: var(--demo-surface-2);
+    flex: 0 0 auto;
+  }
+  .icon-preview-meta strong { display: block; font-size: 11.5px; }
+  .icon-preview-meta span { display: block; font-size: 10px; color: var(--demo-muted); margin-top: 2px; }
+
+  .demo-slider-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  .demo-slider-row label { font-size: 10px; color: var(--demo-muted); white-space: nowrap; }
+  .demo-slider-row .corner-val { font-size: 11px; font-weight: 700; color: var(--demo-text); white-space: nowrap; min-width: 42px; text-align: right; }
+  .demo-range { flex: 1; accent-color: var(--demo-accent); height: 4px; cursor: pointer; }
+  .demo-range:disabled { opacity: .4; cursor: not-allowed; }
+  .card-corner-box {
+    margin-top: 11px;
+    border: 1px solid var(--demo-border);
+    border-radius: var(--card-radius);
+    background: var(--demo-surface-2);
+    padding: 11px 12px;
+  }
+  .card-corner-box.disabled { opacity: .55; }
+  .corner-preview { display: flex; gap: 12px; align-items: center; margin-top: 10px; padding: 10px; border: 1px solid var(--demo-accent-border); border-radius: calc(var(--ctrl-radius) + 2px); background: var(--demo-bg); }
+  .corner-preview-side { width: 48px; height: 52px; border: 1px solid var(--demo-border-strong); border-radius: calc(var(--ctrl-radius) + 1px); padding: 8px 7px; background: var(--demo-surface); }
+  .corner-preview-side span { display: block; height: 4px; border-radius: 3px; background: rgba(255,255,255,.15); margin-bottom: 5px; }
+  .corner-preview-side span:first-child { background: var(--demo-accent); width: 60%; }
+  .corner-preview-body strong { font-size: 10.5px; display: block; }
+  .corner-preview-body span { font-size: 9.5px; color: var(--demo-muted); display: block; margin: 2px 0 6px; }
+  .corner-preview-btn { display: inline-block; padding: 4px 9px; background: var(--demo-accent); color: var(--demo-accent-contrast); font-size: 9.5px; font-weight: 700; border-radius: calc(var(--ctrl-radius) * .65); }
+
+  .demo-seg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .demo-seg button {
+    border: 1px solid var(--demo-border);
+    background: var(--demo-surface-2);
+    color: var(--demo-muted);
+    font-size: 10.5px;
+    font-weight: 650;
+    padding: 6px 11px;
+    border-radius: var(--ctrl-radius);
+    cursor: pointer;
+    transition: background-color var(--anim-dur) ease, color var(--anim-dur) ease, border-color var(--anim-dur) ease;
+  }
+  .demo-seg button:hover:not(:disabled) { color: var(--demo-text); }
+  .demo-seg button.active { color: var(--demo-text); border-color: var(--demo-accent); background: var(--demo-accent-soft); }
+  .demo-seg button:disabled { opacity: .4; cursor: not-allowed; }
+  .demo-sub-label { font-size: 10px; color: var(--demo-muted); font-weight: 650; margin-top: 11px; margin-bottom: 2px; }
+
+  .demo-tabs { display: flex; gap: 7px; margin: 11px 0 12px; flex-wrap: wrap; }
+  .demo-tab {
+    border: 1px solid var(--demo-border);
+    background: var(--demo-surface-2);
+    color: var(--demo-muted);
+    font-size: 10.5px;
+    font-weight: 650;
+    padding: 6px 11px;
+    border-radius: var(--ctrl-radius);
+    cursor: pointer;
+  }
+  .demo-tab.active { color: var(--demo-text); border-color: var(--demo-accent); background: var(--demo-accent-soft); }
+  .menu-custom-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(190px, .65fr); gap: 14px; align-items: start; }
+  .menu-form-row { margin-bottom: 9px; }
+  .menu-form-row:last-child { margin-bottom: 0; }
+  .menu-form-row label { display: block; font-size: 10px; color: var(--demo-muted); font-weight: 650; margin-bottom: 4px; }
+  .menu-input-line { display: flex; gap: 7px; }
+  .demo-select, .demo-input {
+    border: 1px solid var(--demo-border-strong);
+    background: var(--demo-input);
+    color: var(--demo-text);
+    font-size: 11px;
+    font-family: inherit;
+    padding: 7px 9px;
+    border-radius: var(--ctrl-radius);
+    outline: none;
+    min-width: 0;
+    transition: border-color var(--anim-dur) ease;
+  }
+  .demo-select:focus, .demo-input:focus { border-color: var(--demo-accent); }
+  .demo-select { width: 96px; flex: 0 0 96px; cursor: pointer; }
+  .demo-input { flex: 1; width: 100%; }
+  .preview-box {
+    border: 1px solid var(--demo-border);
+    border-radius: var(--card-radius);
+    background: var(--demo-surface-2);
+    padding: 10px;
+  }
+  .preview-box-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 10px; color: var(--demo-muted); }
+  .preview-box-head strong { color: var(--demo-text); font-size: 10.5px; }
+  .spotify-menu { background: #0f1115; border: 1px solid rgba(255,255,255,.10); border-radius: 7px; padding: 6px; color: #f4f5f7; font-size: 10px; box-shadow: 0 10px 26px rgba(0,0,0,.42); }
+  .spotify-row { display: flex; align-items: center; gap: 8px; padding: 6px 7px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .spotify-row .row-txt { overflow: hidden; text-overflow: ellipsis; flex: 1; }
+  .spotify-row .row-ico { width: 14px; height: 14px; flex: 0 0 auto; }
+  .spotify-row .row-chev { color: rgba(255,255,255,.55); font-size: 12px; }
+  .spotify-row .row-check { color: #fff; }
+  .spotify-sub { margin-top: 2px; border-top: 1px solid rgba(255,255,255,.09); padding-top: 4px; }
+  .spotify-row.highlight { background: rgba(255,255,255,.07); }
+
+  .profile-list { margin-top: 10px; border: 1px solid var(--demo-border); border-radius: var(--card-radius); background: var(--demo-surface-2); overflow: hidden; }
+  .profile-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    font-size: 11px;
+    border-bottom: 1px solid var(--demo-border);
+    cursor: pointer;
+    background: transparent;
+    color: var(--demo-text);
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+    width: 100%;
+    text-align: left;
+  }
+  .profile-item:last-child { border-bottom: 0; }
+  .profile-item:hover { background: rgba(255,255,255,.04); }
+  .profile-item.active { background: var(--demo-accent-soft); box-shadow: inset 2px 0 0 var(--demo-accent); }
+  .profile-item .profile-tag { font-size: 9.5px; color: var(--demo-muted); }
+  .profile-foot { display: flex; gap: 7px; margin-top: 10px; }
+  .profile-foot .demo-input { flex: 1; }
+
+  .demo-color-summary { display: flex; align-items: center; gap: 13px; padding: 4px 0 12px; border-bottom: 1px solid var(--demo-border); margin-bottom: 12px; }
+  .demo-color-big { width: 48px; height: 48px; border-radius: calc(var(--ctrl-radius) + 8px); flex: 0 0 auto; box-shadow: 0 0 0 1px rgba(255,255,255,.15) inset; }
+  .demo-color-summary small { display: block; font-size: 10px; color: var(--demo-muted); }
+  .demo-color-summary strong { display: block; font-size: 16px; font-weight: 750; line-height: 1.2; margin-top: 1px; }
+  .demo-color-summary span { display: block; font-size: 10.5px; color: var(--demo-muted); margin-top: 1px; }
+
+  .demo-picker { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--demo-border); }
+  .picker-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .picker-heading strong { display: block; font-size: 11.5px; }
+  .picker-heading span { display: block; font-size: 10px; color: var(--demo-muted); margin-top: 2px; }
+  .picker-modes { display: inline-flex; border: 1px solid var(--demo-border); border-radius: var(--ctrl-radius); padding: 2px; gap: 2px; flex: 0 0 auto; }
+  .picker-modes button {
+    border: 0;
+    background: transparent;
+    color: var(--demo-muted);
+    font-size: 10px;
+    font-weight: 650;
+    padding: 5px 9px;
+    border-radius: max(0px, calc(var(--ctrl-radius) - 2px));
+    cursor: pointer;
+  }
+  .picker-modes button.active { background: var(--demo-accent-soft); color: var(--demo-text); box-shadow: 0 0 0 1px var(--demo-accent-border) inset; }
+  .picker-layout { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(190px, .85fr); gap: 16px; align-items: start; }
+  .picker-visual { display: flex; align-items: center; gap: 15px; min-height: 150px; }
+  .picker-wheel {
+    position: relative;
+    width: 146px;
+    height: 146px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    cursor: crosshair;
+    touch-action: none;
+    background: conic-gradient(from 0deg, #f00 0deg, #ff0 60deg, #0f0 120deg, #0ff 180deg, #00f 240deg, #f0f 300deg, #f00 360deg);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 8px 22px rgba(0,0,0,.25);
+  }
+  .picker-wheel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0%, rgba(255,255,255,.85) 10%, rgba(255,255,255,0) 70%);
+    pointer-events: none;
+  }
+  .picker-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.35);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .picker-wheel-side { flex: 1; min-width: 0; }
+  .picker-wheel-side label { display: flex; justify-content: space-between; font-size: 10px; color: var(--demo-muted); margin-bottom: 2px; }
+  .picker-wheel-side label strong { color: var(--demo-text); }
+  .picker-bright { width: 100%; accent-color: var(--demo-accent); cursor: pointer; }
+  .picker-classic-cell { min-width: 0; }
+  .picker-classic-wrap { display: flex; align-items: stretch; gap: 10px; }
+  .picker-classic-square {
+    position: relative;
+    width: 190px;
+    height: 126px;
+    flex: 0 0 auto;
+    border-radius: calc(var(--ctrl-radius) + 2px);
+    overflow: hidden;
+    cursor: crosshair;
+    touch-action: none;
+    border: 1px solid rgba(255,255,255,.14);
+    background: linear-gradient(to bottom, #fff 0%, rgba(255,255,255,0) 100%), linear-gradient(to right, hsl(0,100%,50%) 0%, hsl(60,100%,50%) 16.6%, hsl(120,100%,50%) 33.3%, hsl(180,100%,50%) 50%, hsl(240,100%,50%) 66.6%, hsl(300,100%,50%) 83.3%, hsl(360,100%,50%) 100%);
+  }
+  .picker-classic-dark { position: absolute; inset: 0; background: #000; pointer-events: none; }
+  .picker-classic-xhair { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.55); pointer-events: none; z-index: 3; }
+  .picker-vstrip {
+    position: relative;
+    width: 20px;
+    height: 126px;
+    flex: 0 0 auto;
+    border-radius: 999px;
+    overflow: visible;
+    cursor: ns-resize;
+    touch-action: none;
+    border: 1px solid rgba(255,255,255,.18);
+  }
+  .picker-vmark { position: absolute; left: -4px; right: -4px; height: 6px; margin-top: -3px; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.55); pointer-events: none; }
+  .picker-num-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; max-width: 292px; }
+  .picker-num { display: flex; align-items: center; gap: 5px; font-size: 9.5px; color: var(--demo-muted); }
+  .picker-num span { width: 12px; flex: 0 0 auto; }
+  .picker-num input { width: 100%; min-width: 0; padding: 4px 5px; font-size: 10px; text-align: center; border: 1px solid var(--demo-border-strong); background: var(--demo-input); color: var(--demo-text); border-radius: var(--ctrl-radius); outline: none; }
+  .picker-num input:focus { border-color: var(--demo-accent); }
+  .picker-controls { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .picker-hex-line { display: flex; align-items: center; gap: 6px; }
+  .picker-hex-line .demo-input { font-family: var(--mono); font-size: 10.5px; padding: 6px 7px; }
+  .picker-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .picker-actions .demo-btn { padding: 5px 9px; font-size: 10px; }
+  .picker-preset-title { font-size: 10px; color: var(--demo-muted); font-weight: 650; margin: 12px 0 6px; }
+  .curated-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .curated-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--demo-border);
+    background: var(--demo-surface-2);
+    color: var(--demo-text);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 5px 8px;
+    border-radius: calc(var(--ctrl-radius) + 2px);
+    cursor: pointer;
+  }
+  .curated-btn i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; border: 1px solid rgba(255,255,255,.2); }
+  .curated-btn.active { border-color: var(--demo-accent); background: var(--demo-accent-soft); }
+  .swatch-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .preset-swatch, .saved-swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: calc(var(--ctrl-radius) + 4px);
+    border: 1px solid rgba(255,255,255,.18);
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+    transition: transform var(--anim-dur) ease;
+  }
+  .preset-swatch:hover, .saved-swatch:hover { transform: scale(1.08); }
+  .preset-swatch.active::after, .saved-swatch.active::after { content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 800; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+  .saved-swatch-wrap { position: relative; display: inline-flex; }
+  .saved-remove { position: absolute; top: -5px; right: -5px; width: 14px; height: 14px; border: 0; border-radius: 50%; background: #111; color: #fff; font-size: 9px; line-height: 1; cursor: pointer; display: none; padding: 0; }
+  .saved-swatch-wrap:hover .saved-remove { display: inline-flex; align-items: center; justify-content: center; }
+  .saved-empty { font-size: 10px; color: var(--demo-muted); }
+  .picker-saved-row { margin-top: 6px; }
+  .mini-picker { margin-top: 11px; padding: 11px; border: 1px solid var(--demo-border); border-radius: var(--card-radius); background: var(--demo-surface-2); }
+  .mini-picker .picker-wheel { width: 104px; height: 104px; }
+  .mini-picker .picker-layout { grid-template-columns: minmax(190px, 1fr) minmax(170px, .8fr); gap: 12px; }
+  .mini-picker .picker-visual { min-height: 108px; }
+  .mini-picker .picker-hex-line .demo-input { max-width: 110px; }
+
+  .demo-splash {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    background: #020403;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .demo-splash[hidden] { display: none !important; }
+  .demo-splash-stage { position: relative; width: 260px; height: 260px; display: flex; align-items: center; justify-content: center; }
+  .demo-splash-glow {
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--demo-accent-soft), transparent 68%);
+    filter: blur(4px);
+  }
+  .demo-splash-ring {
+    position: absolute;
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    border: 1px solid var(--demo-accent-border);
+    opacity: 0;
+  }
+  .demo-splash .splash-mark { width: 88px; height: 88px; position: relative; z-index: 2; }
+  .demo-splash .brand-plain-mark { fill: var(--demo-accent); }
+  .demo-splash.playing .splash-mark { animation: demoPop 900ms cubic-bezier(.18,1.3,.3,1) both; }
+  .demo-splash.playing .r1 { animation: demoRing 1500ms ease-out 120ms 2 both; }
+  .demo-splash.playing .r2 { animation: demoRing 1500ms ease-out 480ms 2 both; }
+  .demo-splash.playing .demo-splash-glow { animation: demoGlow 1200ms ease-out both; }
+  .demo-splash-skip { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; font-size: 11px; color: rgba(255,255,255,.45); }
+  @keyframes demoPop { from { transform: scale(.58); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes demoRing { 0% { transform: scale(.75); opacity: .55; } 100% { transform: scale(1.75); opacity: 0; } }
+  @keyframes demoGlow { from { transform: scale(.7); opacity: 0; } to { transform: scale(1.08); opacity: .95; } }
+  .demo-toast {
+    position: absolute;
+    right: 18px;
+    bottom: 16px;
+    z-index: 40;
+    background: rgba(10,14,20,.94);
+    border: 1px solid var(--demo-border-strong);
+    color: #eef2f7;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 9px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.45);
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    max-width: 360px;
+  }
+  .demo-toast.show { opacity: 1; transform: translateY(0); }
+  .demo-frame-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 4px 0; color: var(--muted); font-size: 11px; }
+  .demo-lock-foot { display: inline-flex; align-items: center; gap: 6px; color: #fbbf24; font-weight: 650; }
+  .anim-sample { display: flex; gap: 7px; margin-top: 10px; }
+  .anim-sample span { width: 74px; height: 26px; border-radius: var(--ctrl-radius); border: 1px solid var(--demo-border); background: var(--demo-surface-2); font-size: 9.5px; display: inline-flex; align-items: center; justify-content: center; color: var(--demo-muted); }
+  .anim-sample span:first-child { border-color: var(--demo-accent-border); color: var(--demo-text); background: var(--demo-accent-soft); }
+  @media (max-width: 760px) {
+    .demo-frame { padding: 9px; border-radius: 18px; }
+    .demo-frame-foot { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .demo-window, .demo-card, .demo-nav-item, .demo-subnav button, .demo-switch, .demo-switch::after, .demo-btn, .picker-modes button { transition: none !important; }
+  }
 </style>
 </head>
 <body data-lang="zh">
@@ -382,6 +1076,7 @@
 
 <nav class="section-nav" aria-label="Sections">
   <div class="section-nav-inner">
+    <a href="#playground"><span class="zh">在线体验</span><span class="en">Playground</span></a>
     <a href="#overview"><span class="zh">概览</span><span class="en">Overview</span></a>
     <a href="#features"><span class="zh">功能</span><span class="en">Features</span></a>
     <a href="#profiles"><span class="zh">配置</span><span class="en">Profiles</span></a>
@@ -402,18 +1097,110 @@
       <span class="en">Every feature, in one place.</span>
     </h1>
     <p class="lead">
-      <span class="zh">SpotifyRepeatLock 是一款现代化的 Windows 桌面工具，用于在 Spotify 中稳定锁定单曲循环与列表循环，并提供完整的外观自定义、配置方案与多语言支持。以下为 v2.3.0 正式版全部 17 组界面与功能预览，覆盖首次启动、概览、功能设置、配置、关于、主题、颜色、动画与启动动画。</span>
-      <span class="en">SpotifyRepeatLock is a modern Windows desktop utility that keeps Spotify repeat-one and repeat-all modes exactly how you set them, with complete appearance customization, saved profiles, and trilingual support. This page presents all 17 screen and feature previews of v2.3.0, covering first-run setup, overview, feature settings, profiles, About, theme, colors, animations, and startup animation.</span>
+      <span class="zh">SpotifyRepeatLock 是一款现代化的 Windows 桌面工具，用于在 Spotify 中稳定锁定单曲循环与列表循环，并提供完整的外观自定义、配置方案与多语言支持。你可以先在下方「在线交互体验」中直接调整主题、强调色、图标、圆角、缩放、动画与菜单并实时预览（循环锁定在网页演示中已锁定），再查看 v2.3.0 正式版全部 17 组界面与功能预览。</span>
+      <span class="en">SpotifyRepeatLock is a modern Windows desktop utility that keeps Spotify repeat-one and repeat-all modes exactly how you set them, with complete appearance customization, saved profiles, and trilingual support. Start with the interactive playground below to adjust themes, accent color, icon, corners, scaling, animations, and menus live (loop-locking is locked in the web demo), then browse all 17 screen and feature previews of v2.3.0.</span>
     </p>
     <div class="hero-actions">
-      <a class="btn primary" href="https://github.com/CHTTSWIT/SpotifyRepeatLock/releases/tag/v2.3.0" target="_blank" rel="noopener"><span class="zh">下载 v2.3.0</span><span class="en">Download v2.3.0</span></a>
+      <a class="btn primary" href="#playground"><span class="zh">在线交互体验</span><span class="en">Try interactive demo</span></a>
+      <a class="btn ghost" href="https://github.com/CHTTSWIT/SpotifyRepeatLock/releases/tag/v2.3.0" target="_blank" rel="noopener"><span class="zh">下载 v2.3.0</span><span class="en">Download v2.3.0</span></a>
       <a class="btn ghost" href="https://github.com/CHTTSWIT/SpotifyRepeatLock" target="_blank" rel="noopener"><span class="zh">查看源码仓库</span><span class="en">View repository</span></a>
     </div>
     <div class="meta-row">
+      <span class="meta-chip"><span class="zh">在线自定义演示 · 实时生效</span><span class="en">Live customization demo</span></span>
       <span class="meta-chip">Windows 10 / 11 · x64</span>
       <span class="meta-chip"><span class="zh">简体中文 · 繁體中文 · English</span><span class="en">SZH · TZH · English</span></span>
       <span class="meta-chip">Lite · Offline Full</span>
       <span class="meta-chip">WPF · .NET 8</span>
+    </div>
+  </section>
+
+<section class="showcase-section" id="playground">
+    <div class="section-head">
+      <span class="section-index">LIVE</span>
+      <div>
+        <h2><span class="zh">在线交互体验</span><span class="en">Interactive Playground</span></h2>
+        <p><span class="zh">无需安装，直接在网页内体验软件的全部外观自定义功能：标准主题与自定义主题色、独立强调色、应用图标颜色、窗口与卡片圆角、界面内容缩放、动画、菜单自定义与配置方案，所有更改实时生效。软件核心的循环锁定功能在此演示中已锁定，仅作界面展示、不可操作。</span><span class="en">Try every appearance customization feature directly in your browser with live preview: standard and custom themes, independent accent color, app icon color, window and card corner radius, content scaling, animations, menu customization, and profiles. The core loop-locking feature is locked in this demo for display only and cannot be operated.</span></p>
+      </div>
+    </div>
+
+    <div class="demo-frame">
+      <div class="demo-frame-scroll">
+        <div class="demo-window" id="demoWindow" data-theme="dark">
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <defs>
+              <symbol id="brandIcon" viewBox="0 0 100 100">
+                <g transform="translate(3 20) scale(3.1666667)">
+                  <path class="brand-mark" fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                </g>
+                <circle class="brand-badge-bg" cx="77" cy="23" r="20.5"/>
+                <circle class="brand-badge-ring" cx="77" cy="23" r="20.5"/>
+                <path class="brand-badge-loop" d="M68.8 21.4A8.5 8.5 0 0 1 84.4 19.3M69.1 26.7A8.5 8.5 0 0 0 84.8 24.5"/>
+                <path class="brand-badge-arrow" d="M84.7 18.8l-2.1-3.4 3.7 .8zM68.8 27.2l2.1 3.4-3.7-.8z"/>
+                <path class="brand-badge-one" d="M75.2 20.7l3.1-2.3v9.8"/>
+              </symbol>
+              <symbol id="brandIconPlain" viewBox="0 0 100 100">
+                <g transform="translate(12 12) scale(3.1666667)">
+                  <path class="brand-plain-mark" fill-rule="evenodd" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                </g>
+              </symbol>
+            </defs>
+          </svg>
+          <div class="demo-scale-wrap" id="demoScaleWrap">
+            <div class="demo-titlebar">
+              <div class="demo-title-left">
+                <svg class="brand-svg small" aria-hidden="true"><use href="#brandIcon"/></svg>
+                <span class="demo-title-text">SpotifyRepeatLock</span>
+                <span class="demo-edition"><span class="zh">离线完整版</span><span class="en">Offline Full</span></span>
+              </div>
+              <div class="demo-win-controls" aria-hidden="true"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+            <div class="demo-body">
+              <aside class="demo-sidebar">
+                <div class="demo-brand">
+                  <svg class="brand-svg large" aria-hidden="true"><use href="#brandIcon"/></svg>
+                  <div>
+                    <div class="demo-brand-name">SpotifyRepeatLock</div>
+                    <div class="demo-brand-sub"><span class="zh">循环模式锁定</span><span class="en">Repeat Mode Lock</span></div>
+                  </div>
+                </div>
+                <nav class="demo-nav" id="demoNav" aria-label="Demo navigation">
+                  <button type="button" class="demo-nav-item" data-nav="overview"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><span class="zh">概览</span><span class="en">Overview</span></span></button>
+                  <button type="button" class="demo-nav-item" data-nav="features"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg><span><span class="zh">功能设置</span><span class="en">Features</span></span></button>
+                  <button type="button" class="demo-nav-item" data-nav="profiles"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/></svg><span><span class="zh">配置</span><span class="en">Profiles</span></span></button>
+                  <button type="button" class="demo-nav-item open" id="demoAboutToggle" data-action="toggle-about"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><span class="zh">关于</span><span class="en">About</span></span><span class="chev">›</span></button>
+                  <div class="demo-subnav" id="demoAboutNav">
+                    <button type="button" data-nav="about"><svg class="sub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><span class="zh">关于软件</span><span class="en">About app</span></span></button>
+                    <button type="button" data-nav="theme"><svg class="sub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9c0-1-.8-1.8-1.8-1.8H17a2 2 0 0 1-2-2V6.8C15 4.7 13.6 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/></svg><span><span class="zh">主题</span><span class="en">Theme</span></span></button>
+                    <button type="button" data-nav="colors"><svg class="sub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3s6 6.4 6 10.5A6 6 0 0 1 6 13.5C6 9.4 12 3 12 3z"/></svg><span><span class="zh">颜色</span><span class="en">Colors</span></span></button>
+                    <button type="button" data-nav="animations"><svg class="sub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l2.5-7 3 14 2.5-7h4"/></svg><span><span class="zh">动画</span><span class="en">Animations</span></span></button>
+                  </div>
+                </nav>
+                <div class="demo-side-foot">
+                  <div class="demo-side-badge"><span class="zh">离线完整版</span><span class="en">Offline Full</span></div>
+                  <div class="demo-side-desc"><span class="zh">内置 Spicetify · 离线安装</span><span class="en">Bundled Spicetify · offline setup</span></div>
+                  <div class="demo-side-ver">v2.3.0</div>
+                  <a href="https://github.com/CHTTSWIT/SpotifyRepeatLock" target="_blank" rel="noopener"><span class="zh">GitHub 仓库 ↗</span><span class="en">GitHub repository ↗</span></a>
+                </div>
+              </aside>
+              <main class="demo-main" id="demoMain" aria-live="polite"></main>
+            </div>
+          </div>
+          <div class="demo-splash" id="demoSplash" hidden>
+            <div class="demo-splash-stage">
+              <div class="demo-splash-glow"></div>
+              <div class="demo-splash-ring r1"></div>
+              <div class="demo-splash-ring r2"></div>
+              <svg class="brand-svg splash-mark" aria-hidden="true"><use href="#brandIconPlain"/></svg>
+            </div>
+            <span class="demo-splash-skip"><span class="zh">点击任意位置跳过</span><span class="en">Click anywhere to skip</span></span>
+          </div>
+          <div class="demo-toast" id="demoToast" role="status"></div>
+        </div>
+      </div>
+      <div class="demo-frame-foot">
+        <span><span class="zh">网页演示仅保存于当前页面会话；所有自定义选项实时生效，主题色与标准主题互斥，卡片圆角仅在窗口圆角开启后可用。</span><span class="en">The web demo stays in the current page session; every customization applies live. Custom theme color and standard theme are mutually exclusive, and card rounding requires window rounding to be enabled first.</span></span>
+        <span class="demo-lock-foot"><svg class="demo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span class="zh">循环锁定已锁定 · 演示不可操作</span><span class="en">Loop-locking locked · display only</span></span>
+      </div>
     </div>
   </section>
 
@@ -724,7 +1511,7 @@
     </div>
     <div class="note-panel">
       <span class="note-mark">i</span>
-      <p><span class="zh">本页每个语言版本完整展示 17 组实机截图，均取自 SpotifyRepeatLock v2.3.0 正式版当前界面，覆盖首次启动、概览、功能设置、配置、关于、主题、颜色、动画与启动动画全部功能。Offline Full 标签表示本次截图使用离线完整版，Lite 版界面与功能完全一致。</span><span class="en">Each language version of this page presents 17 real in-app screenshots from the current SpotifyRepeatLock v2.3.0 build, covering first-run setup, overview, feature settings, profiles, About, theme, colors, animations, and startup animation. The Offline Full label reflects the edition used for capture; the Lite edition shares the same interface and features.</span></p>
+      <p><span class="zh">页面顶部的「在线交互体验」为网页模拟演示（循环锁定已锁定，仅展示外观自定义）；以下每个语言版本完整展示 17 组实机截图，均取自 SpotifyRepeatLock v2.3.0 正式版当前界面，覆盖首次启动、概览、功能设置、配置、关于、主题、颜色、动画与启动动画全部功能。Offline Full 标签表示本次截图使用离线完整版，Lite 版界面与功能完全一致。</span><span class="en">The Interactive Playground at the top is a web simulation (loop-locking is locked and only appearance customization is live); each language version below presents 17 real in-app screenshots from the current SpotifyRepeatLock v2.3.0 build, covering first-run setup, overview, feature settings, profiles, About, theme, colors, animations, and startup animation. The Offline Full label reflects the edition used for capture; the Lite edition shares the same interface and features.</span></p>
     </div>
   </section>
 
@@ -807,6 +1594,1268 @@
   closeBtn.addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+})();
+</script>
+<script>
+(function () {
+  var win = document.getElementById('demoWindow');
+  if (!win) return;
+  var main = document.getElementById('demoMain');
+  var splash = document.getElementById('demoSplash');
+  var toastEl = document.getElementById('demoToast');
+  var aboutToggle = document.getElementById('demoAboutToggle');
+  var aboutNav = document.getElementById('demoAboutNav');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  var THEME_CURATED = [
+    { hex: '#1E3A8A', zh: '午夜蓝', en: 'Midnight' },
+    { hex: '#14532D', zh: '森林绿', en: 'Forest' },
+    { hex: '#5B21B6', zh: '紫晶', en: 'Amethyst' },
+    { hex: '#9A3412', zh: '焦糖橙', en: 'Caramel' },
+    { hex: '#9D174D', zh: '樱花粉', en: 'Sakura' },
+    { hex: '#8C6B3F', zh: '暖沙金', en: 'Warm Sand' }
+  ];
+  var ACCENT_SWATCHES = [
+    { hex: '#38BDF8', zh: '天空蓝', en: 'Sky blue' },
+    { hex: '#22D3EE', zh: '青蓝', en: 'Cyan' },
+    { hex: '#2DD4BF', zh: '蓝绿', en: 'Teal' },
+    { hex: '#34D399', zh: '翡翠绿', en: 'Emerald' },
+    { hex: '#A3E635', zh: '青柠', en: 'Lime' },
+    { hex: '#FACC15', zh: '明黄', en: 'Yellow' },
+    { hex: '#FB923C', zh: '橘橙', en: 'Orange' },
+    { hex: '#F87171', zh: '珊瑚红', en: 'Coral' },
+    { hex: '#FB7185', zh: '玫瑰红', en: 'Rose' },
+    { hex: '#F472B6', zh: '亮粉', en: 'Pink' },
+    { hex: '#E879F9', zh: '紫红', en: 'Fuchsia' },
+    { hex: '#C084FC', zh: '紫罗兰', en: 'Purple' },
+    { hex: '#A78BFA', zh: '淡紫', en: 'Violet' },
+    { hex: '#818CF8', zh: '靛蓝', en: 'Indigo' },
+    { hex: '#60A5FA', zh: '天蓝', en: 'Blue' },
+    { hex: '#94A3B8', zh: '灰蓝', en: 'Slate' }
+  ];
+  var ICON_PATHS = {
+    lock: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    repeat: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+    repeatOne: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/><path d="M11 10.5l1.5-1.2V15"/>',
+    shuffle: '<path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>',
+    play: '<path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/>',
+    pause: '<rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/>',
+    next: '<path d="M5 5l10 7-10 7z" fill="currentColor" stroke="none"/><rect x="17" y="5" width="2.5" height="14" rx="1" fill="currentColor" stroke="none"/>',
+    prev: '<path d="M19 5L9 12l10 7z" fill="currentColor" stroke="none"/><rect x="4.5" y="5" width="2.5" height="14" rx="1" fill="currentColor" stroke="none"/>',
+    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    heartFilled: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/>',
+    queue: '<path d="M4 6h11M4 12h11M4 18h7"/><path d="M17 14v7M13.5 17.5h7"/>',
+    lyrics: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>'
+  };
+  var ICON_OPTIONS = [
+    { id: 'lock', zh: '锁形', en: 'Lock' },
+    { id: 'repeat', zh: '循环箭头', en: 'Repeat' },
+    { id: 'repeatOne', zh: '单曲循环', en: 'Repeat one' },
+    { id: 'shuffle', zh: '随机播放', en: 'Shuffle' },
+    { id: 'play', zh: '播放', en: 'Play' },
+    { id: 'pause', zh: '暂停', en: 'Pause' },
+    { id: 'next', zh: '下一首', en: 'Next' },
+    { id: 'prev', zh: '上一首', en: 'Previous' },
+    { id: 'heart', zh: '空心爱心', en: 'Heart' },
+    { id: 'heartFilled', zh: '实心爱心', en: 'Liked' },
+    { id: 'queue', zh: '队列', en: 'Queue' },
+    { id: 'lyrics', zh: '歌词麦克风', en: 'Lyrics' }
+  ];
+
+  var demo = null;
+  var menuTouched = false;
+  var profilesTouched = false;
+  var lastLang = lang();
+  var toastTimer = null;
+  var splashTimer = null;
+  var pendingAnimSample = false;
+  var stdSystemDark = mq ? mq.matches : true;
+
+  function lang() { return document.body.getAttribute('data-lang') === 'en' ? 'en' : 'zh'; }
+  function t(zh, en) { return lang() === 'en' ? en : zh; }
+  function bi(zh, en) { return '<span class="zh">' + zh + '</span><span class="en">' + en + '</span>'; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function clone(v) { return JSON.parse(JSON.stringify(v)); }
+  function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
+  function iconSvg(name, cls) {
+    return '<svg class="' + (cls || 'demo-ico') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON_PATHS[name] || ICON_PATHS.lock) + '</svg>';
+  }
+  function cleanHex(hex) {
+    var c = String(hex || '').replace('#', '').trim();
+    if (/^[0-9a-fA-F]{3}$/.test(c)) c = c[0] + c[0] + c[1] + c[1] + c[2] + c[2];
+    return /^[0-9a-fA-F]{6}$/.test(c) ? ('#' + c.toUpperCase()) : null;
+  }
+  function hexToRgb(hex) {
+    var h = cleanHex(hex) || '#000000';
+    return { r: parseInt(h.slice(1, 3), 16), g: parseInt(h.slice(3, 5), 16), b: parseInt(h.slice(5, 7), 16) };
+  }
+  function rgbToHex(r, g, b) {
+    function p(n) { var s = clamp(Math.round(n), 0, 255).toString(16); return s.length < 2 ? '0' + s : s; }
+    return ('#' + p(r) + p(g) + p(b)).toUpperCase();
+  }
+  function rgbToHsv(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min, h = 0;
+    if (d !== 0) {
+      if (max === r) h = ((g - b) / d) % 6;
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+      if (h < 0) h += 360;
+    }
+    return { h: h, s: max === 0 ? 0 : d / max, v: max };
+  }
+  function hsvToRgb(h, s, v) {
+    h = ((h % 360) + 360) % 360;
+    var c = v * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = v - c, r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; b = 0; }
+    else if (h < 120) { r = x; g = c; b = 0; }
+    else if (h < 180) { r = 0; g = c; b = x; }
+    else if (h < 240) { r = 0; g = x; b = c; }
+    else if (h < 300) { r = x; g = 0; b = c; }
+    else { r = c; g = 0; b = x; }
+    return { r: Math.round((r + m) * 255), g: Math.round((g + m) * 255), b: Math.round((b + m) * 255) };
+  }
+  function hsvToHex(hsv) {
+    var rgb = hsvToRgb(hsv.h, hsv.s, hsv.v);
+    return rgbToHex(rgb.r, rgb.g, rgb.b);
+  }
+  function hexToHsv(hex) {
+    var c = hexToRgb(hex);
+    return rgbToHsv(c.r, c.g, c.b);
+  }
+  function rgba(hex, a) {
+    var c = hexToRgb(hex);
+    return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + a + ')';
+  }
+  function mixHex(a, b, amount) {
+    var ca = hexToRgb(a), cb = hexToRgb(b);
+    return rgbToHex(ca.r + (cb.r - ca.r) * amount, ca.g + (cb.g - ca.g) * amount, ca.b + (cb.b - ca.b) * amount);
+  }
+  function luminance(hex) {
+    var c = hexToRgb(hex);
+    var vals = [c.r, c.g, c.b].map(function (v) {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return vals[0] * 0.2126 + vals[1] * 0.7152 + vals[2] * 0.0722;
+  }
+  function contrastText(hex) { return luminance(hex) > 0.42 ? '#071018' : '#ffffff'; }
+  function colorName(hex) {
+    var target = cleanHex(hex);
+    for (var i = 0; i < ACCENT_SWATCHES.length; i++) {
+      if (ACCENT_SWATCHES[i].hex === target) return lang() === 'en' ? ACCENT_SWATCHES[i].en : ACCENT_SWATCHES[i].zh;
+    }
+    return t('自定义颜色', 'Custom color');
+  }
+
+  function baseMenus(l) {
+    var zh = l !== 'en';
+    var base = {
+      title: { icon: 'lock', text: zh ? '播放方式锁定' : 'Playback mode lock' },
+      one: { icon: 'repeatOne', text: zh ? '单曲循环' : 'Repeat one' },
+      all: { icon: 'repeat', text: zh ? '列表重复播放' : 'Repeat list' }
+    };
+    return { control: clone(base), native: clone(base) };
+  }
+  function menuDefaults() { return baseMenus(lang()); }
+  function makeProfilesForLang(l) {
+    var zh = l !== 'en';
+    var base = baseMenus(l);
+    var alt = clone(base);
+    alt.control.title.text = zh ? '循环模式' : 'Loop mode';
+    alt.native.title.text = zh ? '循环模式' : 'Loop mode';
+    alt.control.all.text = zh ? '列表循环' : 'Repeat all';
+    alt.native.all.text = zh ? '列表循环' : 'Repeat all';
+    var names = zh ? ['日常单曲循环', '歌单列表循环', '极简菜单'] : ['Daily Repeat', 'Playlist Loop', 'Minimal Menu'];
+    return [
+      { name: names[0], data: { menus: clone(base), leadingIcons: true } },
+      { name: names[1], data: { menus: clone(alt), leadingIcons: true } },
+      { name: names[2], data: { menus: clone(base), leadingIcons: false } }
+    ];
+  }
+  function normalizeProfile(p) {
+    var fallback = menuDefaults();
+    var out = { name: String(p.name), data: { menus: fallback, leadingIcons: !(p.data && p.data.leadingIcons === false) } };
+    if (p.data && p.data.menus) {
+      ['control', 'native'].forEach(function (tab) {
+        ['title', 'one', 'all'].forEach(function (item) {
+          var src = p.data.menus[tab] && p.data.menus[tab][item];
+          if (src) {
+            out.data.menus[tab][item].icon = ICON_PATHS[src.icon] ? src.icon : 'lock';
+            if (typeof src.text === 'string') out.data.menus[tab][item].text = src.text;
+          }
+        });
+      });
+    }
+    return out;
+  }
+
+  function currentStandardMode() {
+    if (demo.standardTheme === 'system') return mq ? (mq.matches ? 'dark' : 'light') : (stdSystemDark ? 'dark' : 'light');
+    return demo.standardTheme;
+  }
+  function darkPalette() {
+    return {
+      '--demo-bg': '#0b0e13', '--demo-sidebar': '#0c1016', '--demo-titlebar': '#0b0f15',
+      '--demo-surface': '#11161f', '--demo-surface-2': '#161d28',
+      '--demo-border': 'rgba(255,255,255,.08)', '--demo-border-strong': 'rgba(255,255,255,.15)',
+      '--demo-text': '#eef2f7', '--demo-muted': '#8b97aa', '--demo-input': '#0b1017',
+      '--demo-menu-bg': '#0b1017', '--demo-badge-bg': '#0e131b'
+    };
+  }
+  function lightPalette() {
+    return {
+      '--demo-bg': '#eef2f7', '--demo-sidebar': '#e7edf5', '--demo-titlebar': '#e9eff6',
+      '--demo-surface': '#ffffff', '--demo-surface-2': '#f5f8fc',
+      '--demo-border': 'rgba(15,23,42,.10)', '--demo-border-strong': 'rgba(15,23,42,.20)',
+      '--demo-text': '#0f172a', '--demo-muted': '#64748b', '--demo-input': '#f8fafc',
+      '--demo-menu-bg': '#ffffff', '--demo-badge-bg': '#e7edf5'
+    };
+  }
+  function customPalette(color) {
+    if (luminance(color) > 0.55) {
+      var bgL = mixHex('#ffffff', color, 0.08);
+      var sideL = mixHex('#ffffff', color, 0.14);
+      return {
+        '--demo-bg': bgL, '--demo-sidebar': sideL, '--demo-titlebar': mixHex('#ffffff', color, 0.12),
+        '--demo-surface': '#ffffff', '--demo-surface-2': mixHex('#ffffff', color, 0.055),
+        '--demo-border': 'rgba(15,23,42,.10)', '--demo-border-strong': 'rgba(15,23,42,.20)',
+        '--demo-text': '#171221', '--demo-muted': '#6b6478', '--demo-input': mixHex('#ffffff', color, 0.04),
+        '--demo-menu-bg': '#ffffff', '--demo-badge-bg': sideL
+      };
+    }
+    var sideD = mixHex('#07090e', color, 0.20);
+    return {
+      '--demo-bg': mixHex('#07090e', color, 0.16), '--demo-sidebar': sideD, '--demo-titlebar': mixHex('#07090e', color, 0.18),
+      '--demo-surface': mixHex('#080b11', color, 0.25), '--demo-surface-2': mixHex('#080b11', color, 0.31),
+      '--demo-border': 'rgba(255,255,255,.09)', '--demo-border-strong': 'rgba(255,255,255,.17)',
+      '--demo-text': '#f3effa', '--demo-muted': '#b4a7c4', '--demo-input': mixHex('#05070b', color, 0.12),
+      '--demo-menu-bg': mixHex('#05070b', color, 0.12), '--demo-badge-bg': sideD
+    };
+  }
+  function effectiveAccent() { return demo.accentEnabled ? demo.accent : '#38BDF8'; }
+  function currentIconColor() {
+    if (!demo.appIconEnabled) return demo.customThemeEnabled ? demo.customThemeColor : '#38BDF8';
+    if (demo.appIconMode === 'theme') return demo.customThemeEnabled ? demo.customThemeColor : '#38BDF8';
+    if (demo.appIconMode === 'accent') return effectiveAccent();
+    if (demo.appIconMode === 'green') return '#1ED760';
+    return demo.appIconCustomColor;
+  }
+  function applyThemeState() {
+    var pal = demo.customThemeEnabled ? customPalette(demo.customThemeColor) : (currentStandardMode() === 'light' ? lightPalette() : darkPalette());
+    Object.keys(pal).forEach(function (k) { win.style.setProperty(k, pal[k]); });
+    var accent = effectiveAccent();
+    win.style.setProperty('--demo-accent', accent);
+    win.style.setProperty('--demo-accent-soft', rgba(accent, 0.15));
+    win.style.setProperty('--demo-accent-border', rgba(accent, 0.46));
+    win.style.setProperty('--demo-accent-contrast', contrastText(accent));
+    win.style.setProperty('--demo-accent-glow', rgba(accent, 0.15));
+    win.style.setProperty('--icon-color', currentIconColor());
+    win.style.setProperty('--corner', (demo.windowCornerEnabled ? demo.cornerRadius : 0) + 'px');
+    var cardOn = demo.windowCornerEnabled && demo.cardRoundingEnabled;
+    win.style.setProperty('--card-radius', cardOn ? Math.min(20, Math.max(6, Math.round(demo.cornerRadius * 0.55))) + 'px' : '0px');
+    win.style.setProperty('--ctrl-radius', cardOn ? Math.min(12, Math.max(4, Math.round(demo.cornerRadius * 0.32))) + 'px' : '0px');
+    win.style.setProperty('--ui-scale', demo.uiScaleEnabled ? demo.uiScale : 1);
+    win.style.setProperty('--anim-dur', demo.animationsEnabled ? ({ slow: '460ms', normal: '280ms', fast: '150ms' }[demo.animSpeed] || '280ms') : '0ms');
+    win.setAttribute('data-theme', demo.customThemeEnabled ? 'custom' : currentStandardMode());
+    var iconLabel = win.querySelector('[data-icon-color-label]');
+    if (iconLabel) iconLabel.textContent = t('当前颜色', 'Current color') + ' ' + currentIconColor();
+  }
+  function syncStandardThemeButtons() {
+    win.querySelectorAll('[data-action="std-theme"]').forEach(function (b) {
+      b.classList.toggle('active', !demo.customThemeEnabled && b.getAttribute('data-val') === demo.standardTheme);
+    });
+    var cs = win.querySelector('[data-action="toggle-custom-theme"]');
+    if (cs) { cs.classList.toggle('on', demo.customThemeEnabled); cs.setAttribute('aria-checked', demo.customThemeEnabled ? 'true' : 'false'); }
+  }
+  function syncAccentSummary() {
+    var hex = effectiveAccent();
+    var big = win.querySelector('#demoAccentBig');
+    if (big) big.style.background = hex;
+    var hexEl = win.querySelector('#demoAccentHex');
+    if (hexEl) hexEl.textContent = hex;
+    var nameEl = win.querySelector('#demoAccentName');
+    if (nameEl) nameEl.textContent = colorName(hex);
+    var cs = win.querySelector('[data-action="toggle-accent"]');
+    if (cs) { cs.classList.toggle('on', demo.accentEnabled); cs.setAttribute('aria-checked', demo.accentEnabled ? 'true' : 'false'); }
+  }
+  function syncIconModeButtons() {
+    win.querySelectorAll('[data-action="icon-mode"]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-val') === demo.appIconMode);
+    });
+  }
+
+  function setPage(page) {
+    if (!page) return;
+    var changed = demo.activePage !== page;
+    demo.activePage = page;
+    if (['about', 'theme', 'colors', 'animations'].indexOf(page) >= 0 && !demo.aboutOpen) {
+      demo.aboutOpen = true;
+      updateAboutNav();
+    }
+    main.scrollTop = 0;
+    paintPage(changed);
+  }
+  function paintPage(animate) {
+    main.innerHTML = pageHtml(demo.activePage);
+    afterPagePaint(demo.activePage);
+    applyThemeState();
+    updateNavActive();
+    if (animate) animatePageIn(main);
+  }
+  function repaint(keepScroll, animate) {
+    if (keepScroll === undefined) keepScroll = true;
+    var top = main.scrollTop;
+    main.innerHTML = pageHtml(demo.activePage);
+    afterPagePaint(demo.activePage);
+    applyThemeState();
+    updateNavActive();
+    main.scrollTop = keepScroll ? top : 0;
+    if (animate) animatePageIn(main);
+  }
+  function afterPagePaint(page) {
+    if (page === 'features') renderMenuPreview();
+    if (pendingAnimSample && page === 'animations') {
+      pendingAnimSample = false;
+      runAnimationSample();
+    }
+  }
+  function updateNavActive() {
+    win.querySelectorAll('.demo-nav [data-nav]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-nav') === demo.activePage);
+    });
+  }
+  function updateAboutNav() {
+    if (!aboutToggle || !aboutNav) return;
+    aboutToggle.classList.toggle('open', demo.aboutOpen);
+    aboutNav.hidden = !demo.aboutOpen;
+  }
+  function animatePageIn(el) {
+    if (!demo.animationsEnabled || demo.pageTransition === 'none' || !el || !el.animate) return;
+    var dur = { slow: 460, normal: 280, fast: 150 }[demo.animSpeed] || 280;
+    var kf;
+    if (demo.pageTransition === 'slide') kf = [{ opacity: 0, transform: 'translateX(16px)' }, { opacity: 1, transform: 'translateX(0)' }];
+    else if (demo.pageTransition === 'fade') kf = [{ opacity: 0 }, { opacity: 1 }];
+    else kf = [{ opacity: 0, transform: 'scale(.985)' }, { opacity: 1, transform: 'scale(1)' }];
+    try { el.animate(kf, { duration: dur, easing: 'cubic-bezier(.2,.75,.25,1)' }); } catch (e) {}
+  }
+  function runAnimationSample() {
+    var el = win.querySelector('#animSample');
+    if (!el || !demo.animationsEnabled || demo.pageTransition === 'none' || !el.animate) return;
+    var dur = { slow: 460, normal: 280, fast: 150 }[demo.animSpeed] || 280;
+    var kf;
+    if (demo.pageTransition === 'slide') kf = [{ opacity: 0.35, transform: 'translateX(18px)' }, { opacity: 1, transform: 'translateX(0)' }];
+    else if (demo.pageTransition === 'fade') kf = [{ opacity: 0.25 }, { opacity: 1 }];
+    else kf = [{ opacity: 0.35, transform: 'scale(.96)' }, { opacity: 1, transform: 'scale(1)' }];
+    try { el.animate(kf, { duration: dur, easing: 'cubic-bezier(.2,.75,.25,1)' }); } catch (e) {}
+  }
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+  function showSplash() {
+    if (!demo.startupAnim || !splash) return;
+    clearTimeout(splashTimer);
+    splash.hidden = false;
+    splash.classList.remove('playing');
+    void splash.offsetWidth;
+    splash.classList.add('playing');
+    splashTimer = setTimeout(hideSplash, 2700);
+  }
+  function hideSplash() {
+    clearTimeout(splashTimer);
+    splashTimer = null;
+    if (!splash) return;
+    splash.classList.remove('playing');
+    splash.hidden = true;
+  }
+
+  function switchBtn(on, action, attrs) {
+    return '<button type="button" class="demo-switch ' + (on ? 'on' : '') + '" role="switch" aria-checked="' + (on ? 'true' : 'false') + '"' + (action ? ' data-action="' + action + '"' : '') + (attrs ? ' ' + attrs : '') + '></button>';
+  }
+  function chevronBtn(open, target) {
+    return '<button type="button" class="demo-chevron ' + (open ? 'open' : '') + '" data-action="expand" data-target="' + target + '" aria-label="' + esc(t('展开或收起', 'Expand or collapse')) + '">›</button>';
+  }
+  function pickerState(kind) {
+    if (kind === 'theme') return { hsv: demo.themeHSV, mode: demo.themePickerMode, hex: demo.customThemeColor };
+    if (kind === 'accent') return { hsv: demo.accentHSV, mode: demo.accentPickerMode, hex: demo.accent };
+    return { hsv: demo.iconHSV, mode: 'wheel', hex: demo.appIconCustomColor };
+  }
+  function pickerControlsMarkup(kind, isMini) {
+    var st = pickerState(kind);
+    return '<div class="picker-controls">' +
+      '<div class="picker-hex-line"><span style="font-size:10px;color:var(--demo-muted)">#</span><input class="demo-input" data-picker-hex="' + kind + '" value="' + st.hex.replace('#', '') + '" maxlength="6" spellcheck="false" aria-label="HEX"></div>' +
+      '<div class="picker-actions">' +
+      '<button type="button" class="demo-btn primary" data-action="picker-apply" data-kind="' + kind + '">' + bi('应用', 'Apply') + '</button>' +
+      (!isMini ? '<button type="button" class="demo-btn" data-action="picker-save" data-kind="' + kind + '">' + bi('保存颜色', 'Save color') + '</button>' : '') +
+      '<button type="button" class="demo-btn" data-action="picker-reset" data-kind="' + kind + '">' + bi('重置', 'Reset') + '</button>' +
+      '</div></div>';
+  }
+  function wheelMarkup(kind) {
+    var st = pickerState(kind);
+    var hsv = st.hsv;
+    var rad = hsv.h * Math.PI / 180;
+    var left = 50 + 50 * hsv.s * Math.sin(rad);
+    var top = 50 - 50 * hsv.s * Math.cos(rad);
+    return '<div class="picker-visual">' +
+      '<div class="picker-wheel" data-picker-wheel="' + kind + '" role="slider" aria-label="' + esc(t('色轮取色', 'Color wheel')) + '">' +
+      '<div class="picker-dot" style="left:' + left.toFixed(1) + '%;top:' + top.toFixed(1) + '%;background:' + st.hex + '"></div></div>' +
+      '<div class="picker-wheel-side"><label>' + bi('明暗', 'Brightness') + '<strong data-bright-val>' + Math.round(hsv.v * 100) + '%</strong></label>' +
+      '<input class="picker-bright" type="range" min="0" max="100" value="' + Math.round(hsv.v * 100) + '" data-picker-bright="' + kind + '">' +
+      '</div></div>';
+  }
+  function classicMarkup(kind) {
+    var st = pickerState(kind);
+    var hsv = st.hsv;
+    var rgb = hsvToRgb(hsv.h, hsv.s, hsv.v);
+    return '<div class="picker-classic-cell"><div class="picker-classic-wrap">' +
+      '<div class="picker-classic-square" data-picker-square="' + kind + '" role="slider" aria-label="' + esc(t('色调与饱和度', 'Hue and saturation')) + '">' +
+      '<div class="picker-classic-dark" style="opacity:' + (1 - hsv.v).toFixed(2) + '"></div>' +
+      '<div class="picker-classic-xhair" style="left:' + (hsv.h / 360 * 100).toFixed(1) + '%;top:' + (hsv.s * 100).toFixed(1) + '%"></div></div>' +
+      '<div class="picker-vstrip" data-picker-vstrip="' + kind + '" style="background:linear-gradient(to top,#000,hsl(' + Math.round(hsv.h) + ',100%,50%))" role="slider" aria-label="' + esc(t('明暗', 'Brightness')) + '">' +
+      '<div class="picker-vmark" style="top:' + ((1 - hsv.v) * 100).toFixed(1) + '%"></div></div>' +
+      '</div>' +
+      '<div class="picker-num-grid">' +
+      '<div class="picker-num"><span>H</span><input data-picker-num data-field="h" type="number" min="0" max="360" value="' + Math.round(hsv.h) + '"></div>' +
+      '<div class="picker-num"><span>S</span><input data-picker-num data-field="s" type="number" min="0" max="100" value="' + Math.round(hsv.s * 100) + '"></div>' +
+      '<div class="picker-num"><span>V</span><input data-picker-num data-field="v" type="number" min="0" max="100" value="' + Math.round(hsv.v * 100) + '"></div>' +
+      '<div class="picker-num"><span>R</span><input data-picker-num data-field="r" type="number" min="0" max="255" value="' + rgb.r + '"></div>' +
+      '<div class="picker-num"><span>G</span><input data-picker-num data-field="g" type="number" min="0" max="255" value="' + rgb.g + '"></div>' +
+      '<div class="picker-num"><span>B</span><input data-picker-num data-field="b" type="number" min="0" max="255" value="' + rgb.b + '"></div>' +
+      '</div></div>';
+  }
+  function pickerPresetsMarkup(kind) {
+    var st = pickerState(kind);
+    var hex = st.hex;
+    var swatches = ACCENT_SWATCHES.map(function (c) {
+      return '<button type="button" class="preset-swatch ' + (c.hex === hex ? 'active' : '') + '" data-action="preset-color" data-kind="' + kind + '" data-color="' + c.hex + '" style="background:' + c.hex + '" title="' + esc(lang() === 'en' ? c.en : c.zh) + '" aria-label="' + c.hex + '"></button>';
+    }).join('');
+    var savedList = kind === 'theme' ? demo.themeSaved : demo.accentSaved;
+    var saved = savedList.map(function (c, i) {
+      return '<span class="saved-swatch-wrap"><button type="button" class="saved-swatch ' + (c === hex ? 'active' : '') + '" data-action="preset-color" data-kind="' + kind + '" data-color="' + c + '" style="background:' + c + '" aria-label="' + c + '"></button><button type="button" class="saved-remove" data-action="remove-saved" data-kind="' + kind + '" data-idx="' + i + '" aria-label="' + esc(t('移除已保存颜色', 'Remove saved color')) + '">×</button></span>';
+    }).join('');
+    var html = '';
+    if (kind === 'theme') {
+      html += '<div class="picker-preset-title">' + bi('精选主题色彩', 'Curated theme colors') + '</div><div class="curated-row">';
+      html += THEME_CURATED.map(function (c) {
+        var nm = lang() === 'en' ? c.en : c.zh;
+        return '<button type="button" class="curated-btn ' + (c.hex === hex ? 'active' : '') + '" data-action="preset-color" data-kind="theme" data-color="' + c.hex + '"><i style="background:' + c.hex + '"></i>' + esc(nm) + '</button>';
+      }).join('');
+      html += '</div><div class="picker-preset-title">' + bi('主题色预设色板', 'Theme preset palette') + '</div><div class="swatch-row">' + swatches + '</div>';
+      html += '<div class="picker-preset-title">' + bi('已保存主题色', 'Saved theme colors') + '</div><div class="swatch-row picker-saved-row">' + (saved || '<span class="saved-empty">' + bi('暂无已保存颜色', 'No saved colors yet') + '</span>') + '</div>';
+    } else {
+      html += '<div class="picker-preset-title">' + bi('强调色预设色板', 'Accent preset palette') + '</div><div class="swatch-row">' + swatches + '</div>';
+      html += '<div class="picker-preset-title">' + bi('已保存强调色', 'Saved accent colors') + '</div><div class="swatch-row picker-saved-row">' + (saved || '<span class="saved-empty">' + bi('暂无已保存颜色', 'No saved colors yet') + '</span>') + '</div>';
+    }
+    return html;
+  }
+  function pickerMarkup(kind) {
+    var st = pickerState(kind);
+    var isMini = kind === 'icon';
+    var body = st.mode === 'classic' ? classicMarkup(kind) : wheelMarkup(kind);
+    var layout = '<div class="picker-layout">' + body + pickerControlsMarkup(kind, isMini) + '</div>';
+    if (isMini) return '<div class="mini-picker" data-picker="icon">' + layout + '</div>';
+    var heading = kind === 'theme' ? bi('自定义主题取色', 'Custom theme color picker') : bi('强调色取色', 'Accent color picker');
+    var sub = kind === 'theme' ? bi('色轮或经典调色盘均可，支持 HSV / RGB 数值输入', 'Use the wheel or custom palette with HSV / RGB inputs') : bi('颜色选择会立即应用到按钮、选中态与高亮', 'Changes apply immediately to buttons, selections, and highlights');
+    return '<div class="demo-picker" data-picker="' + kind + '">' +
+      '<div class="picker-head"><div class="picker-heading"><strong>' + heading + '</strong><span>' + sub + '</span></div>' +
+      '<div class="picker-modes">' +
+      '<button type="button" data-action="picker-mode" data-kind="' + kind + '" data-val="wheel" class="' + (st.mode === 'wheel' ? 'active' : '') + '">' + bi('色轮', 'Wheel') + '</button>' +
+      '<button type="button" data-action="picker-mode" data-kind="' + kind + '" data-val="classic" class="' + (st.mode === 'classic' ? 'active' : '') + '">' + bi('自定义调色盘', 'Custom palette') + '</button>' +
+      '</div></div>' + layout + pickerPresetsMarkup(kind) + '</div>';
+  }
+  function syncPickerUI(kind) {
+    var root = win.querySelector('[data-picker="' + kind + '"]');
+    if (!root) return;
+    var st = pickerState(kind);
+    var hsv = st.hsv;
+    var hex = st.hex;
+    var rad = hsv.h * Math.PI / 180;
+    var wheel = root.querySelector('[data-picker-wheel="' + kind + '"]');
+    if (wheel) {
+      var dot = wheel.querySelector('.picker-dot');
+      if (dot) {
+        dot.style.left = (50 + 50 * hsv.s * Math.sin(rad)).toFixed(1) + '%';
+        dot.style.top = (50 - 50 * hsv.s * Math.cos(rad)).toFixed(1) + '%';
+        dot.style.background = hex;
+      }
+      var bright = root.querySelector('[data-picker-bright="' + kind + '"]');
+      if (bright && document.activeElement !== bright) bright.value = Math.round(hsv.v * 100);
+      var bval = root.querySelector('[data-bright-val]');
+      if (bval) bval.textContent = Math.round(hsv.v * 100) + '%';
+    }
+    var square = root.querySelector('[data-picker-square="' + kind + '"]');
+    if (square) {
+      var dark = square.querySelector('.picker-classic-dark');
+      if (dark) dark.style.opacity = (1 - hsv.v).toFixed(2);
+      var mark = square.querySelector('.picker-classic-xhair');
+      if (mark) { mark.style.left = (hsv.h / 360 * 100).toFixed(1) + '%'; mark.style.top = (hsv.s * 100).toFixed(1) + '%'; }
+      var strip = root.querySelector('[data-picker-vstrip="' + kind + '"]');
+      if (strip) {
+        strip.style.background = 'linear-gradient(to top, #000, hsl(' + Math.round(hsv.h) + ',100%,50%))';
+        var vm = strip.querySelector('.picker-vmark');
+        if (vm) vm.style.top = ((1 - hsv.v) * 100).toFixed(1) + '%';
+      }
+      var rgb = hsvToRgb(hsv.h, hsv.s, hsv.v);
+      var vals = { h: Math.round(hsv.h), s: Math.round(hsv.s * 100), v: Math.round(hsv.v * 100), r: rgb.r, g: rgb.g, b: rgb.b };
+      root.querySelectorAll('[data-picker-num]').forEach(function (inp) {
+        if (document.activeElement === inp) return;
+        var f = inp.getAttribute('data-field');
+        if (f in vals) inp.value = vals[f];
+      });
+    }
+    var hexInput = root.querySelector('[data-picker-hex="' + kind + '"]');
+    if (hexInput && document.activeElement !== hexInput) hexInput.value = hex.replace('#', '');
+    root.querySelectorAll('[data-action="preset-color"]').forEach(function (b) {
+      b.classList.toggle('active', String(b.getAttribute('data-color')).toUpperCase() === hex);
+    });
+    if (kind === 'accent') syncAccentSummary();
+  }
+  function applyPickerHsv(kind, hsv) {
+    var nh = { h: ((hsv.h % 360) + 360) % 360, s: clamp(hsv.s, 0, 1), v: clamp(hsv.v, 0, 1) };
+    var hex = hsvToHex(nh);
+    if (kind === 'theme') {
+      demo.themeHSV = nh;
+      demo.customThemeColor = hex;
+      demo.customThemeEnabled = true;
+    } else if (kind === 'accent') {
+      demo.accentHSV = nh;
+      demo.accent = hex;
+      demo.accentEnabled = true;
+    } else {
+      demo.iconHSV = nh;
+      demo.appIconCustomColor = hex;
+      demo.appIconMode = 'custom';
+    }
+    applyThemeState();
+    syncPickerUI(kind);
+    if (kind === 'theme') syncStandardThemeButtons();
+    if (kind === 'icon') syncIconModeButtons();
+  }
+  function applyHexForPicker(kind, raw) {
+    var hex = cleanHex(raw);
+    if (!hex) return false;
+    var hsv = hexToHsv(hex);
+    if (kind === 'theme') {
+      demo.customThemeColor = hex;
+      demo.themeHSV = hsv;
+      demo.customThemeEnabled = true;
+    } else if (kind === 'accent') {
+      demo.accent = hex;
+      demo.accentHSV = hsv;
+      demo.accentEnabled = true;
+    } else {
+      demo.appIconCustomColor = hex;
+      demo.iconHSV = hsv;
+      demo.appIconMode = 'custom';
+    }
+    applyThemeState();
+    syncPickerUI(kind);
+    if (kind === 'theme') syncStandardThemeButtons();
+    if (kind === 'icon') syncIconModeButtons();
+    return true;
+  }
+
+  function renderMenuPreview() {
+    var box = win.querySelector('#demoMenuPreview');
+    if (!box) return;
+    var m = demo.menus[demo.menuTab];
+    function ico(name) { return demo.leadingIcons ? iconSvg(name, 'row-ico') : ''; }
+    box.innerHTML = '<div class="spotify-menu">' +
+      '<div class="spotify-row">' + ico(m.title.icon) + '<span class="row-txt">' + esc(m.title.text) + '</span><span class="row-chev">›</span></div>' +
+      '<div class="spotify-sub">' +
+      '<div class="spotify-row">' + ico(m.one.icon) + '<span class="row-txt">' + esc(m.one.text) + '</span><span class="row-check">✓</span></div>' +
+      '<div class="spotify-row">' + ico(m.all.icon) + '<span class="row-txt">' + esc(m.all.text) + '</span></div>' +
+      '</div></div>';
+  }
+
+  function pageOverview() {
+    var themeName = demo.customThemeEnabled ? t('自定义主题', 'Custom theme') :
+      demo.standardTheme === 'dark' ? t('深色主题', 'Dark theme') :
+      demo.standardTheme === 'light' ? t('浅色主题', 'Light theme') : t('跟随系统', 'System theme');
+    var accentEff = effectiveAccent();
+    return '<div class="demo-page">' +
+      '<div class="demo-page-head"><h2>' + bi('概览', 'Overview') + '</h2><p>' + bi('集中查看软件状态与当前设置。此区域为网页交互演示，所有外观自定义实时生效。', 'Review app status and current settings. This is a live web demo; all appearance customizations apply instantly.') + '</p></div>' +
+      '<div class="demo-notice"><span class="notice-mark">' + iconSvg('lock') + '</span><div><strong>' + bi('网页演示模式 · 循环锁定功能已锁定', 'Web demo mode · Loop-locking is locked') + '</strong><span>' + bi('应用设置、卸载与循环锁定开关不可操作，仅展示界面与自定义效果。', 'Apply, uninstall, and loop-locking switches are disabled; only the interface and appearance customizations are interactive.') + '</span></div></div>' +
+      '<div class="demo-status-grid">' +
+      '<div class="demo-card"><div class="demo-status-title"><span class="demo-dot"></span>Spotify ' + bi('客户端', 'client') + '</div><div class="demo-status-val">' + bi('已检测到', 'Detected') + '</div><div class="demo-status-sub">' + bi('Spotify 正在运行 · 演示数据', 'Spotify is running · demo data') + '</div></div>' +
+      '<div class="demo-card"><div class="demo-status-title"><span class="demo-dot"></span>Spicetify ' + bi('运行环境', 'runtime') + '</div><div class="demo-status-val">' + bi('已安装', 'Installed') + '</div><div class="demo-status-sub">' + bi('离线完整版内置 Spicetify', 'Bundled in Offline Full') + '</div></div>' +
+      '<div class="demo-card"><div class="demo-status-title"><span class="demo-dot locked"></span>' + bi('循环锁定插件', 'Repeat-lock extension') + '</div><div class="demo-status-val"><span class="locked-pill">' + iconSvg('lock') + bi('已锁定', 'Locked') + '</span></div><div class="demo-status-sub">' + bi('演示中不可操作，仅展示界面', 'Locked for this demo · display only') + '</div></div>' +
+      '<div class="demo-card"><div class="demo-status-title"><span class="demo-dot"></span>' + bi('当前设置', 'Current settings') + '</div><div class="demo-status-val">' + esc(themeName) + ' · ' + Math.round((demo.uiScaleEnabled ? demo.uiScale : 1) * 100) + '%</div><div class="demo-status-sub">' + bi('强调色', 'Accent') + ' ' + accentEff + ' · ' + bi('图标', 'Icon') + ' ' + currentIconColor() + '</div></div>' +
+      '</div>' +
+      '<div class="demo-card"><div class="demo-row"><div><h3>' + bi('应用设置', 'Apply settings') + '</h3><p>' + bi('在网页演示中，核心应用与卸载动作已锁定，仅展示外观自定义。', 'Core apply and uninstall actions are locked in this web demo; appearance customization remains live.') + '</p></div><div class="demo-row-actions"><button type="button" class="demo-btn" disabled>' + iconSvg('lock') + bi('应用设置（已锁定）', 'Apply (locked)') + '</button><button type="button" class="demo-btn" disabled>' + bi('一键卸载（已锁定）', 'Uninstall (locked)') + '</button></div></div></div>' +
+      '<div class="demo-card"><div class="demo-row"><div><h3>' + bi('快速体验自定义', 'Try customization') + '</h3><p>' + bi('前往「主题」调整标准主题、自定义主题色、应用图标颜色、圆角与缩放；前往「颜色」调整强调色；前往「功能设置」自定义菜单文案与图标。', 'Open Theme for standard/custom themes, app icon color, corners, and scaling; Colors for accent color; Features to customize menu labels and icons.') + '</p></div><button type="button" class="demo-btn primary" data-nav="theme">' + bi('前往主题', 'Open Theme') + '</button></div></div>' +
+      '</div>';
+  }
+  function pageFeatures() {
+    var curLang = lang();
+    var m = demo.menus[demo.menuTab];
+    var tabLabel = demo.menuTab === 'control' ? bi('底部控制栏二级菜单', 'Playback bar secondary menu') : bi('Spotify 原生右键菜单', 'Spotify native context menu');
+    var iconOptions = function (selected) {
+      return ICON_OPTIONS.map(function (o) {
+        return '<option value="' + o.id + '"' + (o.id === selected ? ' selected' : '') + '>' + esc(curLang === 'en' ? o.en : o.zh) + '</option>';
+      }).join('');
+    };
+    var row = function (item, zhLabel, enLabel) {
+      return '<div class="menu-form-row"><label>' + bi(zhLabel, enLabel) + '</label><div class="menu-input-line">' +
+        '<select class="demo-select" data-menu-icon data-tab="' + demo.menuTab + '" data-item="' + item + '" aria-label="' + esc(t('内置图标', 'Built-in icon')) + '">' + iconOptions(m[item].icon) + '</select>' +
+        '<input class="demo-input" data-menu-text data-tab="' + demo.menuTab + '" data-item="' + item + '" value="' + esc(m[item].text) + '" maxlength="40">' +
+        '</div></div>';
+    };
+    return '<div class="demo-page">' +
+      '<div class="demo-page-head"><h2>' + bi('功能设置', 'Features') + '</h2><p>' + bi('自定义扩展菜单文字与 Spotify 内置图标，并实时预览效果。核心循环锁定功能在此演示中已锁定、不可操作。', 'Customize extension menu text and Spotify built-in icons with a live preview. The core loop-locking feature is locked in this demo and cannot be operated.') + '</p></div>' +
+      '<div class="demo-notice"><span class="notice-mark">' + iconSvg('lock') + '</span><div><strong>' + bi('循环锁定功能已锁定', 'Loop-locking is locked') + '</strong><span>' + bi('单曲循环锁定、列表循环锁定与菜单开关在网页演示中不可操作；下方菜单自定义仍可实时体验。', 'Repeat-one lock, repeat-list lock, and menu toggles cannot be operated in this demo; menu customization below is fully interactive.') + '</span></div></div>' +
+      '<div class="demo-grid-2">' +
+      '<div class="demo-card demo-locked-card"><div class="demo-row"><div><h3>' + bi('单曲循环锁定', 'Repeat-one lock') + '</h3><p>' + bi('切歌或被界面重置后自动保持单曲循环。', 'Keeps repeat-one active after track changes or UI resets.') + '</p></div><div class="demo-row-actions"><span class="locked-pill">' + iconSvg('lock') + bi('已锁定', 'Locked') + '</span>' + switchBtn(false, '', 'disabled aria-disabled="true"') + '</div></div></div>' +
+      '<div class="demo-card demo-locked-card"><div class="demo-row"><div><h3>' + bi('列表循环锁定', 'Repeat-list lock') + '</h3><p>' + bi('保持列表重复播放，避免被重置。', 'Keeps repeat-list active and prevents resets.') + '</p></div><div class="demo-row-actions"><span class="locked-pill">' + iconSvg('lock') + bi('已锁定', 'Locked') + '</span>' + switchBtn(false, '', 'disabled aria-disabled="true"') + '</div></div></div>' +
+      '</div>' +
+      '<div class="demo-card"><div class="demo-row"><div><h3>' + bi('插件语言', 'Plugin language') + '</h3><p>' + bi('切换网页与演示界面语言；繁體中文与软件一致支持。', 'Switch the page and demo language; Traditional Chinese is also supported in the app.') + '</p></div><div class="demo-seg" style="margin-top:0">' +
+      '<button type="button" data-action="site-lang" data-val="zh" class="' + (curLang === 'zh' ? 'active' : '') + '">SZH 简体中文</button>' +
+      '<button type="button" data-action="site-lang" data-val="en" class="' + (curLang === 'en' ? 'active' : '') + '">EN English</button>' +
+      '<button type="button" disabled title="Web demo is available in Chinese and English">TZH 繁體中文</button>' +
+      '</div></div></div>' +
+      '<div class="demo-card"><div class="demo-row"><div><h3>' + bi('自定义扩展菜单', 'Customize extension menus') + '</h3><p>' + bi('文字可自由输入，图标仅限 Spotify 内置图标；右侧实时预览当前主题与强调色下的效果。', 'Enter any text and pick only from built-in Spotify icons; the right panel previews live with the current theme and accent.') + '</p></div><div class="demo-row-actions"><span class="state-text">' + bi('显示前置图标', 'Leading icons') + '</span>' + switchBtn(demo.leadingIcons, 'toggle-leading-icons') + '</div></div>' +
+      '<div class="demo-tabs">' +
+      '<button type="button" class="demo-tab ' + (demo.menuTab === 'control' ? 'active' : '') + '" data-action="menu-tab" data-val="control">' + bi('底部控制栏二级菜单', 'Playback bar secondary menu') + '</button>' +
+      '<button type="button" class="demo-tab ' + (demo.menuTab === 'native' ? 'active' : '') + '" data-action="menu-tab" data-val="native">' + bi('Spotify 原生右键菜单', 'Spotify native context menu') + '</button>' +
+      '</div>' +
+      '<div class="menu-custom-grid">' +
+      '<div class="menu-form">' + row('title', '主菜单标题', 'Main menu title') + row('one', '单曲循环选项', 'Repeat-one item') + row('all', '列表循环选项', 'Repeat-list item') + '</div>' +
+      '<div class="preview-box"><div class="preview-box-head"><strong>' + bi('实时预览', 'Live preview') + '</strong><span>' + tabLabel + '</span></div><div id="demoMenuPreview"></div></div>' +
+      '</div></div>' +
+      '</div>';
+  }
+  function pageProfiles() {
+    var list = '<button type="button" class="profile-item" data-action="reset-menus"><span>' + bi('默认配置', 'Default profile') + '</span><span class="profile-tag">' + bi('内置', 'Built-in') + '</span></button>';
+    demo.profiles.forEach(function (p, i) {
+      list += '<button type="button" class="profile-item ' + (i === demo.activeProfile ? 'active' : '') + '" data-action="profile-select" data-idx="' + i + '"><span>' + esc(p.name) + '</span><span class="profile-tag">' + bi('已保存', 'Saved') + '</span></button>';
+    });
+    return '<div class="demo-page">' +
+      '<div class="demo-page-head"><h2>' + bi('配置', 'Profiles') + '</h2><p>' + bi('保存多套自定义菜单配置，支持切换、覆盖、删除、导入导出与一键还原；配置仅保存在当前演示会话。', 'Save multiple menu customization profiles with switching, overwriting, deletion, import/export, and one-click reset; stored only for this demo session.') + '</p></div>' +
+      '<div class="demo-card">' +
+      '<div class="demo-row"><div><h3>' + bi('配置列表', 'Saved profiles') + '</h3><p>' + bi('选择任意配置即可将菜单文案、图标与前置图标显示设置应用到「功能设置」。', 'Select any profile to apply its menu labels, icons, and leading-icon setting to Features.') + '</p></div><div class="demo-row-actions">' +
+      '<button type="button" class="demo-btn" data-action="import-profiles">' + bi('导入', 'Import') + '</button>' +
+      '<button type="button" class="demo-btn" data-action="export-profiles">' + bi('导出', 'Export') + '</button>' +
+      '</div></div>' +
+      '<div class="profile-list">' + list + '</div>' +
+      '<div class="profile-foot"><input class="demo-input" id="demoProfileName" maxlength="30" placeholder="' + esc(t('输入配置名称', 'Profile name')) + '"><button type="button" class="demo-btn primary" data-action="save-profile">' + bi('保存当前配置', 'Save profile') + '</button><button type="button" class="demo-btn" data-action="delete-profile">' + bi('删除选中', 'Delete selected') + '</button></div>' +
+      '<input type="file" id="demoProfileFile" data-profile-file accept=".json,application/json" hidden>' +
+      '<p style="margin-top:9px">' + bi('同名配置会覆盖旧配置，新名称会追加；导入或切换配置后可在「功能设置」查看实时效果。', 'Saving with an existing name overwrites it; new names are appended. Open Features to see the applied result.') + '</p>' +
+      '</div></div>';
+  }
+  function pageAbout() {
+    return '<div class="demo-page">' +
+      '<div class="demo-page-head"><h2>' + bi('关于软件', 'About app') + '</h2><p>' + bi('SpotifyRepeatLock 是一款用于在 Spotify 中稳定锁定单曲循环与列表循环的 Windows 桌面工具。', 'SpotifyRepeatLock is a Windows desktop utility that reliably keeps repeat-one and repeat-list modes in Spotify.') + '</p></div>' +
+      '<div class="demo-card"><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">' +
+      '<div class="icon-preview-box" style="width:74px;height:74px"><svg class="brand-svg medium" aria-hidden="true"><use href="#brandIcon"/></svg></div>' +
+      '<div style="flex:1;min-width:200px"><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><strong style="font-size:16px">SpotifyRepeatLock</strong><span class="demo-edition">v2.3.0</span><span class="demo-edition"><span class="zh">离线完整版</span><span class="en">Offline Full</span></span></div><p style="margin-top:4px">' + bi('现代化外观、完整主题与圆角自定义、界面内容缩放、多语言支持与多套配置方案。', 'Modern appearance, complete theme and corner customization, content scaling, trilingual support, and saved profiles.') + '</p></div>' +
+      '</div></div>' +
+      '<div class="demo-grid-2">' +
+      '<div class="demo-card"><h4>' + bi('网页交互演示说明', 'About this web demo') + '</h4><p>' + bi('此区域实时模拟软件的外观自定义页面，所有设置仅作用于当前网页演示，不会修改本机 Spotify 或软件配置。核心循环锁定功能已锁定、仅作展示。', 'This area simulates the app appearance pages live; all settings apply only to the web demo and never modify local Spotify or app settings. Core loop-locking is locked and display only.') + '</p></div>' +
+      '<div class="demo-card"><h4>' + bi('离线完整版与简洁版', 'Offline Full & Lite') + '</h4><p>' + bi('离线完整版内置 Spicetify 2.46.7，全程离线安装与卸载；简洁版在本机缺少 Spicetify 时联网下载官方版本，二者界面与功能一致。', 'Offline Full bundles Spicetify 2.46.7 for fully offline setup and uninstall; Lite downloads the official version when missing. Both share the same interface and features.') + '</p></div>' +
+      '</div>' +
+      '<div class="demo-card"><div class="demo-row"><div><h4 style="margin:0">' + bi('开源与隐私', 'Open source & privacy') + '</h4><p>' + bi('软件开源免费、无广告、无门槛，采用 MIT License；详细功能、更新日志与发布包请查看 GitHub 仓库。', 'Free, open source, ad-free, and MIT licensed; see the GitHub repository for full features, changelog, and releases.') + '</p></div><a class="demo-btn" href="https://github.com/CHTTSWIT/SpotifyRepeatLock" target="_blank" rel="noopener">GitHub ↗</a></div></div>' +
+      '<div class="demo-card"><div class="demo-row"><div><h4 style="margin:0">' + bi('继续体验', 'Keep exploring') + '</h4><p>' + bi('返回主题、颜色、动画与菜单自定义，所有改动实时生效。', 'Return to Theme, Colors, Animations, and menu customization; every change applies live.') + '</p></div><button type="button" class="demo-btn primary" data-nav="theme">' + bi('前往主题', 'Open Theme') + '</button></div></div>' +
+      '</div>';
+  }
+  function pageTheme() {
+    var stdActive = function (v) { return !demo.customThemeEnabled && demo.standardTheme === v; };
+    var cards = [
+      { id: 'dark', zh: '深色主题', en: 'Dark theme', dzh: '墨黑暗色底与柔和层次', den: 'Deep dark base with soft layers' },
+      { id: 'light', zh: '浅色主题', en: 'Light theme', dzh: '明亮清爽的浅色界面', den: 'Bright, clean light interface' },
+      { id: 'system', zh: '跟随系统', en: 'Follow system', dzh: '随 Windows 主题自动切换', den: 'Follows Windows theme automatically' }
+    ].map(function (c) {
+      return '<button type="button" class="theme-card ' + (stdActive(c.id) ? 'active' : '') + '" data-action="std-theme" data-val="' + c.id + '"><span class="theme-thumb ' + c.id + '"><i></i></span><strong>' + bi(c.zh, c.en) + '</strong><small>' + bi(c.dzh, c.den) + '</small></button>';
+    }).join('');
+    var iconModes = [
+      { id: 'theme', zh: '跟随主题色', en: 'Follow theme' },
+      { id: 'accent', zh: '跟随强调色', en: 'Follow accent' },
+      { id: 'green', zh: '经典绿色', en: 'Classic green' },
+      { id: 'custom', zh: '自定义颜色', en: 'Custom color' }
+    ].map(function (mo) {
+      return '<button type="button" class="demo-mode-btn ' + (demo.appIconMode === mo.id ? 'active' : '') + '" data-action="icon-mode" data-val="' + mo.id + '">' + bi(mo.zh, mo.en) + '</button>';
+    }).join('');
+    var themeCard = '<div class="demo-card"><div class="demo-card-title">' + bi('标准主题', 'Standard theme') + '</div><p class="demo-card-sub">' + bi('选择深色、浅色或跟随系统；开启自定义主题色后会自动取消标准主题。', 'Choose dark, light, or system; enabling a custom theme color turns the standard theme off automatically.') + '</p><div class="theme-cards">' + cards + '</div></div>';
+    var customCard = '<div class="demo-card"><div class="demo-row"><div><h3>' + bi('自定义主题颜色', 'Custom theme color') + '</h3><p>' + bi('为整个界面定义独立主题色，与「颜色」页的强调色互不影响；开启后自动关闭标准主题并实时应用。', 'Define an independent theme color for the whole interface, separate from the accent color; enabling it turns off the standard theme and applies live.') + '</p></div><div class="demo-row-actions"><span class="state-text">' + (demo.customThemeEnabled ? bi('已启用', 'Enabled') : bi('已关闭', 'Off')) + '</span>' + switchBtn(demo.customThemeEnabled, 'toggle-custom-theme') + (demo.customThemeEnabled ? chevronBtn(demo.themeExpanded, 'customTheme') : '') + '</div></div>' +
+      (demo.customThemeEnabled && demo.themeExpanded ? pickerMarkup('theme') : '') + '</div>';
+    var iconCard = '<div class="demo-card"><div class="demo-row"><div><h3>' + bi('应用图标颜色', 'App icon color') + '</h3><p>' + bi('自定义软件图标的颜色，可跟随主题色、强调色、经典绿色或自由取色；总开关关闭时恢复默认跟随主题。', 'Customize the app icon color by following the theme, accent, classic green, or a custom color; turning the master switch off restores the default theme-following icon.') + '</p></div><div class="demo-row-actions"><span class="state-text">' + (demo.appIconEnabled ? bi('已启用', 'Enabled') : bi('已关闭', 'Off')) + '</span>' + switchBtn(demo.appIconEnabled, 'toggle-icon') + (demo.appIconEnabled ? chevronBtn(demo.appIconExpanded, 'appIcon') : '') + '</div></div>' +
+      (demo.appIconEnabled && demo.appIconExpanded ? '<div class="demo-mode-row">' + iconModes + '</div><div class="icon-preview-row"><div class="icon-preview-box"><svg class="brand-svg medium" aria-hidden="true"><use href="#brandIcon"/></svg></div><div class="icon-preview-meta"><strong>' + bi('实时预览', 'Live preview') + '</strong><span data-icon-color-label>' + bi('当前颜色', 'Current color') + ' ' + currentIconColor() + '</span></div></div>' + (demo.appIconMode === 'custom' ? pickerMarkup('icon') : '') : '') + '</div>';
+    var cornerCard;
+    if (demo.windowCornerEnabled) {
+      cornerCard = '<div class="demo-card"><div class="demo-row"><div><h3>' + bi('窗口圆角', 'Window corner radius') + '</h3><p>' + bi('调整软件外窗口的圆角半径（4–28 px）；边缘细线在直角与圆角状态下保持一致。', 'Adjust the outer window corner radius (4–28 px); the subtle edge line stays consistent in both square and rounded states.') + '</p></div><div class="demo-row-actions"><span class="state-text">' + bi('已启用', 'Enabled') + '</span>' + switchBtn(true, 'toggle-corner') + chevronBtn(demo.cornerExpanded, 'corner') + '</div></div>' +
+        (demo.cornerExpanded ? '<div class="demo-slider-row"><label>4 px</label><input class="demo-range" type="range" min="4" max="28" step="1" value="' + demo.cornerRadius + '" data-field="corner-radius"><label>28 px</label><span class="corner-val">' + demo.cornerRadius + ' px</span></div>' : '') +
+        '<div class="card-corner-box"><div class="demo-row"><div><h4 style="margin:0">' + bi('卡片圆角', 'Card rounding') + '</h4><p>' + bi('默认关闭；开启后卡片、内嵌面板、按钮与输入框跟随窗口圆角联动。', 'Off by default; when enabled, cards, inset panels, buttons, and inputs follow window rounding.') + '</p></div><div class="demo-row-actions">' + switchBtn(demo.cardRoundingEnabled, 'toggle-card-rounding') + chevronBtn(demo.cardRoundingExpanded, 'cardCorner') + '</div></div>' +
+        (demo.cardRoundingExpanded ? '<div class="corner-preview"><div class="corner-preview-side"><span></span><span></span><span></span><span></span></div><div class="corner-preview-body"><strong>' + bi('卡片圆角预览', 'Card rounding preview') + '</strong><span>' + bi('按钮、输入框与卡片同步圆角', 'Buttons, inputs, and cards stay in sync') + '</span><span class="corner-preview-btn">' + bi('主要按钮', 'Primary button') + '</span></div></div>' : '') +
+        '</div></div>';
+    } else {
+      cornerCard = '<div class="demo-card"><div class="demo-row"><div><h3>' + bi('窗口圆角', 'Window corner radius') + '</h3><p>' + bi('窗口圆角已关闭；卡片圆角同时自动关闭并禁用。', 'Window rounding is off; card rounding is automatically disabled too.') + '</p></div><div class="demo-row-actions"><span class="state-text">' + bi('已关闭', 'Off') + '</span>' + switchBtn(false, 'toggle-corner') + '</div></div>' +
+        '<div class="card-corner-box disabled"><div class="demo-row"><div><h4 style="margin:0">' + bi('卡片圆角', 'Card rounding') + '</h4><p>' + bi('请先开启窗口圆角后再配置卡片圆角。', 'Enable window rounding before configuring card rounding.') + '</p></div><div class="demo-row-actions"><button type="button" class="demo-switch" role="switch" aria-checked="false" disabled></button></div></div></div></div>';
+    }
+    var scaleCard = '<div class="demo-card"><div class="demo-row"><div><h3>' + bi('界面内容缩放', 'Interface content scale') + '</h3><p>' + bi('只缩放软件内容大小，窗口尺寸保持不变；支持 50%、75%、85%、95%、100% 切换。总开关关闭时恢复 100%。', 'Scales only the interface content while the window size stays fixed; switch between 50%, 75%, 85%, 95%, and 100%. Turning it off restores 100%.') + '</p></div><div class="demo-row-actions"><span class="state-text">' + Math.round((demo.uiScaleEnabled ? demo.uiScale : 1) * 100) + '%</span>' + switchBtn(demo.uiScaleEnabled, 'toggle-scale') + (demo.uiScaleEnabled ? chevronBtn(demo.uiScaleExpanded, 'scale') : '') + '</div></div>' +
+      (demo.uiScaleEnabled && demo.uiScaleExpanded ? '<div class="demo-seg">' + [0.5, 0.75, 0.85, 0.95, 1].map(function (v) {
+        return '<button type="button" data-action="set-scale" data-val="' + v + '" class="' + (Math.abs(demo.uiScale - v) < 0.001 ? 'active' : '') + '">' + Math.round(v * 100) + '%</button>';
+      }).join('') + '</div>' : '') + '</div>';
+    return '<div class="demo-page">' +
+      '<div class="demo-page-head"><h2>' + bi('主题', 'Theme') + '</h2><p>' + bi('标准主题与自定义主题色互斥；应用图标、窗口圆角与卡片圆角、界面内容缩放都在这里集中设置。', 'Standard theme and custom theme color are mutually exclusive; app icon, window and card rounding, and interface content scaling live here.') + '</p></div>' +
+      themeCard + customCard + iconCard + cornerCard + scaleCard + '</div>';
+  }
+  function pageColors() {
+    var accentEff = effectiveAccent();
+    return '<div class="demo-page">' +
+      '<div class="demo-page-head"><h2>' + bi('颜色自定义', 'Color customization') + '</h2><p>' + bi('强调色独立于主题色，用于按钮、选中态、滑块与高亮；支持色轮与经典调色盘两种取色方式、HSV / RGB 数值、预设色板与已保存颜色。', 'Accent color is independent from the theme and styles buttons, selections, sliders, and highlights; supports wheel and classic palette pickers, HSV / RGB inputs, preset swatches, and saved colors.') + '</p></div>' +
+      '<div class="demo-card">' +
+      '<div class="demo-color-summary"><div class="demo-color-big" id="demoAccentBig" style="background:' + accentEff + '"></div><div><small>' + bi('当前强调色', 'Current accent color') + '</small><strong id="demoAccentHex">' + accentEff + '</strong><span id="demoAccentName">' + esc(colorName(accentEff)) + '</span></div></div>' +
+      '<div class="demo-row"><div><h3>' + bi('强调色', 'Accent color') + '</h3><p>' + bi('关闭总开关后恢复默认强调色 #38BDF8；重新开启后恢复上次保存的颜色。', 'Turning the master switch off restores default accent #38BDF8; turning it back on restores the previous color.') + '</p></div><div class="demo-row-actions"><span class="state-text">' + (demo.accentEnabled ? bi('已启用', 'Enabled') : bi('已关闭', 'Off')) + '</span>' + switchBtn(demo.accentEnabled, 'toggle-accent') + (demo.accentEnabled ? chevronBtn(demo.accentExpanded, 'accent') : '') + '</div></div>' +
+      (demo.accentEnabled && demo.accentExpanded ? pickerMarkup('accent') : (!demo.accentEnabled ? '<div class="demo-notice" style="margin:10px 0 0"><span class="notice-mark">i</span><div><strong>' + bi('强调色自定义已关闭', 'Accent customization is off') + '</strong><span>' + bi('当前使用默认强调色 #38BDF8', 'Using default accent #38BDF8') + '</span></div></div>' : '')) +
+      '</div></div>';
+  }
+  function pageAnimations() {
+    var speeds = [
+      { id: 'slow', zh: '慢', en: 'Slow' },
+      { id: 'normal', zh: '标准', en: 'Standard' },
+      { id: 'fast', zh: '快', en: 'Fast' }
+    ];
+    var trans = [
+      { id: 'slide', zh: '滑动', en: 'Slide' },
+      { id: 'fade', zh: '淡入', en: 'Fade' },
+      { id: 'zoom', zh: '缩放', en: 'Zoom' },
+      { id: 'none', zh: '无', en: 'None' }
+    ];
+    return '<div class="demo-page">' +
+      '<div class="demo-page-head"><h2>' + bi('动画', 'Animations') + '</h2><p>' + bi('统一控制界面动画总开关、动画速度、页面切换方式与启动动画；关闭总开关后页面切换立即完成。', 'Control the animations master switch, speed, page transitions, and startup animation; turning the master switch off makes transitions instant.') + '</p></div>' +
+      '<div class="demo-card"><div class="demo-row"><div><h3>' + bi('界面动画', 'Interface animations') + '</h3><p>' + bi('调整动画速度与页面切换效果；切换页面或点击下方选项即可观察实时效果。', 'Adjust animation speed and page transitions; switch pages or pick an option below to preview live.') + '</p></div><div class="demo-row-actions"><span class="state-text">' + (demo.animationsEnabled ? bi('已启用', 'Enabled') : bi('已关闭', 'Off')) + '</span>' + switchBtn(demo.animationsEnabled, 'toggle-animations') + (demo.animationsEnabled ? chevronBtn(demo.animationExpanded, 'animation') : '') + '</div></div>' +
+      (demo.animationsEnabled && demo.animationExpanded ? '<div class="demo-sub-label">' + bi('动画速度', 'Animation speed') + '</div><div class="demo-seg">' + speeds.map(function (s) { return '<button type="button" data-action="set-speed" data-val="' + s.id + '" class="' + (demo.animSpeed === s.id ? 'active' : '') + '">' + bi(s.zh, s.en) + '</button>'; }).join('') + '</div>' +
+        '<div class="demo-sub-label">' + bi('页面切换', 'Page transition') + '</div><div class="demo-seg">' + trans.map(function (s) { return '<button type="button" data-action="set-transition" data-val="' + s.id + '" class="' + (demo.pageTransition === s.id ? 'active' : '') + '">' + bi(s.zh, s.en) + '</button>'; }).join('') + '</div>' +
+        '<div class="anim-sample" id="animSample"><span>' + bi('页面切换预览', 'Transition preview') + '</span><span>' + bi('滑动 / 淡入 / 缩放 / 无', 'Slide / fade / zoom / none') + '</span></div>' : '') +
+      '</div>' +
+      '<div class="demo-card"><div class="demo-row"><div><h3>' + bi('启动动画', 'Startup animation') + '</h3><p>' + bi('仅居中显示原生 Spotify 图标，无外层黑框与单曲循环徽标；可点击预览效果，正式软件中约 4 秒并可点击或按键跳过。', 'Shows only the centered native Spotify mark with no outer black frame or repeat badge; preview it here. In the app it lasts about 4 seconds and can be skipped by click or key.') + '</p></div><div class="demo-row-actions">' + switchBtn(demo.startupAnim, 'toggle-startup') + '</div></div>' +
+      '<div style="margin-top:10px;display:flex;gap:9px;align-items:center;flex-wrap:wrap"><button type="button" class="demo-btn primary" data-action="preview-startup"' + (demo.startupAnim ? '' : ' disabled') + '>' + iconSvg('play') + bi('预览启动动画', 'Preview startup animation') + '</button><span class="state-text">' + bi('点击预览后可点击任意位置跳过', 'Click anywhere to skip after starting the preview') + '</span></div></div>' +
+      '</div>';
+  }
+  function pageHtml(name) {
+    if (name === 'overview') return pageOverview();
+    if (name === 'features') return pageFeatures();
+    if (name === 'profiles') return pageProfiles();
+    if (name === 'about') return pageAbout();
+    if (name === 'theme') return pageTheme();
+    if (name === 'colors') return pageColors();
+    if (name === 'animations') return pageAnimations();
+    return pageOverview();
+  }
+
+  function onWinClick(e) {
+    var nav = e.target.closest('[data-nav]');
+    if (nav) {
+      setPage(nav.getAttribute('data-nav'));
+      return;
+    }
+    var actionEl = e.target.closest('[data-action]');
+    if (!actionEl) return;
+    var action = actionEl.getAttribute('data-action');
+    if (action === 'toggle-about') {
+      demo.aboutOpen = !demo.aboutOpen;
+      updateAboutNav();
+      return;
+    }
+    if (action === 'std-theme') {
+      demo.standardTheme = actionEl.getAttribute('data-val');
+      demo.customThemeEnabled = false;
+      demo.themeExpanded = false;
+      repaint();
+      toast(t('已切换标准主题', 'Standard theme changed'));
+      return;
+    }
+    if (action === 'toggle-custom-theme') {
+      demo.customThemeEnabled = !demo.customThemeEnabled;
+      demo.themeExpanded = demo.customThemeEnabled;
+      repaint();
+      toast(demo.customThemeEnabled ? t('已开启自定义主题色，标准主题已关闭', 'Custom theme on · standard theme off') : t('自定义主题色已关闭，恢复标准主题', 'Custom theme off · standard theme restored'));
+      return;
+    }
+    if (action === 'expand') {
+      var target = actionEl.getAttribute('data-target');
+      var map = { customTheme: 'themeExpanded', appIcon: 'appIconExpanded', corner: 'cornerExpanded', cardCorner: 'cardRoundingExpanded', scale: 'uiScaleExpanded', animation: 'animationExpanded', accent: 'accentExpanded' };
+      var key = map[target];
+      if (!key) return;
+      demo[key] = !demo[key];
+      repaint();
+      return;
+    }
+    if (action === 'picker-mode') {
+      var kindMode = actionEl.getAttribute('data-kind');
+      var mode = actionEl.getAttribute('data-val');
+      if (kindMode === 'theme') demo.themePickerMode = mode;
+      if (kindMode === 'accent') demo.accentPickerMode = mode;
+      repaint();
+      return;
+    }
+    if (action === 'preset-color') {
+      var kindP = actionEl.getAttribute('data-kind');
+      var hexP = actionEl.getAttribute('data-color');
+      if (!cleanHex(hexP)) return;
+      if (kindP === 'theme') {
+        demo.customThemeColor = hexP;
+        demo.themeHSV = hexToHsv(hexP);
+        demo.customThemeEnabled = true;
+      } else if (kindP === 'accent') {
+        demo.accent = hexP;
+        demo.accentHSV = hexToHsv(hexP);
+        demo.accentEnabled = true;
+      }
+      applyThemeState();
+      syncPickerUI(kindP);
+      if (kindP === 'theme') syncStandardThemeButtons();
+      return;
+    }
+    if (action === 'picker-apply') {
+      var kindA = actionEl.getAttribute('data-kind');
+      var inputA = win.querySelector('[data-picker-hex="' + kindA + '"]');
+      if (inputA && inputA.value.trim()) {
+        var parsed = cleanHex(inputA.value);
+        if (!parsed) { toast(t('请输入有效的 6 位 HEX 颜色值', 'Enter a valid 6-digit HEX color')); return; }
+        applyHexForPicker(kindA, parsed);
+      }
+      if (kindA === 'theme') demo.customThemeEnabled = true;
+      if (kindA === 'accent') demo.accentEnabled = true;
+      if (kindA === 'icon') demo.appIconMode = 'custom';
+      repaint();
+      toast(t('已应用颜色 ', 'Color applied ') + (kindA === 'theme' ? demo.customThemeColor : kindA === 'accent' ? demo.accent : demo.appIconCustomColor));
+      return;
+    }
+    if (action === 'picker-save') {
+      var kindS = actionEl.getAttribute('data-kind');
+      var list = kindS === 'theme' ? demo.themeSaved : demo.accentSaved;
+      var hexS = kindS === 'theme' ? demo.customThemeColor : demo.accent;
+      if (list.indexOf(hexS) >= 0) { toast(t('该颜色已在已保存列表中', 'Color is already saved')); return; }
+      list.push(hexS);
+      if (list.length > 24) list.shift();
+      repaint();
+      toast(t('已保存颜色 ', 'Color saved ') + hexS);
+      return;
+    }
+    if (action === 'remove-saved') {
+      var kindR = actionEl.getAttribute('data-kind');
+      var idxR = parseInt(actionEl.getAttribute('data-idx'), 10);
+      var listR = kindR === 'theme' ? demo.themeSaved : demo.accentSaved;
+      if (!isNaN(idxR) && idxR >= 0 && idxR < listR.length) listR.splice(idxR, 1);
+      repaint();
+      return;
+    }
+    if (action === 'picker-reset') {
+      var kindQ = actionEl.getAttribute('data-kind');
+      if (kindQ === 'theme') {
+        demo.customThemeColor = '#5B21B6';
+        demo.themeHSV = hexToHsv('#5B21B6');
+        demo.customThemeEnabled = true;
+      } else if (kindQ === 'accent') {
+        demo.accent = '#38BDF8';
+        demo.accentHSV = hexToHsv('#38BDF8');
+        demo.accentEnabled = true;
+      } else {
+        demo.appIconCustomColor = '#1ED760';
+        demo.iconHSV = hexToHsv('#1ED760');
+        demo.appIconMode = 'custom';
+      }
+      repaint();
+      toast(t('已重置为默认颜色', 'Reset to default color'));
+      return;
+    }
+    if (action === 'icon-mode') {
+      demo.appIconMode = actionEl.getAttribute('data-val');
+      repaint();
+      return;
+    }
+    if (action === 'toggle-icon') {
+      demo.appIconEnabled = !demo.appIconEnabled;
+      demo.appIconExpanded = demo.appIconEnabled;
+      repaint();
+      return;
+    }
+    if (action === 'toggle-corner') {
+      demo.windowCornerEnabled = !demo.windowCornerEnabled;
+      if (!demo.windowCornerEnabled) {
+        demo.cardRoundingEnabled = false;
+        demo.cardRoundingExpanded = false;
+        demo.cornerExpanded = false;
+      } else {
+        demo.cornerExpanded = true;
+      }
+      repaint();
+      return;
+    }
+    if (action === 'toggle-card-rounding') {
+      if (!demo.windowCornerEnabled) return;
+      if (!actionEl.hasAttribute('disabled')) {
+        demo.cardRoundingEnabled = !demo.cardRoundingEnabled;
+        repaint();
+      }
+      return;
+    }
+    if (action === 'toggle-scale') {
+      demo.uiScaleEnabled = !demo.uiScaleEnabled;
+      demo.uiScaleExpanded = demo.uiScaleEnabled;
+      repaint();
+      return;
+    }
+    if (action === 'set-scale') {
+      var val = parseFloat(actionEl.getAttribute('data-val'));
+      if (!isNaN(val)) {
+        demo.uiScale = val;
+        demo.uiScaleEnabled = true;
+      }
+      repaint();
+      return;
+    }
+    if (action === 'toggle-accent') {
+      demo.accentEnabled = !demo.accentEnabled;
+      demo.accentExpanded = demo.accentEnabled;
+      repaint();
+      return;
+    }
+    if (action === 'toggle-animations') {
+      demo.animationsEnabled = !demo.animationsEnabled;
+      demo.animationExpanded = demo.animationsEnabled;
+      repaint();
+      return;
+    }
+    if (action === 'set-speed') {
+      demo.animSpeed = actionEl.getAttribute('data-val') || 'normal';
+      pendingAnimSample = true;
+      repaint(true, false);
+      return;
+    }
+    if (action === 'set-transition') {
+      demo.pageTransition = actionEl.getAttribute('data-val') || 'slide';
+      pendingAnimSample = true;
+      repaint(true, false);
+      return;
+    }
+    if (action === 'toggle-startup') {
+      demo.startupAnim = !demo.startupAnim;
+      repaint();
+      return;
+    }
+    if (action === 'preview-startup') {
+      showSplash();
+      return;
+    }
+    if (action === 'site-lang') {
+      var topBtn = document.querySelector('.lang-switch [data-set-lang="' + actionEl.getAttribute('data-val') + '"]');
+      if (topBtn) topBtn.click();
+      return;
+    }
+    if (action === 'toggle-leading-icons') {
+      demo.leadingIcons = !demo.leadingIcons;
+      demo.menus = clone(demo.menus);
+      renderMenuPreview();
+      actionEl.classList.toggle('on', demo.leadingIcons);
+      actionEl.setAttribute('aria-checked', demo.leadingIcons ? 'true' : 'false');
+      return;
+    }
+    if (action === 'menu-tab') {
+      demo.menuTab = actionEl.getAttribute('data-val') || 'control';
+      repaint(true, false);
+      return;
+    }
+    if (action === 'profile-select') {
+      var idx = parseInt(actionEl.getAttribute('data-idx'), 10);
+      if (!isNaN(idx) && idx >= 0 && idx < demo.profiles.length) {
+        demo.activeProfile = idx;
+        demo.menus = clone(demo.profiles[idx].data.menus);
+        demo.leadingIcons = demo.profiles[idx].data.leadingIcons !== false;
+        demo.menuTouched = true;
+        profilesTouched = true;
+        repaint(true, false);
+        toast(t('已切换配置：', 'Profile loaded: ') + demo.profiles[idx].name);
+      }
+      return;
+    }
+    if (action === 'save-profile') {
+      var nameInput = win.querySelector('#demoProfileName');
+      var raw = nameInput ? nameInput.value.trim() : '';
+      var name = raw || (t('配置', 'Profile') + ' ' + (demo.profiles.length + 1));
+      var snap = { menus: clone(demo.menus), leadingIcons: demo.leadingIcons };
+      var existing = -1;
+      for (var i = 0; i < demo.profiles.length; i++) { if (demo.profiles[i].name === name) { existing = i; break; } }
+      if (existing >= 0) { demo.profiles[existing] = { name: name, data: snap }; demo.activeProfile = existing; }
+      else { demo.profiles.push({ name: name, data: snap }); demo.activeProfile = demo.profiles.length - 1; }
+      profilesTouched = true;
+      repaint(true, false);
+      toast(t('已保存配置：', 'Profile saved: ') + name);
+      return;
+    }
+    if (action === 'delete-profile') {
+      if (!demo.profiles.length) { toast(t('没有可删除的配置', 'No profiles to delete')); return; }
+      var di = demo.activeProfile;
+      if (di < 0 || di >= demo.profiles.length) di = demo.profiles.length - 1;
+      var removed = demo.profiles.splice(di, 1)[0];
+      demo.activeProfile = demo.profiles.length ? Math.min(di, demo.profiles.length - 1) : -1;
+      profilesTouched = true;
+      repaint(true, false);
+      toast(t('已删除配置：', 'Profile deleted: ') + removed.name);
+      return;
+    }
+    if (action === 'reset-menus') {
+      demo.menus = menuDefaults();
+      demo.leadingIcons = true;
+      demo.activeProfile = -1;
+      demo.menuTouched = false;
+      repaint(true, false);
+      toast(t('已还原默认菜单文本与图标', 'Default menu text and icons restored'));
+      return;
+    }
+    if (action === 'export-profiles') {
+      try {
+        var blob = new Blob([JSON.stringify({ version: 1, profiles: demo.profiles }, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'SpotifyRepeatLock-profiles.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
+        toast(t('已导出配置 JSON', 'Profiles exported as JSON'));
+      } catch (err) { toast(t('导出失败', 'Export failed')); }
+      return;
+    }
+    if (action === 'import-profiles') {
+      var fileEl = win.querySelector('#demoProfileFile');
+      if (fileEl) fileEl.click();
+      return;
+    }
+  }
+
+  function onWinPointerDown(e) {
+    var wheel = e.target.closest('[data-picker-wheel]');
+    var square = e.target.closest('[data-picker-square]');
+    var strip = e.target.closest('[data-picker-vstrip]');
+    if (!wheel && !square && !strip) return;
+    e.preventDefault();
+    var kind = wheel ? wheel.getAttribute('data-picker-wheel') : square ? square.getAttribute('data-picker-square') : strip.getAttribute('data-picker-vstrip');
+    var mode = wheel ? 'wheel' : square ? 'square' : 'strip';
+    var el = wheel || square || strip;
+    function update(ev) {
+      var rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var cur = pickerState(kind).hsv;
+      var hsv = { h: cur.h, s: cur.s, v: cur.v };
+      if (mode === 'wheel') {
+        var cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+        var dx = ev.clientX - cx, dy = ev.clientY - cy;
+        var ang = Math.atan2(dx, -dy) * 180 / Math.PI;
+        if (ang < 0) ang += 360;
+        hsv.h = ang;
+        hsv.s = clamp(Math.sqrt(dx * dx + dy * dy) / (rect.width / 2), 0, 1);
+      } else if (mode === 'square') {
+        hsv.h = clamp((ev.clientX - rect.left) / rect.width, 0, 1) * 360;
+        hsv.s = clamp((ev.clientY - rect.top) / rect.height, 0, 1);
+      } else {
+        hsv.v = 1 - clamp((ev.clientY - rect.top) / rect.height, 0, 1);
+      }
+      applyPickerHsv(kind, hsv);
+    }
+    update(e);
+    function move(ev) { update(ev); }
+    function up() {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+    }
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+  }
+
+  function onWinInput(e) {
+    var el = e.target;
+    if (!el || !el.matches) return;
+    if (el.matches('[data-field="corner-radius"]')) {
+      demo.cornerRadius = clamp(parseFloat(el.value) || 4, 4, 28);
+      applyThemeState();
+      var lbl = win.querySelector('.corner-val');
+      if (lbl) lbl.textContent = Math.round(demo.cornerRadius) + ' px';
+      return;
+    }
+    if (el.matches('[data-picker-bright]')) {
+      var kindB = el.getAttribute('data-picker-bright');
+      var curB = pickerState(kindB).hsv;
+      var v = clamp(parseFloat(el.value) / 100, 0, 1);
+      if (isNaN(v)) return;
+      applyPickerHsv(kindB, { h: curB.h, s: curB.s, v: v });
+      return;
+    }
+    if (el.matches('[data-picker-hex]')) {
+      var kindH = el.getAttribute('data-picker-hex');
+      var raw = el.value.trim();
+      if (raw.length === 6 && cleanHex(raw)) applyHexForPicker(kindH, raw);
+      return;
+    }
+    if (el.matches('[data-menu-text]')) {
+      var tabM = el.getAttribute('data-tab'), itemM = el.getAttribute('data-item');
+      if (demo.menus[tabM] && demo.menus[tabM][itemM]) {
+        demo.menus[tabM][itemM].text = el.value;
+        menuTouched = true;
+        profilesTouched = true;
+        renderMenuPreview();
+      }
+      return;
+    }
+  }
+
+  function onWinChange(e) {
+    var el = e.target;
+    if (!el || !el.matches) return;
+    if (el.matches('[data-picker-num]')) {
+      var root = el.closest('[data-picker]');
+      if (!root) return;
+      var kind = root.getAttribute('data-picker');
+      var hsv = pickerState(kind).hsv;
+      var field = el.getAttribute('data-field');
+      function q(name, def) {
+        var input = root.querySelector('[data-picker-num][data-field="' + name + '"]');
+        var val = input ? parseFloat(input.value) : def;
+        return isNaN(val) ? def : val;
+      }
+      if (field === 'r' || field === 'g' || field === 'b') {
+        applyPickerHsv(kind, rgbToHsv(clamp(q('r', 0), 0, 255), clamp(q('g', 0), 0, 255), clamp(q('b', 0), 0, 255)));
+      } else {
+        applyPickerHsv(kind, { h: clamp(q('h', hsv.h), 0, 360), s: clamp(q('s', hsv.s * 100), 0, 100) / 100, v: clamp(q('v', hsv.v * 100), 0, 100) / 100 });
+      }
+      return;
+    }
+    if (el.matches('[data-menu-icon]')) {
+      var tabI = el.getAttribute('data-tab'), itemI = el.getAttribute('data-item');
+      if (demo.menus[tabI] && demo.menus[tabI][itemI]) {
+        demo.menus[tabI][itemI].icon = el.value;
+        menuTouched = true;
+        profilesTouched = true;
+        renderMenuPreview();
+      }
+      return;
+    }
+    if (el.matches('[data-profile-file]')) {
+      var file = el.files && el.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var parsed = JSON.parse(String(reader.result));
+          var arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.profiles) ? parsed.profiles : []);
+          var count = 0;
+          arr.forEach(function (p) {
+            if (p && typeof p.name === 'string' && p.data && p.data.menus) {
+              var np = normalizeProfile(p);
+              var found = -1;
+              for (var i = 0; i < demo.profiles.length; i++) { if (demo.profiles[i].name === np.name) { found = i; break; } }
+              if (found >= 0) demo.profiles[found] = np;
+              else { demo.profiles.push(np); count++; }
+              profilesTouched = true;
+            }
+          });
+          repaint(true, false);
+          toast(t('已导入配置', 'Profiles imported') + (count ? ' · +' + count : ''));
+        } catch (err) {
+          toast(t('导入失败：文件格式不正确', 'Import failed: invalid file'));
+        }
+      };
+      reader.readAsText(file);
+      el.value = '';
+      return;
+    }
+    if (el.matches('[data-picker-hex]')) {
+      var kindHex = el.getAttribute('data-picker-hex');
+      if (!cleanHex(el.value)) {
+        syncPickerUI(kindHex);
+      }
+      return;
+    }
+  }
+
+  function init() {
+    demo = {
+      activePage: 'theme',
+      aboutOpen: true,
+      standardTheme: 'dark',
+      customThemeEnabled: false,
+      customThemeColor: '#5B21B6',
+      themeHSV: hexToHsv('#5B21B6'),
+      themePickerMode: 'wheel',
+      themeExpanded: false,
+      themeSaved: ['#5B21B6', '#0F766E', '#B45309'],
+      accentEnabled: true,
+      accent: '#38BDF8',
+      accentHSV: hexToHsv('#38BDF8'),
+      accentPickerMode: 'classic',
+      accentExpanded: true,
+      accentSaved: ['#38BDF8', '#818CF8', '#C084FC', '#F472B6', '#FB923C'],
+      appIconEnabled: true,
+      appIconMode: 'theme',
+      appIconCustomColor: '#1ED760',
+      iconHSV: hexToHsv('#1ED760'),
+      appIconExpanded: false,
+      windowCornerEnabled: true,
+      cornerRadius: 28,
+      cornerExpanded: false,
+      cardRoundingEnabled: false,
+      cardRoundingExpanded: false,
+      uiScaleEnabled: true,
+      uiScale: 0.85,
+      uiScaleExpanded: false,
+      animationsEnabled: true,
+      animSpeed: 'normal',
+      pageTransition: 'slide',
+      animationExpanded: true,
+      startupAnim: true,
+      leadingIcons: true,
+      menuTab: 'control',
+      menus: menuDefaults(),
+      profiles: makeProfilesForLang(lang()),
+      activeProfile: 0
+    };
+    if (splash) splash.addEventListener('click', hideSplash);
+    document.addEventListener('keydown', function (e) {
+      if (splash && !splash.hidden) hideSplash();
+    });
+    win.addEventListener('click', onWinClick);
+    win.addEventListener('pointerdown', onWinPointerDown);
+    win.addEventListener('input', onWinInput);
+    win.addEventListener('change', onWinChange);
+    updateAboutNav();
+    paintPage(false);
+    if (window.MutationObserver) {
+      var obs = new MutationObserver(function () {
+        var now = lang();
+        if (now === lastLang) return;
+        lastLang = now;
+        if (!menuTouched) demo.menus = menuDefaults();
+        if (!profilesTouched && !menuTouched) {
+          var oldActive = demo.activeProfile;
+          demo.profiles = makeProfilesForLang(now);
+          demo.activeProfile = Math.min(oldActive, demo.profiles.length - 1);
+        }
+        repaint(true, false);
+      });
+      obs.observe(document.body, { attributes: true, attributeFilter: ['data-lang'] });
+    }
+    if (mq) {
+      var onSystemTheme = function () {
+        if (demo.standardTheme === 'system' && !demo.customThemeEnabled) applyThemeState();
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onSystemTheme);
+      else if (mq.addListener) mq.addListener(onSystemTheme);
+    }
+  }
+
+  init();
 })();
 </script>
 </body>
