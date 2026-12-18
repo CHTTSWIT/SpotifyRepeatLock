@@ -145,7 +145,7 @@ The script will:
 
 1. Check the local cache `build\spicetify-2.46.7-windows-x64.zip`; if missing, download it from the official Spicetify GitHub release and verify its SHA-256
 2. Publish self-contained single-file builds with `BundleSpicetify=false` (Lite) and `BundleSpicetify=true` (Offline Full)
-3. Produce `dist\SpotifyRepeatLock-v2.2.2-Lite.7z` and `dist\SpotifyRepeatLock-v2.2.2-Offline-Full.7z` using 7-Zip maximum compression (LZMA2)
+3. Produce `dist\SpotifyRepeatLock-v2.3.0-Lite.7z` and `dist\SpotifyRepeatLock-v2.3.0-Offline-Full.7z` using 7-Zip maximum compression (LZMA2)
 
 The offline Spicetify package comes from the official repository release page: <https://github.com/spicetify/cli/releases/tag/v2.46.7>. Its SHA-256 is `C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E`.
 

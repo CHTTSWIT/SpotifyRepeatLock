@@ -145,7 +145,7 @@ Spotify 客户端更新可能覆盖 Spicetify 注入的文件。重新打开软�
 
 1. 检查本地缓存 `build\spicetify-2.46.7-windows-x64.zip`；若不存在则从 Spicetify 官方 GitHub Releases 下载并校验 SHA-256
 2. 分别发布 `BundleSpicetify=false`（简洁版）与 `BundleSpicetify=true`（离线完整版）的自包含单文件程序
-3. 使用 7-Zip 最高压缩率（LZMA2）在 `dist\` 生成 `SpotifyRepeatLock-v2.2.2-Lite.7z` 与 `SpotifyRepeatLock-v2.2.2-Offline-Full.7z`
+3. 使用 7-Zip 最高压缩率（LZMA2）在 `dist\` 生成 `SpotifyRepeatLock-v2.3.0-Lite.7z` 与 `SpotifyRepeatLock-v2.3.0-Offline-Full.7z`
 
 Spicetify 离线包来源为官方仓库发布页：<https://github.com/spicetify/cli/releases/tag/v2.46.7>，文件 SHA-256 为 `C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E`。
 
