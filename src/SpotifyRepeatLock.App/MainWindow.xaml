@@ -22,20 +22,22 @@
 
     <Grid x:Name="WindowFrame" Margin="12">
         <Grid x:Name="WindowShadow" IsHitTestVisible="False">
-            <Border x:Name="WindowShadowOuter" CornerRadius="18" Background="#14000000" Margin="-4"/>
-            <Border x:Name="WindowShadowInner" CornerRadius="17" Background="#24000000" Margin="-2"/>
+            <Border x:Name="WindowShadow1" CornerRadius="20" Background="#0A000000" Margin="-4"/>
+            <Border x:Name="WindowShadow2" CornerRadius="19" Background="#0D000000" Margin="-3"/>
+            <Border x:Name="WindowShadow3" CornerRadius="18" Background="#12000000" Margin="-2"/>
+            <Border x:Name="WindowShadow4" CornerRadius="17" Background="#1A000000" Margin="-1"/>
         </Grid>
         <Border x:Name="WindowSurface" CornerRadius="16" Background="{DynamicResource BgBrush}" BorderBrush="{DynamicResource WindowEdgeBrush}" BorderThickness="1">
-            <Grid x:Name="RootGrid" Background="{DynamicResource BgBrush}">
+            <Grid x:Name="RootGrid" Background="Transparent">
         <Grid.RowDefinitions>
             <RowDefinition Height="46"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Ellipse x:Name="GlowTop" Grid.RowSpan="2" Width="680" Height="680" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-380,-260,0" Fill="{DynamicResource GlowTopBrush}" IsHitTestVisible="False"/>
-        <Ellipse x:Name="GlowBottom" Grid.RowSpan="2" Width="480" Height="480" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-200,0,0,-260" Fill="{DynamicResource GlowBottomBrush}" IsHitTestVisible="False"/>
+        <Border x:Name="GlowTop" Grid.RowSpan="2" Background="{DynamicResource WindowGlowTopBrush}" CornerRadius="0" IsHitTestVisible="False"/>
+        <Border x:Name="GlowBottom" Grid.RowSpan="2" Background="{DynamicResource WindowGlowBottomBrush}" CornerRadius="0" IsHitTestVisible="False"/>
 
-        <Border Grid.Row="0" Background="{DynamicResource TitleBarBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="20">
+        <Border x:Name="TitleBarBorder" Grid.Row="0" Background="{DynamicResource TitleBarBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="20">
             <Grid>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
                     <controls:BrandIcon Width="22" Height="22"/>
@@ -47,12 +49,12 @@
                         </StackPanel>
                     </Border>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
-                    <Button x:Name="MinButton" Style="{StaticResource IconButton}" Content="&#xE921;" Click="MinButton_Click" ToolTip="Minimize"/>
-                    <Button x:Name="MaxButton" Style="{StaticResource IconButton}" Click="MaxButton_Click" ToolTip="Maximize">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,7,8,0">
+                    <Button x:Name="MinButton" Style="{StaticResource IconButton}" Width="38" Height="32" Content="&#xE921;" Click="MinButton_Click" ToolTip="Minimize"/>
+                    <Button x:Name="MaxButton" Style="{StaticResource IconButton}" Width="38" Height="32" Click="MaxButton_Click" ToolTip="Maximize">
                         <TextBlock x:Name="MaxButtonIcon" Text="&#xE922;" FontFamily="Segoe MDL2 Assets" FontSize="10"/>
                     </Button>
-                    <Button x:Name="CloseButton" Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="CloseButton_Click" ToolTip="Close"/>
+                    <Button x:Name="CloseButton" Style="{StaticResource CloseButton}" Width="38" Height="32" Content="&#xE8BB;" Click="CloseButton_Click" ToolTip="Close"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -106,7 +108,7 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
+                <Border x:Name="SidebarBorder" Grid.Column="0" Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>

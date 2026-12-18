@@ -177,6 +177,7 @@ public partial class MainWindow : Window
         SourceInitialized += (_, _) => ApplyWindowTheme();
         SizeChanged += (_, _) => UpdateWindowShape();
         RootGrid.SizeChanged += (_, _) => UpdateWindowShape();
+        WindowSurface.SizeChanged += (_, _) => UpdateWindowShape();
         Loaded += (_, _) =>
         {
             UpdateWindowShape();
@@ -215,7 +216,7 @@ public partial class MainWindow : Window
 
     private void UpdateWindowShape()
     {
-        if (WindowFrame == null || WindowSurface == null || WindowShadow == null || WindowShadowOuter == null || WindowShadowInner == null || RootGrid == null) return;
+        if (WindowFrame == null || WindowSurface == null || WindowShadow == null || WindowShadow1 == null || WindowShadow2 == null || WindowShadow3 == null || WindowShadow4 == null || RootGrid == null) return;
         bool maximized = WindowState == WindowState.Maximized;
         WindowFrame.Margin = new Thickness(maximized ? 0 : 12);
         WindowShadow.Visibility = maximized ? Visibility.Collapsed : Visibility.Visible;
@@ -223,21 +224,21 @@ public partial class MainWindow : Window
             ? Math.Clamp(_settings.CornerRadius, ThemeService.MinCornerRadius, ThemeService.MaxCornerRadius)
             : 0;
         WindowSurface.CornerRadius = new CornerRadius(radius);
-        WindowShadowOuter.CornerRadius = new CornerRadius(radius > 0 ? radius + 4 : 0);
-        WindowShadowInner.CornerRadius = new CornerRadius(radius > 0 ? radius + 2 : 0);
+        WindowShadow1.CornerRadius = new CornerRadius(radius > 0 ? radius + 4 : 0);
+        WindowShadow2.CornerRadius = new CornerRadius(radius > 0 ? radius + 3 : 0);
+        WindowShadow3.CornerRadius = new CornerRadius(radius > 0 ? radius + 2 : 0);
+        WindowShadow4.CornerRadius = new CornerRadius(radius > 0 ? radius + 1 : 0);
         WindowSurface.BorderThickness = maximized ? new Thickness(0) : new Thickness(1);
         double scale = _uiScale > 0 ? _uiScale : 1.0;
-        double w = RootGrid.ActualWidth;
-        double h = RootGrid.ActualHeight;
-        if (radius > 0 && w > 0 && h > 0)
-        {
-            double inner = Math.Max(0, (radius - 1) / scale);
-            RootGrid.Clip = new RectangleGeometry(new Rect(0, 0, w, h), inner, inner);
-        }
-        else
-        {
-            RootGrid.Clip = null;
-        }
+        double inner = radius > 0 ? Math.Max(0, (radius - 1) / scale) : 0;
+        WindowSurface.Clip = null;
+        WindowSurface.OpacityMask = null;
+        RootGrid.Clip = null;
+        RootGrid.OpacityMask = null;
+        if (TitleBarBorder != null) TitleBarBorder.CornerRadius = new CornerRadius(inner, inner, 0, 0);
+        if (SidebarBorder != null) SidebarBorder.CornerRadius = new CornerRadius(0, 0, inner, 0);
+        if (GlowTop != null) GlowTop.CornerRadius = new CornerRadius(inner);
+        if (GlowBottom != null) GlowBottom.CornerRadius = new CornerRadius(inner);
     }
 
     private void UpdateWindowIcon()

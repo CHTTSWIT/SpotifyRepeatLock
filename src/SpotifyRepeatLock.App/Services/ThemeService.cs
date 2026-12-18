@@ -243,6 +243,8 @@ public static class ThemeService
         Color ambient = _isCustom ? themeColor : accent;
         resources["GlowTopBrush"] = MakeGlow(ambient, glowAlpha);
         resources["GlowBottomBrush"] = MakeGlow(ambient, glowAlpha2);
+        resources["WindowGlowTopBrush"] = MakeWindowGlow(ambient, glowAlpha, new Point(0.92, -0.04), 0.48, 0.72);
+        resources["WindowGlowBottomBrush"] = MakeWindowGlow(ambient, glowAlpha2, new Point(0.06, 1.06), 0.42, 0.62);
 
         Color iconColor = !settings.AppIconCustomEnabled
             ? Parse(DefaultAccent)
@@ -380,12 +382,17 @@ public static class ThemeService
 
     private static RadialGradientBrush MakeGlow(Color color, byte alpha)
     {
+        return MakeWindowGlow(color, alpha, new Point(0.5, 0.5), 0.5, 0.5);
+    }
+
+    private static RadialGradientBrush MakeWindowGlow(Color color, byte alpha, Point center, double radiusX, double radiusY)
+    {
         var brush = new RadialGradientBrush
         {
-            Center = new Point(0.5, 0.5),
-            GradientOrigin = new Point(0.5, 0.5),
-            RadiusX = 0.5,
-            RadiusY = 0.5
+            Center = center,
+            GradientOrigin = center,
+            RadiusX = radiusX,
+            RadiusY = radiusY
         };
         brush.GradientStops.Add(new GradientStop(Color.FromArgb(alpha, color.R, color.G, color.B), 0));
         brush.GradientStops.Add(new GradientStop(Color.FromArgb(0, color.R, color.G, color.B), 1));

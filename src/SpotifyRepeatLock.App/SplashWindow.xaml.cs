@@ -78,7 +78,6 @@ public partial class SplashWindow : Window
         var pop = new BackEase { Amplitude = 0.24, EasingMode = EasingMode.EaseOut };
         AddDouble(sb, IconScale, ScaleTransform.ScaleXProperty, 0.55, 1, 0.08, 1.0, pop);
         AddDouble(sb, IconScale, ScaleTransform.ScaleYProperty, 0.55, 1, 0.08, 1.0, pop);
-        AddDouble(sb, IconTilt, RotateTransform.AngleProperty, -7, 0, 0.08, 1.05, pop);
         AddDouble(sb, IconGlowScale, ScaleTransform.ScaleXProperty, 0.58, 1.08, 0.22, 1.1, easeOut);
         AddDouble(sb, IconGlowScale, ScaleTransform.ScaleYProperty, 0.58, 1.08, 0.22, 1.1, easeOut);
         AddFade(sb, IconGlow, 0, 0.86, 0.28, 0.55, easeOut);

@@ -122,12 +122,11 @@
             <Border x:Name="IconCard" Width="170" Height="170" CornerRadius="42" Background="#0A120E" BorderThickness="1" BorderBrush="#4DFFFFFF" RenderTransformOrigin="0.5,0.5">
                 <Border.RenderTransform>
                     <TransformGroup>
-                        <RotateTransform x:Name="IconTilt" Angle="-6"/>
+                        <RotateTransform x:Name="IconTilt" Angle="0"/>
                         <ScaleTransform x:Name="IconScale" ScaleX="0.55" ScaleY="0.55"/>
                     </TransformGroup>
                 </Border.RenderTransform>
                 <Grid ClipToBounds="True">
-                    <controls:BrandIcon x:Name="IconImage" Margin="6"/>
                     <Ellipse x:Name="Highlight" Width="154" Height="154" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" IsHitTestVisible="False">
                         <Ellipse.Fill>
                             <RadialGradientBrush>
@@ -139,6 +138,7 @@
                             <TranslateTransform x:Name="HighlightShift" X="-160"/>
                         </Ellipse.RenderTransform>
                     </Ellipse>
+                    <controls:BrandIcon x:Name="IconImage" Margin="8"/>
                 </Grid>
             </Border>
         </Grid>

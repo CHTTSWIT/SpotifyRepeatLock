@@ -104,6 +104,14 @@
             <GradientStop Color="#1A1ED760" Offset="0"/>
             <GradientStop Color="#001ED760" Offset="1"/>
         </RadialGradientBrush>
+        <RadialGradientBrush x:Key="WindowGlowTopBrush" Center="0.92,-0.04" GradientOrigin="0.92,-0.04" RadiusX="0.48" RadiusY="0.72">
+            <GradientStop Color="#2E1ED760" Offset="0"/>
+            <GradientStop Color="#001ED760" Offset="1"/>
+        </RadialGradientBrush>
+        <RadialGradientBrush x:Key="WindowGlowBottomBrush" Center="0.06,1.06" GradientOrigin="0.06,1.06" RadiusX="0.42" RadiusY="0.62">
+            <GradientStop Color="#1A1ED760" Offset="0"/>
+            <GradientStop Color="#001ED760" Offset="1"/>
+        </RadialGradientBrush>
 
         <CornerRadius x:Key="RadiusWindow">16</CornerRadius>
     <CornerRadius x:Key="RadiusLarge">16</CornerRadius>
@@ -528,7 +536,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bg" Background="{TemplateBinding Background}">
+                        <Border x:Name="Bg" CornerRadius="8" Background="{TemplateBinding Background}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -549,7 +557,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bg" Background="{TemplateBinding Background}">
+                        <Border x:Name="Bg" CornerRadius="8" Background="{TemplateBinding Background}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>

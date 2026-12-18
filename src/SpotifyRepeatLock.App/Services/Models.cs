@@ -8,7 +8,7 @@ public sealed class AppSettings
 {
     public string Language { get; set; } = "";
     public bool EnableControlMenu { get; set; } = true;
-    public bool EnableControlIcons { get; set; }
+    public bool EnableControlIcons { get; set; } = true;
     public bool EnableNativeMenu { get; set; } = true;
     public string SpotifyPath { get; set; } = "";
     public MenuConfig MenuCustom { get; set; } = new();
@@ -17,24 +17,24 @@ public sealed class AppSettings
     public string ThemeMode { get; set; } = "dark";
     public string ThemeStandardMode { get; set; } = "dark";
     public bool CustomThemeEnabled { get; set; }
-    public string AccentColor { get; set; } = "";
+    public string AccentColor { get; set; } = "#38BDF8";
     public bool AccentCustomEnabled { get; set; } = true;
-    public string CustomThemeColor { get; set; } = "";
+    public string CustomThemeColor { get; set; } = "#5B21B6";
     public string ThemePickerMode { get; set; } = "wheel";
     public List<string> SavedThemeColors { get; set; } = new();
     public string AppIconColorMode { get; set; } = "theme";
-    public bool AppIconCustomEnabled { get; set; }
+    public bool AppIconCustomEnabled { get; set; } = true;
     public string CustomIconColor { get; set; } = "#1ED760";
-    public double UiScale { get; set; } = 1.0;
-    public bool UiScaleEnabled { get; set; }
+    public double UiScale { get; set; } = 0.85;
+    public bool UiScaleEnabled { get; set; } = true;
     public bool WindowCornerEnabled { get; set; } = true;
-    public bool CardRoundingEnabled { get; set; }
-    public int CornerRadius { get; set; } = 16;
+    public bool CardRoundingEnabled { get; set; } = true;
+    public int CornerRadius { get; set; } = 28;
     public bool AnimationsEnabled { get; set; } = true;
     public string AnimationSpeed { get; set; } = "normal";
     public string PageTransition { get; set; } = "slide";
     public bool StartupAnimation { get; set; } = true;
-    public string ColorPickerMode { get; set; } = "wheel";
+    public string ColorPickerMode { get; set; } = "classic";
     public List<string> SavedColors { get; set; } = new();
 }
 
@@ -124,7 +124,7 @@ public static class SettingsStore
                         .Distinct(StringComparer.OrdinalIgnoreCase)
                         .Take(24)
                         .ToList();
-                    if (data.AppIconColorMode is not ("theme" or "accent" or "brand" or "custom")) data.AppIconColorMode = "theme";
+                    if (data.AppIconColorMode is not ("theme" or "accent" or "brand" or "custom")) data.AppIconColorMode = "accent";
                     data.CustomIconColor = ThemeService.NormalizeHex(data.CustomIconColor) ?? ThemeService.DefaultAccent;
                     double[] scales = { 0.5, 0.75, 0.85, 1.0, 1.25 };
                     if (double.IsNaN(data.UiScale) || double.IsInfinity(data.UiScale)) data.UiScale = 1.0;
@@ -133,7 +133,7 @@ public static class SettingsStore
                     if (!data.WindowCornerEnabled) data.CardRoundingEnabled = false;
                     if (data.AnimationSpeed is not ("slow" or "normal" or "fast")) data.AnimationSpeed = "normal";
                     if (data.PageTransition is not ("slide" or "fade" or "zoom" or "none")) data.PageTransition = "slide";
-                    if (data.ColorPickerMode is not ("wheel" or "classic")) data.ColorPickerMode = "wheel";
+                    if (data.ColorPickerMode is not ("wheel" or "classic")) data.ColorPickerMode = "classic";
                     data.SavedColors = (data.SavedColors ?? new List<string>())
                         .Select(ThemeService.NormalizeHex)
                         .Where(c => c != null)
