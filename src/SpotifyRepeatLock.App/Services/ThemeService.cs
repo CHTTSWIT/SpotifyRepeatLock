@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Media;
 
 namespace SpotifyRepeatLock.Services;
@@ -14,9 +14,9 @@ public static class ThemeService
         ["SidebarBrush"] = new[] { "#0E1216", "#F7F9FB" },
         ["CardBrush"] = new[] { "#14191F", "#FFFFFF" },
         ["CardBorderBrush"] = new[] { "#232C36", "#E2E8EF" },
-        ["TextPrimaryBrush"] = new[] { "#F4F7FA", "#121A22" },
-        ["TextSecondaryBrush"] = new[] { "#9AA6B2", "#4E5D6C" },
-        ["TextMutedBrush"] = new[] { "#6B7785", "#758394" },
+        ["TextPrimaryBrush"] = new[] { "#F5F8FB", "#111922" },
+        ["TextSecondaryBrush"] = new[] { "#A3B0BD", "#4A5A6A" },
+        ["TextMutedBrush"] = new[] { "#8492A1", "#6D7C8C" },
         ["DangerBrush"] = new[] { "#FF7B7B", "#D14343" },
         ["WarningBrush"] = new[] { "#FFB86B", "#B45309" },
         ["BorderSubtleBrush"] = new[] { "#1A2027", "#E4E9EF" },
@@ -78,57 +78,205 @@ public static class ThemeService
         ["DangerButtonPressedBg"] = new[] { "#221215", "#F6D2D2" }
     };
 
+    private static readonly Dictionary<string, double> CustomSurfaceTints = new()
+    {
+        ["BgBrush"] = 0.25,
+        ["TitleBarBrush"] = 0.22,
+        ["SidebarBrush"] = 0.24,
+        ["CardBrush"] = 0.18,
+        ["CardBorderBrush"] = 0.26,
+        ["BorderSubtleBrush"] = 0.20,
+        ["PanelBrush"] = 0.18,
+        ["PanelBorderBrush"] = 0.24,
+        ["InsetBrush"] = 0.18,
+        ["InsetBorderBrush"] = 0.24,
+        ["InsetDeepBrush"] = 0.18,
+        ["InsetDeepBorderBrush"] = 0.24,
+        ["InputBgBrush"] = 0.18,
+        ["InputBorderBrush"] = 0.25,
+        ["InputHoverBorderBrush"] = 0.32,
+        ["NeutralBgBrush"] = 0.18,
+        ["NeutralBorderBrush"] = 0.24,
+        ["PopupBorderBrush"] = 0.28,
+        ["ApplyBarBg"] = 0.18,
+        ["ApplyBarBorder"] = 0.26,
+        ["ApplyHintBrush"] = 0.16,
+        ["SubButtonBg"] = 0.16,
+        ["SubButtonBorder"] = 0.24,
+        ["SubButtonHoverBg"] = 0.20,
+        ["SubButtonHoverBorder"] = 0.28,
+        ["SubButtonPressedBg"] = 0.14,
+        ["SubButtonForeground"] = 0.06,
+        ["GhostHoverBg"] = 0.18,
+        ["GhostPressedBg"] = 0.14,
+        ["IconButtonHoverBg"] = 0.18,
+        ["IconButtonPressedBg"] = 0.14,
+        ["NavHoverBg"] = 0.20,
+        ["SegmentBg"] = 0.16,
+        ["SegmentBorder"] = 0.26,
+        ["SegmentHoverBorder"] = 0.34,
+        ["SegmentCheckedFg"] = 0.05,
+        ["LangCardBg"] = 0.16,
+        ["LangCardBorder"] = 0.24,
+        ["LangCardHoverBg"] = 0.20,
+        ["LangCardHoverBorder"] = 0.30,
+        ["ListBg"] = 0.16,
+        ["ListItemHoverBg"] = 0.20,
+        ["PickerTileBg"] = 0.16,
+        ["PickerTileBorder"] = 0.24,
+        ["PickerTileHoverBg"] = 0.20,
+        ["PickerTileHoverBorder"] = 0.30,
+        ["PickerTilePressedBg"] = 0.14,
+        ["PickerButtonHoverBg"] = 0.18,
+        ["PickerButtonPressedBg"] = 0.14,
+        ["LogTextBrush"] = 0.12,
+        ["ScrollThumbBrush"] = 0.24,
+        ["SwitchTrackOff"] = 0.22,
+        ["TextPrimaryBrush"] = 0.05,
+        ["TextSecondaryBrush"] = 0.08,
+        ["TextMutedBrush"] = 0.08
+    };
+
+    public const int DefaultCornerRadius = 16;
+    public const int MinCornerRadius = 4;
+    public const int MaxCornerRadius = 28;
+
+    private static readonly Dictionary<string, Color> ActiveColors = new();
     private static bool _isLight;
+    private static bool _isCustom;
     private static string _accentHex = DefaultAccent;
     private static string _mode = "dark";
+    private static string _themeColorHex = ThemeColorPresets.DefaultHex;
+    private static int _cornerRadius = DefaultCornerRadius;
+    private static bool _windowCornerEnabled = true;
+    private static bool _cardRoundingEnabled;
 
     public static bool IsLight => _isLight;
+    public static bool IsCustomMode => _isCustom;
     public static string CurrentAccentHex => _accentHex;
+    public static string CurrentThemeColorHex => _themeColorHex;
+    public static string CurrentMode => _mode;
+    public static int CurrentCornerRadius => _cornerRadius;
+    public static bool CurrentWindowCornerEnabled => _windowCornerEnabled;
+    public static bool CurrentCardRoundingEnabled => _cardRoundingEnabled;
+    public static int CurrentWindowRadius => _windowCornerEnabled ? _cornerRadius : 0;
 
     public static event Action? ThemeChanged;
 
     public static void Apply(AppSettings settings)
     {
-        _mode = settings.ThemeMode is "light" or "system" ? settings.ThemeMode : "dark";
-        _isLight = _mode == "light" || (_mode == "system" && IsSystemLight());
-        _accentHex = NormalizeHex(settings.AccentColor) ?? DefaultAccent;
+        _mode = settings.CustomThemeEnabled ? "custom" : (settings.ThemeStandardMode is "light" or "system" ? settings.ThemeStandardMode : "dark");
+        _isCustom = _mode == "custom";
+        _accentHex = settings.AccentCustomEnabled ? (NormalizeHex(settings.AccentColor) ?? DefaultAccent) : DefaultAccent;
+        _themeColorHex = ThemeColorPresets.Normalize(settings.CustomThemeColor);
+        Color themeColor = Parse(_themeColorHex);
+        if (_isCustom) _isLight = RelativeLuminance(themeColor) >= 0.42;
+        else _isLight = _mode == "light" || (_mode == "system" && IsSystemLight());
 
         var resources = Application.Current?.Resources;
         if (resources == null) return;
 
+        ActiveColors.Clear();
+        double tintScale = _isLight ? 1.15 : 0.92;
         foreach (var pair in Palette)
         {
             Color color = Parse(pair.Value[_isLight ? 1 : 0]);
+            if (_isCustom && CustomSurfaceTints.TryGetValue(pair.Key, out double amount))
+            {
+                color = Mix(color, themeColor, Math.Clamp(amount * tintScale, 0, 0.62));
+            }
+            ActiveColors[pair.Key] = color;
             resources[pair.Key] = new SolidColorBrush(color);
         }
 
         Color accent = Parse(_accentHex);
-        Color card = Parse(Palette["CardBrush"][_isLight ? 1 : 0]);
-        Color bg = Parse(Palette["BgBrush"][_isLight ? 1 : 0]);
+        Color card = ActiveColors["CardBrush"];
+        Color bg = ActiveColors["BgBrush"];
         Color textOnAccent = RelativeLuminance(accent) > 0.42 ? Color.FromRgb(6, 20, 12) : Colors.White;
         Color accentText = _isLight ? DarkenUntil(accent, 0.30) : LightenUntil(accent, 0.34);
 
+        resources["BgBrush"] = MakeLinear(new Point(0, 0), new Point(1, 1),
+            _isLight ? Mix(bg, Colors.White, 0.35) : Mix(bg, Colors.White, 0.035),
+            _isLight ? Mix(bg, Colors.Black, 0.025) : Mix(bg, Colors.Black, 0.14));
+        resources["TitleBarBrush"] = MakeLinear(new Point(0, 0), new Point(1, 0),
+            _isLight ? Mix(ActiveColors["TitleBarBrush"], Colors.White, 0.4) : Mix(ActiveColors["TitleBarBrush"], Colors.White, 0.04),
+            _isLight ? Mix(ActiveColors["TitleBarBrush"], Colors.Black, 0.01) : Mix(ActiveColors["TitleBarBrush"], Colors.Black, 0.10));
+        resources["SidebarBrush"] = MakeLinear(new Point(0, 0), new Point(0, 1),
+            _isLight ? Mix(ActiveColors["SidebarBrush"], Colors.White, 0.5) : Mix(ActiveColors["SidebarBrush"], Colors.White, 0.03),
+            _isLight ? Mix(ActiveColors["SidebarBrush"], Colors.Black, 0.03) : Mix(ActiveColors["SidebarBrush"], Colors.Black, 0.14));
+        resources["CardBrush"] = MakeLinear(new Point(0, 0), new Point(0, 1),
+            _isLight ? Mix(ActiveColors["CardBrush"], Colors.White, 0.6) : Mix(ActiveColors["CardBrush"], Colors.White, 0.035),
+            _isLight ? Mix(ActiveColors["CardBrush"], Colors.Black, 0.015) : Mix(ActiveColors["CardBrush"], Colors.Black, 0.08));
+        resources["CardBorderBrush"] = MakeLinear(new Point(0, 0), new Point(1, 1),
+            _isLight ? Mix(ActiveColors["CardBorderBrush"], Colors.White, 0.65) : Mix(ActiveColors["CardBorderBrush"], Colors.White, 0.10),
+            _isLight ? Mix(ActiveColors["CardBorderBrush"], Colors.Black, 0.02) : Mix(ActiveColors["CardBorderBrush"], Colors.Black, 0.12));
+        resources["PanelBrush"] = MakeLinear(new Point(0, 0), new Point(0, 1),
+            _isLight ? Mix(ActiveColors["PanelBrush"], Colors.White, 0.5) : Mix(ActiveColors["PanelBrush"], Colors.White, 0.03),
+            _isLight ? Mix(ActiveColors["PanelBrush"], Colors.Black, 0.025) : Mix(ActiveColors["PanelBrush"], Colors.Black, 0.07));
+        resources["InsetBrush"] = MakeLinear(new Point(0, 0), new Point(0, 1),
+            _isLight ? Mix(ActiveColors["InsetBrush"], Colors.White, 0.4) : Mix(ActiveColors["InsetBrush"], Colors.White, 0.02),
+            _isLight ? Mix(ActiveColors["InsetBrush"], Colors.Black, 0.015) : Mix(ActiveColors["InsetBrush"], Colors.Black, 0.06));
+        resources["InsetDeepBrush"] = MakeLinear(new Point(0, 0), new Point(0, 1),
+            _isLight ? Mix(ActiveColors["InsetDeepBrush"], Colors.White, 0.3) : Mix(ActiveColors["InsetDeepBrush"], Colors.White, 0.015),
+            _isLight ? Mix(ActiveColors["InsetDeepBrush"], Colors.Black, 0.02) : Mix(ActiveColors["InsetDeepBrush"], Colors.Black, 0.08));
+
         resources["AccentBrush"] = new SolidColorBrush(accent);
         resources["AccentTextBrush"] = new SolidColorBrush(accentText);
+        resources["AccentGradientBrush"] = MakeLinear(new Point(0, 0), new Point(0, 1), Mix(accent, Colors.White, _isLight ? 0.14 : 0.16), Mix(accent, Colors.Black, _isLight ? 0.04 : 0.10));
         resources["AccentHoverBrush"] = new SolidColorBrush(Mix(accent, _isLight ? Colors.Black : Colors.White, 0.16));
         resources["AccentPressedBrush"] = new SolidColorBrush(Mix(accent, Colors.Black, 0.22));
         resources["AccentForegroundBrush"] = new SolidColorBrush(textOnAccent);
-        resources["AccentSoftBrush"] = new SolidColorBrush(Mix(card, accent, 0.16));
-        resources["AccentBorderBrush"] = new SolidColorBrush(Mix(card, accent, 0.42));
+        resources["AccentSoftBrush"] = new SolidColorBrush(Mix(card, accent, _isLight ? 0.14 : 0.18));
+        resources["AccentBorderBrush"] = new SolidColorBrush(Mix(card, accent, _isLight ? 0.44 : 0.50));
+        resources["AccentGlowBrush"] = MakeGlow(accent, (byte)(_isLight ? 0x5C : 0x80));
+        resources["AccentGlowSoftBrush"] = MakeGlow(accent, (byte)(_isLight ? 0x33 : 0x4D));
+        resources["InfoBrush"] = new SolidColorBrush(accentText);
+        resources["InfoSoftBrush"] = resources["AccentSoftBrush"];
         resources["SuccessBrush"] = new SolidColorBrush(accentText);
         resources["SelectionBrush"] = new SolidColorBrush(Mix(bg, accent, 0.32));
         resources["NavCheckedBg"] = resources["AccentSoftBrush"];
         resources["ListItemSelectedBg"] = resources["AccentSoftBrush"];
         resources["ListItemSelectedBorder"] = resources["AccentBorderBrush"];
 
-        byte glowAlpha = (byte)(_isLight ? 0x1F : 0x2E);
-        byte glowAlpha2 = (byte)(_isLight ? 0x14 : 0x1A);
-        Color glow = accent;
-        resources["GlowTopBrush"] = MakeGlow(glow, glowAlpha);
-        resources["GlowBottomBrush"] = MakeGlow(glow, glowAlpha2);
+        byte glowAlpha = (byte)(_isLight ? 0x22 : 0x3A);
+        byte glowAlpha2 = (byte)(_isLight ? 0x15 : 0x22);
+        Color ambient = _isCustom ? themeColor : accent;
+        resources["GlowTopBrush"] = MakeGlow(ambient, glowAlpha);
+        resources["GlowBottomBrush"] = MakeGlow(ambient, glowAlpha2);
 
+        Color iconColor = !settings.AppIconCustomEnabled
+            ? Parse(DefaultAccent)
+            : settings.AppIconColorMode switch
+            {
+                "brand" => Parse(DefaultAccent),
+                "accent" => accent,
+                "custom" => Parse(NormalizeHex(settings.CustomIconColor) ?? DefaultAccent),
+                _ => _isCustom ? themeColor : accent
+            };
+        if (RelativeLuminance(iconColor) < 0.22) iconColor = LightenUntil(iconColor, 0.34);
+        resources["IconForegroundBrush"] = new SolidColorBrush(iconColor);
+        resources["IconBackgroundBrush"] = new SolidColorBrush(_isLight ? Color.FromRgb(24, 26, 32) : Color.FromRgb(15, 17, 23));
+        resources["WindowEdgeBrush"] = new SolidColorBrush(_isLight ? Color.FromArgb(0x30, 0, 0, 0) : Color.FromArgb(0x38, 255, 255, 255));
+
+        ApplyCornerRadius(settings.CornerRadius, settings.WindowCornerEnabled, settings.CardRoundingEnabled);
         ThemeChanged?.Invoke();
     }
+
+    public static void ApplyCornerRadius(int radius, bool windowEnabled, bool cardRoundingEnabled)
+    {
+        _cornerRadius = Math.Clamp(radius, MinCornerRadius, MaxCornerRadius);
+        _windowCornerEnabled = windowEnabled;
+        _cardRoundingEnabled = windowEnabled && cardRoundingEnabled;
+        var resources = Application.Current?.Resources;
+        if (resources == null) return;
+        resources["RadiusWindow"] = new CornerRadius(_windowCornerEnabled ? _cornerRadius : 0);
+        int cardBase = _windowCornerEnabled && _cardRoundingEnabled ? _cornerRadius : 0;
+        resources["RadiusLarge"] = new CornerRadius(cardBase);
+        resources["RadiusMedium"] = new CornerRadius(Math.Round(cardBase * 0.70));
+        resources["RadiusSmall"] = new CornerRadius(Math.Round(cardBase * 0.50));
+    }
+
+    public static Color Blend(Color a, Color b, double t) => Mix(a, b, t);
 
     public static Brush Brush(string key)
     {
@@ -212,6 +360,24 @@ public static class ThemeService
         return current;
     }
 
+    private static LinearGradientBrush MakeLinear(Point start, Point end, string startHex, string endHex)
+    {
+        return MakeLinear(start, end, Parse(startHex), Parse(endHex));
+    }
+
+    private static LinearGradientBrush MakeLinear(Point start, Point end, Color startColor, Color endColor)
+    {
+        var brush = new LinearGradientBrush
+        {
+            StartPoint = start,
+            EndPoint = end
+        };
+        brush.GradientStops.Add(new GradientStop(startColor, 0));
+        brush.GradientStops.Add(new GradientStop(endColor, 1));
+        brush.Freeze();
+        return brush;
+    }
+
     private static RadialGradientBrush MakeGlow(Color color, byte alpha)
     {
         var brush = new RadialGradientBrush
@@ -263,4 +429,35 @@ public static class AccentPresets
         string? normalized = ThemeService.NormalizeHex(hex);
         return All.FirstOrDefault(p => string.Equals(p.Hex, normalized, StringComparison.OrdinalIgnoreCase)) ?? All[0];
     }
+}
+
+public sealed class ThemeColorPreset
+{
+    public string Id { get; init; } = "";
+    public string Hex { get; init; } = "";
+    public string NameKey { get; init; } = "";
+}
+
+public static class ThemeColorPresets
+{
+    public const string DefaultHex = "#1E3A8A";
+
+    public static readonly ThemeColorPreset[] Curated =
+    {
+        new() { Id = "midnight", Hex = "#1E3A8A", NameKey = "theme.color.midnight" },
+        new() { Id = "forest", Hex = "#14532D", NameKey = "theme.color.forest" },
+        new() { Id = "plum", Hex = "#5B21B6", NameKey = "theme.color.plum" },
+        new() { Id = "ember", Hex = "#9A3412", NameKey = "theme.color.ember" },
+        new() { Id = "rose", Hex = "#F9A8D4", NameKey = "theme.color.rose" },
+        new() { Id = "sand", Hex = "#E6C99A", NameKey = "theme.color.sand" }
+    };
+
+    public static ThemeColorPreset? Find(string? hex)
+    {
+        string? normalized = ThemeService.NormalizeHex(hex);
+        if (normalized == null) return null;
+        return Curated.FirstOrDefault(p => string.Equals(p.Hex, normalized, StringComparison.OrdinalIgnoreCase));
+    }
+
+    public static string Normalize(string? hex) => ThemeService.NormalizeHex(hex) ?? DefaultHex;
 }

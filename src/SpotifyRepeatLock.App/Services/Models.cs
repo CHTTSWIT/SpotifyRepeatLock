@@ -15,7 +15,21 @@ public sealed class AppSettings
     public List<MenuProfile> MenuProfiles { get; set; } = new();
     public string ActiveMenuProfile { get; set; } = "";
     public string ThemeMode { get; set; } = "dark";
+    public string ThemeStandardMode { get; set; } = "dark";
+    public bool CustomThemeEnabled { get; set; }
     public string AccentColor { get; set; } = "";
+    public bool AccentCustomEnabled { get; set; } = true;
+    public string CustomThemeColor { get; set; } = "";
+    public string ThemePickerMode { get; set; } = "wheel";
+    public List<string> SavedThemeColors { get; set; } = new();
+    public string AppIconColorMode { get; set; } = "theme";
+    public bool AppIconCustomEnabled { get; set; }
+    public string CustomIconColor { get; set; } = "#1ED760";
+    public double UiScale { get; set; } = 1.0;
+    public bool UiScaleEnabled { get; set; }
+    public bool WindowCornerEnabled { get; set; } = true;
+    public bool CardRoundingEnabled { get; set; }
+    public int CornerRadius { get; set; } = 16;
     public bool AnimationsEnabled { get; set; } = true;
     public string AnimationSpeed { get; set; } = "normal";
     public string PageTransition { get; set; } = "slide";
@@ -88,8 +102,35 @@ public static class SettingsStore
                     data.MenuProfiles = data.MenuProfiles.Where(p => p != null && !string.IsNullOrWhiteSpace(p.Name)).ToList();
                     foreach (var profile in data.MenuProfiles) profile.Config ??= new MenuConfig();
                     data.ActiveMenuProfile ??= "";
-                    if (data.ThemeMode is not ("dark" or "light" or "system")) data.ThemeMode = "dark";
+                    if (data.ThemeMode is not ("dark" or "light" or "system" or "custom")) data.ThemeMode = "dark";
+                    if (data.ThemeStandardMode is not ("dark" or "light" or "system")) data.ThemeStandardMode = "dark";
+                    if (data.ThemeMode == "custom") data.CustomThemeEnabled = true;
+                    if (data.CustomThemeEnabled)
+                    {
+                        data.ThemeMode = "custom";
+                    }
+                    else
+                    {
+                        if (data.ThemeMode != "custom") data.ThemeStandardMode = data.ThemeMode;
+                        data.ThemeMode = data.ThemeStandardMode;
+                    }
                     data.AccentColor = ThemeService.NormalizeHex(data.AccentColor) ?? "";
+                    data.CustomThemeColor = ThemeService.NormalizeHex(data.CustomThemeColor) ?? (data.ThemeMode == "custom" ? ThemeColorPresets.DefaultHex : "");
+                    if (data.ThemePickerMode is not ("wheel" or "classic")) data.ThemePickerMode = "wheel";
+                    data.SavedThemeColors = (data.SavedThemeColors ?? new List<string>())
+                        .Select(ThemeService.NormalizeHex)
+                        .Where(c => c != null)
+                        .Select(c => c!)
+                        .Distinct(StringComparer.OrdinalIgnoreCase)
+                        .Take(24)
+                        .ToList();
+                    if (data.AppIconColorMode is not ("theme" or "accent" or "brand" or "custom")) data.AppIconColorMode = "theme";
+                    data.CustomIconColor = ThemeService.NormalizeHex(data.CustomIconColor) ?? ThemeService.DefaultAccent;
+                    double[] scales = { 0.5, 0.75, 0.85, 1.0, 1.25 };
+                    if (double.IsNaN(data.UiScale) || double.IsInfinity(data.UiScale)) data.UiScale = 1.0;
+                    data.UiScale = scales.OrderBy(s => Math.Abs(s - data.UiScale)).First();
+                    if (data.CornerRadius < ThemeService.MinCornerRadius || data.CornerRadius > ThemeService.MaxCornerRadius) data.CornerRadius = ThemeService.DefaultCornerRadius;
+                    if (!data.WindowCornerEnabled) data.CardRoundingEnabled = false;
                     if (data.AnimationSpeed is not ("slow" or "normal" or "fast")) data.AnimationSpeed = "normal";
                     if (data.PageTransition is not ("slide" or "fade" or "zoom" or "none")) data.PageTransition = "slide";
                     if (data.ColorPickerMode is not ("wheel" or "classic")) data.ColorPickerMode = "wheel";

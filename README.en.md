@@ -26,7 +26,8 @@ A modern Windows desktop app that keeps Spotify's repeat-one and repeat-all mode
 
 ## Features
 
-- **Modern desktop app**: dark WPF interface with rounded cards, sidebar navigation, status cards, and a live operation log; project GitHub links are available in both the sidebar and the About page
+- **Modern desktop app**: polished WPF interface with layered cards, accent glows, sidebar navigation, status cards, and a live operation log; the bottom-left corner shows only the version number; project GitHub links are available in both the sidebar and the About page
+- **Appearance & animations**: light, dark, and follow-system standard themes plus a custom theme color that recolors the entire interface; standard themes and the custom theme color are mutually exclusive, so enabling one turns off the other. The custom theme color is separate from the accent color on the Colors page, and each has its own color wheel or custom palette (spectrum, brightness bar, HSV/RGB inputs) with up to 24 saved colors. Theme, accent color, app icon, corner roundness, interface scale, and animations all use a master switch plus a collapsible secondary menu: turning the master switch off hides the customization controls and restores the default effect. Smooth outer-window rounded corners (4–28 px) with a secondary card-rounding option (card rounding is blocked when window rounding is off, is disabled by default, and when off all cards and inset panels are square), plus 50% / 75% / 85% / 100% / 125% interface scale presets (turning the scale master switch off restores 100%). The app icon uses the native Spotify circular mark with a small repeat-one badge at the top-right, drawn as crisp vector art with no white edges, stray colors, or halos, and can follow the theme color, accent color, classic Spotify green, or a custom color across the title bar, sidebar, About page, splash screen, and taskbar. The About entry stays collapsed until clicked, then opens the original About app page with About app / Theme / Colors / Animations categories; an animation master switch with speed and page transitions in its secondary menu, plus an optional ~4-second text-free, voice-free startup animation enabled by default on first launch (click or press any key to skip, toggle in Animations)
 - **Three languages**: choose `SZH` Simplified Chinese, `TZH` Traditional Chinese, or `EN` English on first launch; switch anytime from Features and both the app UI and in-Spotify menus update together
 - **Repeat mode lock**:
   - Repeat-one lock (enabled by default): restores repeat-one after track changes or UI resets
@@ -40,7 +41,7 @@ A modern Windows desktop app that keeps Spotify's repeat-one and repeat-all mode
 - **One-click uninstall**: restores the Spotify client, removes Spicetify and the extension, and restarts Spotify
 - **All-drive Spotify search**: when Spotify is not in the default location, scans every drive for a desktop `Spotify.exe` and uses it; if still not found, opens Spotify's official desktop `.exe` installer download (`https://download.scdn.co/SpotifySetup.exe`) instead of the Microsoft Store
 - **Status and logs**: detects Spotify, Spicetify, extension status, and current settings, and streams step-by-step logs during install and uninstall
-- **Check for updates**: click Check for updates on the About page to query the latest GitHub Release; if a newer version exists, the latest release page opens automatically, otherwise the current version is reported as up to date
+- **Check for updates**: click Check for updates on the About app page to query the latest GitHub Release; if a newer version exists, the latest release page opens automatically, otherwise the current version is reported as up to date; Beta builds also inspect prereleases and compare semantic versions
 - **Two release editions**:
   - **Lite**: single executable; when Spicetify is missing locally, follows the original script logic to download the latest official release from Spicetify's GitHub repository
   - **Offline Full**: embeds the complete official Spicetify 2.46.7 Windows x64 package, so install, uninstall, backup, and restore require no network at all
@@ -48,12 +49,12 @@ A modern Windows desktop app that keeps Spotify's repeat-one and repeat-all mode
 
 ## Download and Edition Comparison
 
-Get `v2.2.2` from [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases):
+Get `v2.3.0` from [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases):
 
 | Edition | File | Spicetify source | Network needed during install |
 | --- | --- | --- | --- |
-| Lite | `SpotifyRepeatLock-v2.2.2-Lite.7z` | Downloads from the official Spicetify GitHub repository only when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
-| Offline Full | `SpotifyRepeatLock-v2.2.2-Offline-Full.7z` | Embeds the official Spicetify 2.46.7 Windows x64 archive | **Not needed at all** |
+| Lite | `SpotifyRepeatLock-v2.3.0-Lite.7z` | Downloads from the official Spicetify GitHub repository only when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
+| Offline Full | `SpotifyRepeatLock-v2.3.0-Offline-Full.7z` | Embeds the official Spicetify 2.46.7 Windows x64 archive | **Not needed at all** |
 
 Both editions are self-contained single-file apps (win-x64) and do not require a separate .NET runtime. Archives use 7-Zip maximum compression (LZMA2) and can be extracted with 7-Zip or the built-in extractor on Windows 11; run `SpotifyRepeatLock.exe` after extracting.
 
@@ -69,7 +70,7 @@ Both editions are self-contained single-file apps (win-x64) and do not require a
    - Applies the injection and restarts Spotify
 4. To change the language, the bottom bar submenu, its leading icons, custom menu text and icons, or the Spotify native context menu, update them in Features and click **Apply now** (or **Apply settings** on Overview); save multiple custom parameter sets on the Profiles page in the sidebar
 5. To remove everything, click **One-click uninstall**: restores the Spotify client, removes the Spicetify runtime and configuration plus this extension, and restarts Spotify
-6. On the About page, click **Check for updates** to query the latest GitHub Release; when a newer version is available, the latest release page opens automatically
+6. On the About app page, click **Check for updates** to query the latest GitHub Release; when a newer version is available, the latest release page opens automatically
 
 ### Using It in Spotify
 

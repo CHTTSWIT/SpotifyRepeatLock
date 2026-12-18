@@ -4,11 +4,12 @@
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         xmlns:controls="clr-namespace:SpotifyRepeatLock.Controls"
         Title="SpotifyRepeatLock"
-        Width="1140" Height="720" MinWidth="1040" MinHeight="660"
+        Width="1140" Height="720" MinWidth="1040" MinHeight="720"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None"
+        AllowsTransparency="True"
         ResizeMode="CanResize"
-        Background="{DynamicResource BgBrush}"
+        Background="Transparent"
         FontFamily="Microsoft YaHei UI, Segoe UI"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True"
@@ -20,9 +21,16 @@
         <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6" CornerRadius="0" GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
     </shell:WindowChrome.WindowChrome>
 
-    <Grid x:Name="RootGrid" Background="{DynamicResource BgBrush}">
+    <Grid x:Name="WindowFrame" Margin="12">
+        <Border x:Name="WindowShadow" CornerRadius="16" Background="{DynamicResource BgBrush}" IsHitTestVisible="False">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.38" Color="#000000"/>
+            </Border.Effect>
+        </Border>
+        <Border x:Name="WindowSurface" CornerRadius="16" Background="{DynamicResource BgBrush}" BorderBrush="{DynamicResource WindowEdgeBrush}" BorderThickness="1">
+            <Grid x:Name="RootGrid" Background="{DynamicResource BgBrush}">
         <Grid.RowDefinitions>
-            <RowDefinition Height="44"/>
+            <RowDefinition Height="46"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
@@ -31,11 +39,14 @@
 
         <Border Grid.Row="0" Background="{DynamicResource TitleBarBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="20">
             <Grid>
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
-                    <Image Source="/Assets/app.png" Width="20" Height="20"/>
-                    <TextBlock Text="SpotifyRepeatLock" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12.5" FontWeight="SemiBold" Margin="8,0,0,0" VerticalAlignment="Center"/>
-                    <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="5" Padding="6,2" Margin="10,0,0,0" VerticalAlignment="Center">
-                        <TextBlock x:Name="TitleEditionText" Foreground="{DynamicResource AccentTextBrush}" FontSize="10" FontWeight="SemiBold"/>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                    <controls:BrandIcon Width="22" Height="22"/>
+                    <TextBlock Text="SpotifyRepeatLock" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                    <Border Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource AccentBorderBrush}" BorderThickness="1" CornerRadius="7" Padding="8,3" Margin="11,0,0,0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="6" Height="6" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <TextBlock x:Name="TitleEditionText" Foreground="{DynamicResource AccentTextBrush}" FontSize="10" FontWeight="SemiBold"/>
+                        </StackPanel>
                     </Border>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
@@ -51,7 +62,7 @@
         <Grid Grid.Row="1">
             <Grid x:Name="OnboardingGrid" Visibility="Collapsed">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20,0,20,10">
-                    <Image Source="/Assets/app.png" Width="76" Height="76" HorizontalAlignment="Center"/>
+                    <controls:BrandIcon Width="76" Height="76" HorizontalAlignment="Center"/>
                     <Border Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource AccentBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10,4" HorizontalAlignment="Center" Margin="0,14,0,0">
                         <TextBlock x:Name="OnboardBadge" Foreground="{DynamicResource AccentTextBrush}" FontSize="10.5" FontWeight="SemiBold"/>
                     </Border>
@@ -105,8 +116,8 @@
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <StackPanel Margin="20,22,20,14">
-                            <Image Source="/Assets/app.png" Width="42" Height="42" HorizontalAlignment="Left"/>
-                            <TextBlock Text="SpotifyRepeatLock" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="15.5" FontWeight="SemiBold" Margin="0,12,0,2"/>
+                            <controls:BrandIcon Width="46" Height="46" HorizontalAlignment="Left"/>
+                            <TextBlock Text="SpotifyRepeatLock" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,2"/>
                             <TextBlock x:Name="BrandTagline" Foreground="{DynamicResource TextMutedBrush}" FontSize="11.5"/>
                         </StackPanel>
                         <StackPanel Grid.Row="1" Margin="0,8,0,0">
@@ -174,12 +185,16 @@
                                 </RadioButton>
                             </StackPanel>
                         </StackPanel>
-                        <Border Grid.Row="2" Margin="14,0,14,16" Background="{DynamicResource PanelBrush}" CornerRadius="11" Padding="13,11" BorderBrush="{DynamicResource PanelBorderBrush}" BorderThickness="1">
+                        <Border Grid.Row="2" Margin="14,0,14,14" Background="{DynamicResource PanelBrush}" CornerRadius="{DynamicResource RadiusLarge}" Padding="14,12" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1">
                             <StackPanel>
-                                <TextBlock x:Name="SidebarEditionText" Foreground="{DynamicResource AccentTextBrush}" FontSize="12" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="SidebarEditionDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10.5" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="15"/>
-                                <TextBlock x:Name="SidebarVersionText" Foreground="{DynamicResource TextMutedBrush}" FontSize="10.5" Margin="0,7,0,0"/>
-                                <Button x:Name="SidebarGithubButton" Style="{StaticResource GhostButton}" Height="28" Padding="8,0" HorizontalAlignment="Left" Margin="-8,5,0,0" Foreground="{DynamicResource InfoBrush}" Click="SidebarGithubButton_Click"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                    <TextBlock x:Name="SidebarEditionText" Foreground="{DynamicResource AccentTextBrush}" FontSize="12" FontWeight="SemiBold"/>
+                                </StackPanel>
+                                <TextBlock x:Name="SidebarEditionDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10.5" TextWrapping="Wrap" Margin="0,5,0,0" LineHeight="15"/>
+                                <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,10,0,8"/>
+                                <TextBlock x:Name="SidebarVersionText" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" FontFamily="Consolas, Microsoft YaHei UI"/>
+                                <Button x:Name="SidebarGithubButton" Style="{StaticResource GhostButton}" Height="28" Padding="8,0" HorizontalAlignment="Left" Margin="-8,4,0,0" Foreground="{DynamicResource InfoBrush}" Click="SidebarGithubButton_Click"/>
                             </StackPanel>
                         </Border>
                     </Grid>
@@ -188,7 +203,10 @@
                 <ScrollViewer x:Name="PageScroll" Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <Grid Margin="32,24,30,26">
                         <StackPanel x:Name="OverviewPage" Visibility="Visible">
-                            <TextBlock x:Name="OverviewTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="25" FontWeight="SemiBold"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="4" Height="23" CornerRadius="2" Background="{DynamicResource AccentGradientBrush}" Margin="0,0,11,0"/>
+                                <TextBlock x:Name="OverviewTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="26" FontWeight="SemiBold"/>
+                            </StackPanel>
                             <TextBlock x:Name="OverviewSubtitle" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5" TextWrapping="Wrap" LineHeight="19" MaxWidth="700" HorizontalAlignment="Left" Margin="0,7,0,0"/>
 
                             <Grid Margin="0,20,0,0">
@@ -207,7 +225,7 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource InfoSoftBrush}" VerticalAlignment="Top" Margin="0,0,12,0">
+                                        <Border Width="36" Height="36" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource InfoSoftBrush}" VerticalAlignment="Top" Margin="0,0,12,0">
                                             <TextBlock Text="&#xE768;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{DynamicResource InfoBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <StackPanel Grid.Column="1">
@@ -227,7 +245,7 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Top" Margin="0,0,12,0">
+                                        <Border Width="36" Height="36" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Top" Margin="0,0,12,0">
                                             <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{DynamicResource AccentTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <StackPanel Grid.Column="1">
@@ -247,7 +265,7 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Top" Margin="0,0,12,0">
+                                        <Border Width="36" Height="36" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Top" Margin="0,0,12,0">
                                             <TextBlock Text="&#xE8EE;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{DynamicResource AccentTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <StackPanel Grid.Column="1">
@@ -267,7 +285,7 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource InfoSoftBrush}" VerticalAlignment="Top" Margin="0,0,12,0">
+                                        <Border Width="36" Height="36" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource InfoSoftBrush}" VerticalAlignment="Top" Margin="0,0,12,0">
                                             <TextBlock Text="&#xE9E9;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{DynamicResource InfoBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <StackPanel Grid.Column="1">
@@ -310,7 +328,7 @@
                                             </Border>
                                         </Border>
                                         <TextBlock x:Name="OperationStatusText" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5" TextWrapping="Wrap" Margin="0,10,0,0"/>
-                                        <Border Background="{DynamicResource InsetDeepBrush}" CornerRadius="10" BorderBrush="{DynamicResource InsetDeepBorderBrush}" BorderThickness="1" Padding="12,10" Margin="0,10,0,0">
+                                        <Border Background="{DynamicResource InsetDeepBrush}" CornerRadius="{DynamicResource RadiusSmall}" BorderBrush="{DynamicResource InsetDeepBorderBrush}" BorderThickness="1" Padding="12,10" Margin="0,10,0,0">
                                             <StackPanel>
                                                 <TextBlock x:Name="LogTitle" Foreground="{DynamicResource TextMutedBrush}" FontSize="10.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
                                                 <TextBox x:Name="LogBox" Style="{StaticResource LogBox}" Height="118"/>
@@ -322,7 +340,10 @@
                         </StackPanel>
 
                         <StackPanel x:Name="FeaturesPage" Visibility="Collapsed">
-                            <TextBlock x:Name="FeaturesTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="25" FontWeight="SemiBold"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="4" Height="23" CornerRadius="2" Background="{DynamicResource AccentGradientBrush}" Margin="0,0,11,0"/>
+                                <TextBlock x:Name="FeaturesTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="26" FontWeight="SemiBold"/>
+                            </StackPanel>
                             <TextBlock x:Name="FeaturesSubtitle" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5" TextWrapping="Wrap" LineHeight="19" MaxWidth="700" HorizontalAlignment="Left" Margin="0,7,0,0"/>
 
                             <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,20,0,0">
@@ -336,7 +357,7 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Width="38" Height="38" CornerRadius="11" Background="{DynamicResource InfoSoftBrush}" VerticalAlignment="Top" Margin="0,0,13,0">
+                                        <Border Width="38" Height="38" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource InfoSoftBrush}" VerticalAlignment="Top" Margin="0,0,13,0">
                                             <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{DynamicResource InfoBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -364,7 +385,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <Border Width="38" Height="38" CornerRadius="11" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Top" Margin="0,0,13,0">
+                                            <Border Width="38" Height="38" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Top" Margin="0,0,13,0">
                                                 <TextBlock Text="&#xE8EE;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{DynamicResource AccentTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             </Border>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -377,7 +398,7 @@
                                             <ToggleButton x:Name="ControlToggle" Style="{StaticResource SwitchToggle}" Checked="ControlToggle_Changed" Unchecked="ControlToggle_Changed"/>
                                         </StackPanel>
                                     </Grid>
-                                    <Border Background="{DynamicResource InsetBrush}" CornerRadius="10" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" Padding="14,10" Margin="0,12,0,0">
+                                    <Border Background="{DynamicResource InsetBrush}" CornerRadius="{DynamicResource RadiusSmall}" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" Padding="14,10" Margin="0,12,0,0">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
@@ -394,7 +415,7 @@
                                         </Grid>
                                     </Border>
 
-                                    <Border x:Name="ControlCustomPanel" Background="{DynamicResource InsetBrush}" CornerRadius="10" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" Padding="14,12" Margin="0,10,0,0" Visibility="Collapsed">
+                                    <Border x:Name="ControlCustomPanel" Background="{DynamicResource InsetBrush}" CornerRadius="{DynamicResource RadiusSmall}" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" Padding="14,12" Margin="0,10,0,0" Visibility="Collapsed">
                                         <StackPanel>
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
@@ -482,7 +503,7 @@
                                                             </Grid>
                                                         </StackPanel>
                                                     </StackPanel>
-                                                    <Border Grid.Column="2" Background="{DynamicResource InsetBrush}" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="11,10">
+                                                    <Border Grid.Column="2" Background="{DynamicResource InsetBrush}" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSmall}" Padding="11,10">
                                                         <StackPanel>
                                                             <Grid>
                                                                 <Grid.ColumnDefinitions>
@@ -545,7 +566,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <Border x:Name="ApplyBar" Background="{DynamicResource ApplyBarBg}" BorderBrush="{DynamicResource ApplyBarBorder}" BorderThickness="1" CornerRadius="12" Padding="16,11" Margin="0,12,0,0">
+                            <Border x:Name="ApplyBar" Background="{DynamicResource ApplyBarBg}" BorderBrush="{DynamicResource ApplyBarBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusMedium}" Padding="16,11" Margin="0,12,0,0">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
@@ -568,7 +589,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <Border Width="38" Height="38" CornerRadius="11" Background="{DynamicResource InfoSoftBrush}" VerticalAlignment="Top" Margin="0,0,13,0">
+                                            <Border Width="38" Height="38" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource InfoSoftBrush}" VerticalAlignment="Top" Margin="0,0,13,0">
                                                 <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{DynamicResource InfoBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             </Border>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -586,7 +607,7 @@
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Grid.Column="0" Background="{DynamicResource InsetBrush}" CornerRadius="10" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" Padding="14,12" Margin="0,0,6,0">
+                                        <Border Grid.Column="0" Background="{DynamicResource InsetBrush}" CornerRadius="{DynamicResource RadiusSmall}" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" Padding="14,12" Margin="0,0,6,0">
                                             <StackPanel>
                                                 <StackPanel Orientation="Horizontal">
                                                     <Ellipse Width="6" Height="6" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
@@ -595,7 +616,7 @@
                                                 <TextBlock x:Name="LockOneDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" LineHeight="16" Margin="0,6,0,0"/>
                                             </StackPanel>
                                         </Border>
-                                        <Border Grid.Column="1" Background="{DynamicResource InsetBrush}" CornerRadius="10" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" Padding="14,12" Margin="6,0,0,0">
+                                        <Border Grid.Column="1" Background="{DynamicResource InsetBrush}" CornerRadius="{DynamicResource RadiusSmall}" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" Padding="14,12" Margin="6,0,0,0">
                                             <StackPanel>
                                                 <StackPanel Orientation="Horizontal">
                                                     <Ellipse Width="6" Height="6" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
@@ -605,7 +626,7 @@
                                             </StackPanel>
                                         </Border>
                                     </Grid>
-<Border x:Name="NativeCustomPanel" Background="{DynamicResource InsetBrush}" CornerRadius="10" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" Padding="14,12" Margin="0,12,0,0" Visibility="Collapsed">
+<Border x:Name="NativeCustomPanel" Background="{DynamicResource InsetBrush}" CornerRadius="{DynamicResource RadiusSmall}" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" Padding="14,12" Margin="0,12,0,0" Visibility="Collapsed">
                                         <StackPanel>
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
@@ -693,7 +714,7 @@
                                                             </Grid>
                                                         </StackPanel>
                                                     </StackPanel>
-                                                    <Border Grid.Column="2" Background="{DynamicResource InsetBrush}" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="11,10">
+                                                    <Border Grid.Column="2" Background="{DynamicResource InsetBrush}" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSmall}" Padding="11,10">
                                                         <StackPanel>
                                                             <Grid>
                                                                 <Grid.ColumnDefinitions>
@@ -759,7 +780,10 @@
                         </StackPanel>
 
                         <StackPanel x:Name="ConfigPage" Visibility="Collapsed">
-                            <TextBlock x:Name="ConfigTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="25" FontWeight="SemiBold"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="4" Height="23" CornerRadius="2" Background="{DynamicResource AccentGradientBrush}" Margin="0,0,11,0"/>
+                                <TextBlock x:Name="ConfigTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="26" FontWeight="SemiBold"/>
+                            </StackPanel>
                             <TextBlock x:Name="ConfigSubtitle" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5" TextWrapping="Wrap" LineHeight="19" MaxWidth="700" HorizontalAlignment="Left" Margin="0,7,0,0"/>
 
                             <Border Style="{StaticResource CardBorder}" Padding="22,20" Margin="0,20,0,0">
@@ -800,7 +824,10 @@
                         </StackPanel>
 
                         <StackPanel x:Name="AboutPage" Visibility="Collapsed">
-                            <TextBlock x:Name="AboutTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="25" FontWeight="SemiBold"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="4" Height="23" CornerRadius="2" Background="{DynamicResource AccentGradientBrush}" Margin="0,0,11,0"/>
+                                <TextBlock x:Name="AboutTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="26" FontWeight="SemiBold"/>
+                            </StackPanel>
                             <TextBlock x:Name="AboutSubtitle" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5" TextWrapping="Wrap" LineHeight="19" MaxWidth="700" HorizontalAlignment="Left" Margin="0,7,0,0"/>
 
                             <Border Style="{StaticResource CardBorder}" Padding="22,20" Margin="0,20,0,0">
@@ -809,7 +836,9 @@
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Image Source="/Assets/app.png" Width="66" Height="66" VerticalAlignment="Top" Margin="0,0,17,0"/>
+                                    <Grid Width="66" Height="66" VerticalAlignment="Top" Margin="0,0,14,0">
+                                        <controls:BrandIcon Width="66" Height="66" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Grid>
                                     <StackPanel Grid.Column="1">
                                         <TextBlock Text="SpotifyRepeatLock" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="21" FontWeight="SemiBold"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
@@ -839,7 +868,7 @@
                                 <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,0,6,0">
                                     <StackPanel>
                                         <StackPanel Orientation="Horizontal">
-                                            <Border Width="32" Height="32" CornerRadius="9" Background="{DynamicResource InfoSoftBrush}" Margin="0,0,11,0">
+                                            <Border Width="32" Height="32" CornerRadius="{DynamicResource RadiusSmall}" Background="{DynamicResource InfoSoftBrush}" Margin="0,0,11,0">
                                                 <TextBlock Text="&#xE72E;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="{DynamicResource InfoBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             </Border>
                                             <TextBlock x:Name="AboutNetworkTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
@@ -850,7 +879,7 @@
                                 <Border Grid.Column="1" Style="{StaticResource CardBorder}" Padding="18,16" Margin="6,0,0,0">
                                     <StackPanel>
                                         <StackPanel Orientation="Horizontal">
-                                            <Border Width="32" Height="32" CornerRadius="9" Background="{DynamicResource AccentSoftBrush}" Margin="0,0,11,0">
+                                            <Border Width="32" Height="32" CornerRadius="{DynamicResource RadiusSmall}" Background="{DynamicResource AccentSoftBrush}" Margin="0,0,11,0">
                                                 <TextBlock Text="&#xE7B8;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="{DynamicResource AccentTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             </Border>
                                             <TextBlock x:Name="AboutEditionCardTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
@@ -870,7 +899,10 @@
                         </StackPanel>
 
                         <StackPanel x:Name="ThemePage" Visibility="Collapsed">
-                            <TextBlock x:Name="ThemeTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="25" FontWeight="SemiBold"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="4" Height="23" CornerRadius="2" Background="{DynamicResource AccentGradientBrush}" Margin="0,0,11,0"/>
+                                <TextBlock x:Name="ThemeTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="26" FontWeight="SemiBold"/>
+                            </StackPanel>
                             <TextBlock x:Name="ThemeSubtitle" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5" TextWrapping="Wrap" LineHeight="19" MaxWidth="700" HorizontalAlignment="Left" Margin="0,7,0,0"/>
 
                             <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,20,0,0">
@@ -879,36 +911,70 @@
                                     <TextBlock x:Name="ThemeModeDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
                                     <UniformGrid Columns="3" Margin="0,14,0,0">
                                         <RadioButton x:Name="ThemeDark" GroupName="ThemeMode" Style="{StaticResource ThemeModeCard}" Tag="dark" Checked="ThemeMode_Checked" Margin="0,0,8,0">
-                                            <StackPanel Orientation="Horizontal">
-                                                <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource InfoSoftBrush}" VerticalAlignment="Center" Margin="0,0,11,0">
-                                                    <TextBlock Text="&#xE708;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{DynamicResource InfoBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <StackPanel>
+                                                <Border Height="44" CornerRadius="9" Background="#0B1016" BorderBrush="#28333F" BorderThickness="1" ClipToBounds="True">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="18"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <Border Background="#131A22" CornerRadius="8,0,0,8"/>
+                                                        <StackPanel Grid.Column="1" Margin="8,7,8,0">
+                                                            <Border Height="4" Width="26" CornerRadius="2" HorizontalAlignment="Left" Background="{DynamicResource AccentBrush}"/>
+                                                            <Border Height="3" Width="46" CornerRadius="1.5" HorizontalAlignment="Left" Margin="0,5,0,0" Background="#3A4654"/>
+                                                            <Border Height="3" Width="32" CornerRadius="1.5" HorizontalAlignment="Left" Margin="0,4,0,0" Background="#2A3440"/>
+                                                        </StackPanel>
+                                                    </Grid>
                                                 </Border>
-                                                <StackPanel VerticalAlignment="Center">
-                                                    <TextBlock x:Name="ThemeDarkTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold"/>
-                                                    <TextBlock x:Name="ThemeDarkDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10.5" TextWrapping="Wrap" LineHeight="14" Margin="0,3,0,0"/>
-                                                </StackPanel>
+                                                <TextBlock x:Name="ThemeDarkTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" Margin="0,9,0,0"/>
+                                                <TextBlock x:Name="ThemeDarkDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10.5" TextWrapping="Wrap" LineHeight="14" Margin="0,3,0,0"/>
                                             </StackPanel>
                                         </RadioButton>
                                         <RadioButton x:Name="ThemeLight" GroupName="ThemeMode" Style="{StaticResource ThemeModeCard}" Tag="light" Checked="ThemeMode_Checked" Margin="0,0,8,0">
-                                            <StackPanel Orientation="Horizontal">
-                                                <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource InfoSoftBrush}" VerticalAlignment="Center" Margin="0,0,11,0">
-                                                    <TextBlock Text="&#xE706;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{DynamicResource InfoBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <StackPanel>
+                                                <Border Height="44" CornerRadius="9" Background="#F8FAFC" BorderBrush="#DCE4EC" BorderThickness="1" ClipToBounds="True">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="18"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <Border Background="#EDF2F7" CornerRadius="8,0,0,8"/>
+                                                        <StackPanel Grid.Column="1" Margin="8,7,8,0">
+                                                            <Border Height="4" Width="26" CornerRadius="2" HorizontalAlignment="Left" Background="{DynamicResource AccentBrush}"/>
+                                                            <Border Height="3" Width="46" CornerRadius="1.5" HorizontalAlignment="Left" Margin="0,5,0,0" Background="#C7D2DE"/>
+                                                            <Border Height="3" Width="32" CornerRadius="1.5" HorizontalAlignment="Left" Margin="0,4,0,0" Background="#DCE4EC"/>
+                                                        </StackPanel>
+                                                    </Grid>
                                                 </Border>
-                                                <StackPanel VerticalAlignment="Center">
-                                                    <TextBlock x:Name="ThemeLightTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold"/>
-                                                    <TextBlock x:Name="ThemeLightDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10.5" TextWrapping="Wrap" LineHeight="14" Margin="0,3,0,0"/>
-                                                </StackPanel>
+                                                <TextBlock x:Name="ThemeLightTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" Margin="0,9,0,0"/>
+                                                <TextBlock x:Name="ThemeLightDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10.5" TextWrapping="Wrap" LineHeight="14" Margin="0,3,0,0"/>
                                             </StackPanel>
                                         </RadioButton>
                                         <RadioButton x:Name="ThemeSystem" GroupName="ThemeMode" Style="{StaticResource ThemeModeCard}" Tag="system" Checked="ThemeMode_Checked">
-                                            <StackPanel Orientation="Horizontal">
-                                                <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource InfoSoftBrush}" VerticalAlignment="Center" Margin="0,0,11,0">
-                                                    <TextBlock Text="&#xE7F4;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{DynamicResource InfoBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <StackPanel>
+                                                <Border Height="44" CornerRadius="9" BorderBrush="{DynamicResource SegmentBorder}" BorderThickness="1" ClipToBounds="True">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <Border Background="#0B1016"/>
+                                                        <Border Grid.Column="1" Background="#F8FAFC"/>
+                                                        <Border Grid.Column="0" Width="1" HorizontalAlignment="Right" Background="#33FFFFFF"/>
+                                                        <StackPanel Grid.Column="0" Margin="8,7,0,0">
+                                                            <Border Height="4" Width="22" CornerRadius="2" HorizontalAlignment="Left" Background="{DynamicResource AccentBrush}"/>
+                                                            <Border Height="3" Width="38" CornerRadius="1.5" HorizontalAlignment="Left" Margin="0,5,0,0" Background="#3A4654"/>
+                                                            <Border Height="3" Width="26" CornerRadius="1.5" HorizontalAlignment="Left" Margin="0,4,0,0" Background="#2A3440"/>
+                                                        </StackPanel>
+                                                        <StackPanel Grid.Column="1" Margin="8,7,8,0">
+                                                            <Border Height="4" Width="22" CornerRadius="2" HorizontalAlignment="Left" Background="{DynamicResource AccentBrush}"/>
+                                                            <Border Height="3" Width="38" CornerRadius="1.5" HorizontalAlignment="Left" Margin="0,5,0,0" Background="#C7D2DE"/>
+                                                            <Border Height="3" Width="26" CornerRadius="1.5" HorizontalAlignment="Left" Margin="0,4,0,0" Background="#DCE4EC"/>
+                                                        </StackPanel>
+                                                    </Grid>
                                                 </Border>
-                                                <StackPanel VerticalAlignment="Center">
-                                                    <TextBlock x:Name="ThemeSystemTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold"/>
-                                                    <TextBlock x:Name="ThemeSystemDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10.5" TextWrapping="Wrap" LineHeight="14" Margin="0,3,0,0"/>
-                                                </StackPanel>
+                                                <TextBlock x:Name="ThemeSystemTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" Margin="0,9,0,0"/>
+                                                <TextBlock x:Name="ThemeSystemDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10.5" TextWrapping="Wrap" LineHeight="14" Margin="0,3,0,0"/>
                                             </StackPanel>
                                         </RadioButton>
                                     </UniformGrid>
@@ -917,26 +983,409 @@
 
                             <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,12,0,0">
                                 <StackPanel>
-                                    <TextBlock x:Name="ThemePresetTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
-                                    <TextBlock x:Name="ThemePresetDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
-                                    <WrapPanel x:Name="ThemePresetPanel" Margin="0,14,0,-10"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border x:Name="ThemeCustomSwatch" Width="36" Height="36" CornerRadius="{DynamicResource RadiusMedium}" BorderBrush="#40FFFFFF" BorderThickness="1" Background="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,12,0">
+                                            <Border x:Name="ThemeCustomHighlight" CornerRadius="{DynamicResource RadiusSmall}" IsHitTestVisible="False" Margin="1">
+                                                <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                        <GradientStop Color="#55FFFFFF" Offset="0"/>
+                                                        <GradientStop Color="#00FFFFFF" Offset="0.55"/>
+                                                        <GradientStop Color="#26000000" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Border.Background>
+                                            </Border>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock x:Name="ThemeCustomTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
+                                            <TextBlock x:Name="ThemeCustomDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                            <TextBlock x:Name="CustomThemeToggleState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <ToggleButton x:Name="CustomThemeToggle" Style="{StaticResource SwitchToggle}" Checked="CustomThemeToggle_Changed" Unchecked="CustomThemeToggle_Changed"/>
+                                        </StackPanel>
+                                        <Button x:Name="CustomThemeExpandButton" Grid.Column="3" Style="{StaticResource SubmenuHeaderButton}" Width="36" Height="34" Padding="0" Margin="8,0,0,0" Click="CustomThemeExpandButton_Click">
+                                            <TextBlock x:Name="CustomThemeChevron" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                                <TextBlock.RenderTransform>
+                                                    <RotateTransform x:Name="CustomThemeChevronRotate" Angle="-90"/>
+                                                </TextBlock.RenderTransform>
+                                            </TextBlock>
+                                        </Button>
+                                    </Grid>
+
+                                    <StackPanel x:Name="CustomThemeBody" Visibility="Collapsed" Margin="0,14,0,0">
+                                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,0,0,12"/>
+                                        <TextBlock x:Name="ThemeCustomStatus" Foreground="{DynamicResource AccentTextBrush}" FontSize="11.5" FontWeight="Medium" TextWrapping="Wrap" Margin="0,0,0,0"/>
+
+                                        <Border Background="{DynamicResource InsetBrush}" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusLarge}" Padding="12,10" Margin="0,12,0,0">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Border x:Name="ThemePickPreviewSwatch" Width="44" Height="44" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource AccentBrush}" BorderBrush="#40FFFFFF" BorderThickness="1">
+                                                    <Border CornerRadius="{DynamicResource RadiusSmall}" IsHitTestVisible="False">
+                                                        <Border.Background>
+                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                <GradientStop Color="#48FFFFFF" Offset="0"/>
+                                                                <GradientStop Color="#00FFFFFF" Offset="0.5"/>
+                                                                <GradientStop Color="#26000000" Offset="1"/>
+                                                            </LinearGradientBrush>
+                                                        </Border.Background>
+                                                    </Border>
+                                                </Border>
+                                                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock x:Name="ThemePickPreviewLabel" Foreground="{DynamicResource TextMutedBrush}" FontSize="10.5" FontWeight="Medium"/>
+                                                    <TextBlock x:Name="ThemePickPreviewHex" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="17" FontWeight="SemiBold" FontFamily="Consolas, Microsoft YaHei UI" Margin="0,2,0,0"/>
+                                                    <TextBlock x:Name="ThemePickPreviewName" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,1,0,0"/>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+
+                                        <Grid Margin="0,16,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,18,0">
+                                                <TextBlock x:Name="ThemePickPickerTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold"/>
+                                                <TextBlock x:Name="ThemePickPickerDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                                <RadioButton x:Name="ThemePickModeWheel" GroupName="ThemePickPickerMode" Style="{StaticResource LangSegment}" Tag="wheel" Checked="ThemeColorPickerMode_Checked" Margin="0,0,6,0"/>
+                                                <RadioButton x:Name="ThemePickModeClassic" GroupName="ThemePickPickerMode" Style="{StaticResource LangSegment}" Tag="classic" Checked="ThemeColorPickerMode_Checked"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <Grid x:Name="ThemePickWheelPanel" Margin="0,14,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <controls:ColorWheel x:Name="ThemeWheel" Margin="2,2,26,2" VerticalAlignment="Center"/>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock x:Name="ThemeBrightnessLabel" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="ThemeBrightnessValue" Grid.Column="1" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" FontWeight="SemiBold" FontFamily="Consolas, Microsoft YaHei UI" VerticalAlignment="Center"/>
+                                                </Grid>
+                                                <Slider x:Name="ThemeBrightnessSlider" Style="{StaticResource ModernSlider}" Minimum="0" Maximum="100" Value="100" SmallChange="1" LargeChange="10" Margin="0,7,0,0" ValueChanged="ThemeBrightnessSlider_ValueChanged"/>
+                                                <TextBlock x:Name="ThemeWheelHint" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <Grid x:Name="ThemePickClassicPanel" Visibility="Collapsed" Margin="0,14,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <controls:ColorSpectrum x:Name="ThemeSpectrum" VerticalAlignment="Top" ColorChanged="ThemeSpectrum_ColorChanged"/>
+                                            <StackPanel Grid.Column="1" Margin="20,0,0,0" VerticalAlignment="Top">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <StackPanel>
+                                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                                                            <TextBlock x:Name="ThemePickHueLabel" Width="40" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                            <TextBox x:Name="ThemePickHueBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ThemeClassicHsvBox_TextChanged" LostFocus="ThemeClassicBox_LostFocus" KeyDown="ThemeClassicBox_KeyDown"/>
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                                                            <TextBlock x:Name="ThemePickSatLabel" Width="40" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                            <TextBox x:Name="ThemePickSatBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ThemeClassicHsvBox_TextChanged" LostFocus="ThemeClassicBox_LostFocus" KeyDown="ThemeClassicBox_KeyDown"/>
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock x:Name="ThemePickValLabel" Width="40" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                            <TextBox x:Name="ThemePickValBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ThemeClassicHsvBox_TextChanged" LostFocus="ThemeClassicBox_LostFocus" KeyDown="ThemeClassicBox_KeyDown"/>
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                    <StackPanel Margin="12,0,0,0">
+                                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                                                            <TextBlock x:Name="ThemePickRedLabel" Width="22" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                            <TextBox x:Name="ThemePickRedBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ThemeClassicRgbBox_TextChanged" LostFocus="ThemeClassicBox_LostFocus" KeyDown="ThemeClassicBox_KeyDown"/>
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                                                            <TextBlock x:Name="ThemePickGreenLabel" Width="22" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                            <TextBox x:Name="ThemePickGreenBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ThemeClassicRgbBox_TextChanged" LostFocus="ThemeClassicBox_LostFocus" KeyDown="ThemeClassicBox_KeyDown"/>
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock x:Name="ThemePickBlueLabel" Width="22" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                            <TextBox x:Name="ThemePickBlueBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ThemeClassicRgbBox_TextChanged" LostFocus="ThemeClassicBox_LostFocus" KeyDown="ThemeClassicBox_KeyDown"/>
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                                    <Button x:Name="ThemePickClassicApply" Style="{StaticResource PrimaryButton}" Height="34" Padding="14,0" Click="ThemeClassicApplyButton_Click"/>
+                                                    <Button x:Name="ThemePickClassicAdd" Style="{StaticResource SecondaryButton}" Height="34" Padding="14,0" Margin="8,0,0,0" Click="ThemeClassicAddButton_Click"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                                            <TextBox x:Name="ThemeHexBox" Style="{StaticResource InputTextBox}" Width="150" Height="38" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="7" KeyDown="ThemeHexBox_KeyDown" TextChanged="ThemeHexBox_TextChanged"/>
+                                            <Button x:Name="ThemeApplyButton" Style="{StaticResource PrimaryButton}" Height="38" Padding="18,0" Margin="10,0,0,0" Click="ThemeApplyButton_Click"/>
+                                            <Button x:Name="ThemeSaveButton" Style="{StaticResource SecondaryButton}" Height="38" Padding="16,0" Margin="8,0,0,0" Click="ThemeSaveButton_Click"/>
+                                            <Button x:Name="ThemeResetButton" Style="{StaticResource SecondaryButton}" Height="38" Padding="16,0" Margin="8,0,0,0" Click="ThemeResetButton_Click"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="ThemeColorStatusText" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" Margin="0,10,0,0" Visibility="Collapsed"/>
+
+                                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,16,0,14"/>
+                                        <TextBlock x:Name="ThemePresetTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13.5" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="ThemePresetDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                                        <WrapPanel x:Name="ThemePresetPanel" Margin="0,12,0,-10"/>
+
+                                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,16,0,14"/>
+                                        <TextBlock x:Name="ThemePaletteTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13.5" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="ThemePaletteDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                                        <WrapPanel x:Name="ThemeColorSwatchPanel" Margin="0,12,0,-10"/>
+
+                                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,16,0,14"/>
+                                        <TextBlock x:Name="ThemeCustomSavedTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13.5" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="ThemeCustomSavedDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                                        <TextBlock x:Name="ThemeCustomSavedEmpty" Foreground="{DynamicResource TextMutedBrush}" FontSize="11.5" TextWrapping="Wrap" Margin="0,10,0,2" Visibility="Collapsed"/>
+                                        <WrapPanel x:Name="ThemeCustomSavedPanel" Margin="0,12,0,-10"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,12,0,0">
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="56" Height="56" Background="{DynamicResource InsetBrush}" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusLarge}" VerticalAlignment="Center" Margin="0,0,12,0">
+                                            <controls:BrandIcon x:Name="AppIconPreview" Width="42" Height="42" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock x:Name="AppIconTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
+                                            <TextBlock x:Name="AppIconDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                            <TextBlock x:Name="AppIconToggleState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <ToggleButton x:Name="AppIconCustomToggle" Style="{StaticResource SwitchToggle}" Checked="AppIconCustomToggle_Changed" Unchecked="AppIconCustomToggle_Changed"/>
+                                        </StackPanel>
+                                        <Button x:Name="AppIconExpandButton" Grid.Column="3" Style="{StaticResource SubmenuHeaderButton}" Width="36" Height="34" Padding="0" Margin="8,0,0,0" Click="AppIconExpandButton_Click">
+                                            <TextBlock x:Name="AppIconChevron" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                                <TextBlock.RenderTransform>
+                                                    <RotateTransform x:Name="AppIconChevronRotate" Angle="-90"/>
+                                                </TextBlock.RenderTransform>
+                                            </TextBlock>
+                                        </Button>
+                                    </Grid>
+
+                                    <StackPanel x:Name="AppIconBody" Visibility="Collapsed" Margin="0,14,0,0">
+                                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,0,0,12"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <RadioButton x:Name="AppIconModeTheme" GroupName="AppIconMode" Style="{StaticResource LangSegment}" Tag="theme" Checked="AppIconMode_Checked" Margin="0,0,6,0"/>
+                                            <RadioButton x:Name="AppIconModeAccent" GroupName="AppIconMode" Style="{StaticResource LangSegment}" Tag="accent" Checked="AppIconMode_Checked" Margin="0,0,6,0"/>
+                                            <RadioButton x:Name="AppIconModeBrand" GroupName="AppIconMode" Style="{StaticResource LangSegment}" Tag="brand" Checked="AppIconMode_Checked" Margin="0,0,6,0"/>
+                                            <RadioButton x:Name="AppIconModeCustom" GroupName="AppIconMode" Style="{StaticResource LangSegment}" Tag="custom" Checked="AppIconMode_Checked"/>
+                                        </StackPanel>
+                                        <Grid x:Name="AppIconCustomColorPanel" Visibility="Collapsed" Margin="0,14,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <controls:ColorWheel x:Name="IconWheel" Width="176" Height="176" VerticalAlignment="Top" ColorChanged="IconWheel_ColorChanged"/>
+                                            <StackPanel Grid.Column="1" Margin="20,0,0,0" VerticalAlignment="Center">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock x:Name="IconBrightnessLabel" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="IconBrightnessValue" Grid.Column="1" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" FontWeight="SemiBold" FontFamily="Consolas, Microsoft YaHei UI" VerticalAlignment="Center"/>
+                                                </Grid>
+                                                <Slider x:Name="IconBrightnessSlider" Style="{StaticResource ModernSlider}" Minimum="0" Maximum="100" Value="100" SmallChange="1" LargeChange="10" Margin="0,7,0,0" ValueChanged="IconBrightnessSlider_ValueChanged"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                                    <Border x:Name="IconCustomSwatch" Width="38" Height="38" CornerRadius="{DynamicResource RadiusSmall}" Background="{DynamicResource AccentBrush}" BorderBrush="#40FFFFFF" BorderThickness="1"/>
+                                                    <TextBox x:Name="IconHexBox" Style="{StaticResource InputTextBox}" Width="130" Height="38" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="7" Margin="10,0,0,0" KeyDown="IconHexBox_KeyDown" TextChanged="IconHexBox_TextChanged"/>
+                                                    <Button x:Name="IconColorApplyButton" Style="{StaticResource PrimaryButton}" Height="38" Padding="16,0" Margin="8,0,0,0" Click="IconColorApplyButton_Click"/>
+                                                </StackPanel>
+                                                <TextBlock x:Name="IconColorStatusText" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,12,0,0">
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                                            <TextBlock x:Name="ThemeCornerTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
+                                            <TextBlock x:Name="ThemeCornerDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock x:Name="WindowCornerToggleState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <ToggleButton x:Name="WindowCornerToggle" Style="{StaticResource SwitchToggle}" Checked="WindowCornerToggle_Changed" Unchecked="WindowCornerToggle_Changed"/>
+                                        </StackPanel>
+                                        <Button x:Name="CornerExpandButton" Grid.Column="2" Style="{StaticResource SubmenuHeaderButton}" Width="36" Height="34" Padding="0" Margin="8,0,0,0" Click="CornerExpandButton_Click">
+                                            <TextBlock x:Name="CornerChevron" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                                <TextBlock.RenderTransform>
+                                                    <RotateTransform x:Name="CornerChevronRotate" Angle="-90"/>
+                                                </TextBlock.RenderTransform>
+                                            </TextBlock>
+                                        </Button>
+                                    </Grid>
+
+                                    <StackPanel x:Name="CornerBody" Visibility="Collapsed" Margin="0,14,0,0">
+                                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,0,0,12"/>
+                                        <Grid x:Name="WindowCornerSliderRow" Margin="0,0,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock x:Name="ThemeCornerSharp" Foreground="{DynamicResource TextMutedBrush}" FontSize="11.5" VerticalAlignment="Center"/>
+                                            <Slider x:Name="ThemeCornerSlider" Grid.Column="1" Style="{StaticResource ModernSlider}" Minimum="4" Maximum="28" Value="16" SmallChange="1" LargeChange="4" TickFrequency="1" IsSnapToTickEnabled="True" Margin="12,0" ValueChanged="ThemeCornerSlider_ValueChanged"/>
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock x:Name="ThemeCornerRound" Foreground="{DynamicResource TextMutedBrush}" FontSize="11.5" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="ThemeCornerValue" Width="46" TextAlignment="Right" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" FontWeight="SemiBold" FontFamily="Consolas, Microsoft YaHei UI" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <Border x:Name="CardCornerSection" Background="{DynamicResource InsetBrush}" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusLarge}" Padding="12,10" Margin="0,14,0,0" Visibility="Collapsed">
+                                            <StackPanel>
+                                                <Button x:Name="CardCornerExpandButton" Style="{StaticResource SubmenuHeaderButton}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Click="CardCornerExpandButton_Click">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <Border Width="24" Height="24" CornerRadius="{DynamicResource RadiusSmall}" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Center">
+                                                            <TextBlock Text="&#xE7C4;" FontFamily="Segoe MDL2 Assets" FontSize="11" Foreground="{DynamicResource AccentTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Border>
+                                                        <TextBlock x:Name="CardCornerMenuTitle" Grid.Column="1" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center" Margin="9,0,0,0"/>
+                                                        <TextBlock x:Name="CardCornerChevron" Grid.Column="2" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                                            <TextBlock.RenderTransform>
+                                                                <RotateTransform x:Name="CardCornerChevronRotate" Angle="-90"/>
+                                                            </TextBlock.RenderTransform>
+                                                        </TextBlock>
+                                                    </Grid>
+                                                </Button>
+                                                <StackPanel x:Name="CardCornerBody" Visibility="Collapsed" Margin="0,10,0,0">
+                                                    <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,0,0,10"/>
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <StackPanel Margin="0,0,14,0">
+                                                            <TextBlock x:Name="CardCornerToggleTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12.5" FontWeight="SemiBold"/>
+                                                            <TextBlock x:Name="CardCornerToggleDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" LineHeight="16" Margin="0,3,0,0"/>
+                                                        </StackPanel>
+                                                        <ToggleButton x:Name="CardCornerToggle" Grid.Column="1" Style="{StaticResource SwitchToggle}" Checked="CardCornerToggle_Changed" Unchecked="CardCornerToggle_Changed" VerticalAlignment="Center"/>
+                                                    </Grid>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border Background="{DynamicResource InsetBrush}" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusLarge}" Padding="20,16" Margin="0,14,0,0">
+                                            <Border Background="{DynamicResource BgBrush}" BorderBrush="{DynamicResource AccentBorderBrush}" BorderThickness="1.5" CornerRadius="{DynamicResource RadiusWindow}" Padding="12,10" MinHeight="116">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="86"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSmall}" Padding="9,9">
+                                                        <StackPanel>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <Border Width="16" Height="16" CornerRadius="{DynamicResource RadiusSmall}" Background="{DynamicResource AccentGradientBrush}"/>
+                                                                <Border Width="34" Height="6" CornerRadius="3" Background="{DynamicResource TextMutedBrush}" Opacity="0.55" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                                            </StackPanel>
+                                                            <Border Height="5" Width="50" CornerRadius="2.5" Background="{DynamicResource BorderSubtleBrush}" Margin="0,12,0,0"/>
+                                                            <Border Height="5" Width="38" CornerRadius="2.5" Background="{DynamicResource BorderSubtleBrush}" Margin="0,7,0,0"/>
+                                                            <Border Height="5" Width="44" CornerRadius="2.5" Background="{DynamicResource BorderSubtleBrush}" Margin="0,7,0,0"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                    <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                                            <TextBlock x:Name="ThemeCornerPreviewText" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                        </StackPanel>
+                                                        <TextBlock x:Name="ThemeCornerPreviewHint" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" LineHeight="16" Margin="0,6,0,0"/>
+                                                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                                            <Border Background="{DynamicResource AccentGradientBrush}" CornerRadius="{DynamicResource RadiusSmall}" Height="28" Padding="13,0">
+                                                                <TextBlock x:Name="ThemeCornerPreviewButtonText" Foreground="{DynamicResource AccentForegroundBrush}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                            </Border>
+                                                            <Border Width="44" Height="28" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSmall}" Margin="8,0,0,0"/>
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
+                                        </Border>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,12,0,0">
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                                            <TextBlock x:Name="UiScaleTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
+                                            <TextBlock x:Name="UiScaleDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock x:Name="UiScaleToggleState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <ToggleButton x:Name="UiScaleToggle" Style="{StaticResource SwitchToggle}" Checked="UiScaleToggle_Changed" Unchecked="UiScaleToggle_Changed"/>
+                                        </StackPanel>
+                                        <Button x:Name="UiScaleExpandButton" Grid.Column="2" Style="{StaticResource SubmenuHeaderButton}" Width="36" Height="34" Padding="0" Margin="8,0,0,0" Click="UiScaleExpandButton_Click">
+                                            <TextBlock x:Name="UiScaleChevron" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                                <TextBlock.RenderTransform>
+                                                    <RotateTransform x:Name="UiScaleChevronRotate" Angle="-90"/>
+                                                </TextBlock.RenderTransform>
+                                            </TextBlock>
+                                        </Button>
+                                    </Grid>
+
+                                    <StackPanel x:Name="UiScaleBody" Visibility="Collapsed" Margin="0,14,0,0">
+                                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,0,0,12"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <RadioButton x:Name="UiScale50" GroupName="UiScale" Style="{StaticResource LangSegment}" Tag="0.5" Checked="UiScaleOption_Checked" Margin="0,0,8,0"/>
+                                            <RadioButton x:Name="UiScale75" GroupName="UiScale" Style="{StaticResource LangSegment}" Tag="0.75" Checked="UiScaleOption_Checked" Margin="0,0,8,0"/>
+                                            <RadioButton x:Name="UiScale85" GroupName="UiScale" Style="{StaticResource LangSegment}" Tag="0.85" Checked="UiScaleOption_Checked" Margin="0,0,8,0"/>
+                                            <RadioButton x:Name="UiScale100" GroupName="UiScale" Style="{StaticResource LangSegment}" Tag="1.0" Checked="UiScaleOption_Checked" Margin="0,0,8,0"/>
+                                            <RadioButton x:Name="UiScale125" GroupName="UiScale" Style="{StaticResource LangSegment}" Tag="1.25" Checked="UiScaleOption_Checked"/>
+                                        </StackPanel>
+                                    </StackPanel>
                                 </StackPanel>
                             </Border>
 
                             <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,12,0,0">
                                 <StackPanel>
                                     <TextBlock x:Name="ThemePreviewTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
-                                    <Border Background="{DynamicResource InsetBrush}" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,12,0,0">
+                                    <Border Background="{DynamicResource InsetBrush}" BorderBrush="{DynamicResource InsetBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusLarge}" Padding="14,12" Margin="0,12,0,0">
                                         <StackPanel>
                                             <TextBlock x:Name="ThemePreviewDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17"/>
                                             <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                                                <Border Background="{DynamicResource AccentBrush}" CornerRadius="9" Height="34" Padding="16,0">
+                                                <Border Background="{DynamicResource AccentBrush}" CornerRadius="{DynamicResource RadiusSmall}" Height="34" Padding="16,0">
                                                     <TextBlock x:Name="ThemePreviewButtonText" Foreground="{DynamicResource AccentForegroundBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                                 </Border>
-                                                <Border Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource AccentBorderBrush}" BorderThickness="1" CornerRadius="9" Height="34" Padding="12,0" Margin="8,0,0,0">
+                                                <Border Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource AccentBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSmall}" Height="34" Padding="12,0" Margin="8,0,0,0">
                                                     <TextBlock x:Name="ThemePreviewTagText" Foreground="{DynamicResource AccentTextBrush}" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                                 </Border>
-                                                <Border Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="9" Height="34" Padding="12,0" Margin="8,0,0,0">
+                                                <Border Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSmall}" Height="34" Padding="12,0" Margin="8,0,0,0">
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                         <Ellipse Width="8" Height="8" Fill="{DynamicResource AccentBrush}" Margin="0,0,7,0" VerticalAlignment="Center"/>
                                                         <TextBlock x:Name="ThemePreviewMode" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" VerticalAlignment="Center"/>
@@ -950,7 +1399,10 @@
                         </StackPanel>
 
                         <StackPanel x:Name="ColorPage" Visibility="Collapsed">
-                            <TextBlock x:Name="ColorTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="25" FontWeight="SemiBold"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="4" Height="23" CornerRadius="2" Background="{DynamicResource AccentGradientBrush}" Margin="0,0,11,0"/>
+                                <TextBlock x:Name="ColorTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="26" FontWeight="SemiBold"/>
+                            </StackPanel>
                             <TextBlock x:Name="ColorSubtitle" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5" TextWrapping="Wrap" LineHeight="19" MaxWidth="700" HorizontalAlignment="Left" Margin="0,7,0,0"/>
 
                             <Border Style="{StaticResource CardBorder}" Padding="22,20" Margin="0,20,0,0">
@@ -959,7 +1411,20 @@
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Border x:Name="ColorPreviewSwatch" Width="64" Height="64" CornerRadius="18" Background="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,18,0"/>
+                                    <Grid Width="70" Height="70" VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <Ellipse Width="82" Height="82" Fill="{DynamicResource AccentGlowSoftBrush}"/>
+                                        <Border x:Name="ColorPreviewSwatch" Width="66" Height="66" CornerRadius="{DynamicResource RadiusLarge}" Background="{DynamicResource AccentBrush}" BorderBrush="#40FFFFFF" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <Border CornerRadius="{DynamicResource RadiusMedium}" IsHitTestVisible="False">
+                                                <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                        <GradientStop Color="#48FFFFFF" Offset="0"/>
+                                                        <GradientStop Color="#00FFFFFF" Offset="0.5"/>
+                                                        <GradientStop Color="#26000000" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Border.Background>
+                                            </Border>
+                                        </Border>
+                                    </Grid>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock x:Name="ColorPreviewLabel" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" FontWeight="Medium"/>
                                         <TextBlock x:Name="ColorPreviewHex" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="22" FontWeight="SemiBold" FontFamily="Consolas, Microsoft YaHei UI" Margin="0,3,0,0"/>
@@ -968,181 +1433,209 @@
                                 </Grid>
                             </Border>
 
-                            <Border Style="{StaticResource CardBorder}" Padding="20,18" Margin="0,12,0,0">
+                            <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,12,0,0">
                                 <StackPanel>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
-                                        <StackPanel Margin="0,0,18,0">
+                                        <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
                                             <TextBlock x:Name="ColorWheelTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
                                             <TextBlock x:Name="ColorWheelDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
                                         </StackPanel>
-                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
-                                            <RadioButton x:Name="ColorModeWheel" GroupName="ColorPickerMode" Style="{StaticResource LangSegment}" Tag="wheel" Checked="ColorPickerMode_Checked" Margin="0,0,6,0"/>
-                                            <RadioButton x:Name="ColorModeClassic" GroupName="ColorPickerMode" Style="{StaticResource LangSegment}" Tag="classic" Checked="ColorPickerMode_Checked"/>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock x:Name="AccentCustomToggleState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <ToggleButton x:Name="AccentCustomToggle" Style="{StaticResource SwitchToggle}" Checked="AccentCustomToggle_Changed" Unchecked="AccentCustomToggle_Changed"/>
                                         </StackPanel>
+                                        <Button x:Name="AccentExpandButton" Grid.Column="2" Style="{StaticResource SubmenuHeaderButton}" Width="36" Height="34" Padding="0" Margin="8,0,0,0" Click="AccentExpandButton_Click">
+                                            <TextBlock x:Name="AccentChevron" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                                <TextBlock.RenderTransform>
+                                                    <RotateTransform x:Name="AccentChevronRotate" Angle="-90"/>
+                                                </TextBlock.RenderTransform>
+                                            </TextBlock>
+                                        </Button>
                                     </Grid>
 
-                                    <Grid x:Name="WheelPickerPanel" Margin="0,14,0,0">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <controls:ColorWheel x:Name="Wheel" Margin="2,2,26,2" VerticalAlignment="Center"/>
-                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock x:Name="ColorBrightnessLabel" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>
-                                                <TextBlock x:Name="ColorBrightnessValue" Grid.Column="1" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" FontWeight="SemiBold" FontFamily="Consolas, Microsoft YaHei UI" VerticalAlignment="Center"/>
-                                            </Grid>
-                                            <Slider x:Name="BrightnessSlider" Style="{StaticResource ModernSlider}" Minimum="0" Maximum="100" Value="100" SmallChange="1" LargeChange="10" Margin="0,7,0,0" ValueChanged="BrightnessSlider_ValueChanged"/>
-                                            <TextBlock x:Name="ColorWheelHint" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,10,0,0"/>
-                                        </StackPanel>
-                                    </Grid>
+                                    <StackPanel x:Name="AccentCustomBody" Visibility="Collapsed" Margin="0,14,0,0">
+                                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,0,0,12"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock x:Name="ColorPickerModeTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <RadioButton x:Name="ColorModeWheel" GroupName="ColorPickerMode" Style="{StaticResource LangSegment}" Tag="wheel" Checked="ColorPickerMode_Checked" Margin="0,0,6,0"/>
+                                                <RadioButton x:Name="ColorModeClassic" GroupName="ColorPickerMode" Style="{StaticResource LangSegment}" Tag="classic" Checked="ColorPickerMode_Checked"/>
+                                            </StackPanel>
+                                        </Grid>
 
-                                    <Grid x:Name="ClassicPickerPanel" Visibility="Collapsed" Margin="0,14,0,0">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <controls:ColorSpectrum x:Name="Spectrum" VerticalAlignment="Top" ColorChanged="Spectrum_ColorChanged"/>
-                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="20,0,0,0" VerticalAlignment="Top">
-                                            <StackPanel>
-                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
-                                                    <TextBlock x:Name="ClassicHueLabel" Width="40" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
-                                                    <TextBox x:Name="ClassicHueBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicHsvBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
+                                        <Grid x:Name="WheelPickerPanel" Margin="0,14,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <controls:ColorWheel x:Name="Wheel" Margin="2,2,26,2" VerticalAlignment="Center"/>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock x:Name="ColorBrightnessLabel" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="ColorBrightnessValue" Grid.Column="1" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" FontWeight="SemiBold" FontFamily="Consolas, Microsoft YaHei UI" VerticalAlignment="Center"/>
+                                                </Grid>
+                                                <Slider x:Name="BrightnessSlider" Style="{StaticResource ModernSlider}" Minimum="0" Maximum="100" Value="100" SmallChange="1" LargeChange="10" Margin="0,7,0,0" ValueChanged="BrightnessSlider_ValueChanged"/>
+                                                <TextBlock x:Name="ColorWheelHint" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <Grid x:Name="ClassicPickerPanel" Visibility="Collapsed" Margin="0,14,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <controls:ColorSpectrum x:Name="Spectrum" VerticalAlignment="Top" ColorChanged="Spectrum_ColorChanged"/>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="20,0,0,0" VerticalAlignment="Top">
+                                                <StackPanel>
+                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                                                        <TextBlock x:Name="ClassicHueLabel" Width="40" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                        <TextBox x:Name="ClassicHueBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicHsvBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
+                                                    </StackPanel>
+                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                                                        <TextBlock x:Name="ClassicSatLabel" Width="40" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                        <TextBox x:Name="ClassicSatBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicHsvBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
+                                                    </StackPanel>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock x:Name="ClassicValLabel" Width="40" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                        <TextBox x:Name="ClassicValBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicHsvBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
+                                                    </StackPanel>
                                                 </StackPanel>
-                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
-                                                    <TextBlock x:Name="ClassicSatLabel" Width="40" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
-                                                    <TextBox x:Name="ClassicSatBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicHsvBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
+                                                <StackPanel Margin="12,0,0,0">
+                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                                                        <TextBlock x:Name="ClassicRedLabel" Width="22" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                        <TextBox x:Name="ClassicRedBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicRgbBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
+                                                    </StackPanel>
+                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                                                        <TextBlock x:Name="ClassicGreenLabel" Width="22" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                        <TextBox x:Name="ClassicGreenBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicRgbBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
+                                                    </StackPanel>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock x:Name="ClassicBlueLabel" Width="22" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
+                                                        <TextBox x:Name="ClassicBlueBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicRgbBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
+                                                    </StackPanel>
                                                 </StackPanel>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" Margin="20,0,0,0" VerticalAlignment="Top">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock x:Name="ClassicValLabel" Width="40" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
-                                                    <TextBox x:Name="ClassicValBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicHsvBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
+                                                    <Border x:Name="ClassicPreviewSwatch" Width="56" Height="56" CornerRadius="{DynamicResource RadiusMedium}" BorderBrush="#40FFFFFF" BorderThickness="1" Background="{DynamicResource AccentBrush}">
+                                                        <Border CornerRadius="{DynamicResource RadiusSmall}" IsHitTestVisible="False">
+                                                            <Border.Background>
+                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                    <GradientStop Color="#48FFFFFF" Offset="0"/>
+                                                                    <GradientStop Color="#00FFFFFF" Offset="0.5"/>
+                                                                    <GradientStop Color="#26000000" Offset="1"/>
+                                                                </LinearGradientBrush>
+                                                            </Border.Background>
+                                                        </Border>
+                                                    </Border>
+                                                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                                        <TextBlock x:Name="ClassicPreviewCaption" Foreground="{DynamicResource TextMutedBrush}" FontSize="10.5" FontWeight="Medium"/>
+                                                        <TextBlock x:Name="ClassicPreviewHex" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="17" FontWeight="SemiBold" FontFamily="Consolas, Microsoft YaHei UI" Margin="0,2,0,0"/>
+                                                        <TextBlock x:Name="ClassicPreviewName" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,2,0,0"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                                    <Button x:Name="ClassicApplyButton" Style="{StaticResource PrimaryButton}" Height="34" Padding="14,0" Click="ClassicApplyButton_Click"/>
+                                                    <Button x:Name="ClassicAddButton" Style="{StaticResource SecondaryButton}" Height="34" Padding="14,0" Margin="8,0,0,0" Click="ClassicAddColor_Click"/>
                                                 </StackPanel>
                                             </StackPanel>
-                                            <StackPanel Margin="12,0,0,0">
-                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
-                                                    <TextBlock x:Name="ClassicRedLabel" Width="22" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
-                                                    <TextBox x:Name="ClassicRedBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicRgbBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
-                                                </StackPanel>
-                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
-                                                    <TextBlock x:Name="ClassicGreenLabel" Width="22" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
-                                                    <TextBox x:Name="ClassicGreenBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicRgbBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
-                                                </StackPanel>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <TextBlock x:Name="ClassicBlueLabel" Width="22" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium"/>
-                                                    <TextBox x:Name="ClassicBlueBox" Style="{StaticResource InputTextBox}" Width="56" Height="30" Padding="4,0" FontSize="12" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="3" TextAlignment="Center" TextChanged="ClassicRgbBox_TextChanged" LostFocus="ClassicBox_LostFocus" KeyDown="ClassicBox_KeyDown"/>
-                                                </StackPanel>
-                                            </StackPanel>
+                                        </Grid>
+
+                                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,16,0,14"/>
+                                        <TextBlock x:Name="ColorPaletteTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13.5" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="ColorPaletteDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                                        <WrapPanel x:Name="ColorSwatchPanel" Margin="0,12,0,-10"/>
+
+                                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,16,0,14"/>
+                                        <TextBlock x:Name="ColorSavedTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13.5" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="ColorSavedDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                                        <TextBlock x:Name="ColorSavedEmpty" Foreground="{DynamicResource TextMutedBrush}" FontSize="11.5" TextWrapping="Wrap" Margin="0,10,0,2" Visibility="Collapsed"/>
+                                        <WrapPanel x:Name="SavedColorsPanel" Margin="0,12,0,-10"/>
+
+                                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,16,0,14"/>
+                                        <TextBlock x:Name="ColorCustomTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13.5" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="ColorCustomDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                            <TextBox x:Name="ColorHexBox" Style="{StaticResource InputTextBox}" Width="150" Height="38" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="7" KeyDown="ColorHexBox_KeyDown" TextChanged="ColorHexBox_TextChanged"/>
+                                            <Button x:Name="ColorApplyButton" Style="{StaticResource PrimaryButton}" Height="38" Padding="18,0" Margin="10,0,0,0" Click="ColorApplyButton_Click"/>
+                                            <Button x:Name="ColorSaveButton" Style="{StaticResource SecondaryButton}" Height="38" Padding="16,0" Margin="8,0,0,0" Click="ColorSaveButton_Click"/>
+                                            <Button x:Name="ColorResetButton" Style="{StaticResource SecondaryButton}" Height="38" Padding="16,0" Margin="8,0,0,0" Click="ColorResetButton_Click"/>
                                         </StackPanel>
-                                        <StackPanel Grid.Column="2" Margin="20,0,0,0" VerticalAlignment="Top">
-                                            <StackPanel Orientation="Horizontal">
-                                                <Border x:Name="ClassicPreviewSwatch" Width="52" Height="52" CornerRadius="14" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" Background="{DynamicResource AccentBrush}"/>
-                                                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                                                    <TextBlock x:Name="ClassicPreviewCaption" Foreground="{DynamicResource TextMutedBrush}" FontSize="10.5" FontWeight="Medium"/>
-                                                    <TextBlock x:Name="ClassicPreviewHex" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="17" FontWeight="SemiBold" FontFamily="Consolas, Microsoft YaHei UI" Margin="0,2,0,0"/>
-                                                    <TextBlock x:Name="ClassicPreviewName" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,2,0,0"/>
-                                                </StackPanel>
-                                            </StackPanel>
-                                            <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
-                                                <Button x:Name="ClassicApplyButton" Style="{StaticResource PrimaryButton}" Height="34" Padding="14,0" Click="ClassicApplyButton_Click"/>
-                                                <Button x:Name="ClassicAddButton" Style="{StaticResource SecondaryButton}" Height="34" Padding="14,0" Margin="8,0,0,0" Click="ClassicAddColor_Click"/>
-                                            </StackPanel>
-                                        </StackPanel>
-                                    </Grid>
-                                </StackPanel>
-                            </Border>
-
-                            <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,12,0,0">
-                                <StackPanel>
-                                    <TextBlock x:Name="ColorPaletteTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
-                                    <TextBlock x:Name="ColorPaletteDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
-                                    <WrapPanel x:Name="ColorSwatchPanel" Margin="0,14,0,-10"/>
-                                </StackPanel>
-                            </Border>
-
-                            <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,12,0,0">
-                                <StackPanel>
-                                    <TextBlock x:Name="ColorSavedTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
-                                    <TextBlock x:Name="ColorSavedDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
-                                    <TextBlock x:Name="ColorSavedEmpty" Foreground="{DynamicResource TextMutedBrush}" FontSize="11.5" TextWrapping="Wrap" Margin="0,12,0,2" Visibility="Collapsed"/>
-                                    <WrapPanel x:Name="SavedColorsPanel" Margin="0,14,0,-10"/>
-                                </StackPanel>
-                            </Border>
-
-                            <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,12,0,0">
-                                <StackPanel>
-                                    <TextBlock x:Name="ColorCustomTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
-                                    <TextBlock x:Name="ColorCustomDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
-                                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
-                                        <TextBox x:Name="ColorHexBox" Style="{StaticResource InputTextBox}" Width="150" Height="38" FontFamily="Consolas, Microsoft YaHei UI" MaxLength="7" KeyDown="ColorHexBox_KeyDown" TextChanged="ColorHexBox_TextChanged"/>
-                                        <Button x:Name="ColorApplyButton" Style="{StaticResource PrimaryButton}" Height="38" Padding="18,0" Margin="10,0,0,0" Click="ColorApplyButton_Click"/>
-                                        <Button x:Name="ColorSaveButton" Style="{StaticResource SecondaryButton}" Height="38" Padding="16,0" Margin="8,0,0,0" Click="ColorSaveButton_Click"/>
-                                        <Button x:Name="ColorResetButton" Style="{StaticResource SecondaryButton}" Height="38" Padding="16,0" Margin="8,0,0,0" Click="ColorResetButton_Click"/>
+                                        <TextBlock x:Name="ColorStatusText" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" Margin="0,10,0,0" Visibility="Collapsed"/>
                                     </StackPanel>
-                                    <TextBlock x:Name="ColorStatusText" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" Margin="0,10,0,0" Visibility="Collapsed"/>
                                 </StackPanel>
                             </Border>
                         </StackPanel>
 
                         <StackPanel x:Name="AnimationPage" Visibility="Collapsed">
-                            <TextBlock x:Name="AnimationTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="25" FontWeight="SemiBold"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="4" Height="23" CornerRadius="2" Background="{DynamicResource AccentGradientBrush}" Margin="0,0,11,0"/>
+                                <TextBlock x:Name="AnimationTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="26" FontWeight="SemiBold"/>
+                            </StackPanel>
                             <TextBlock x:Name="AnimationSubtitle" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5" TextWrapping="Wrap" LineHeight="19" MaxWidth="700" HorizontalAlignment="Left" Margin="0,7,0,0"/>
 
                             <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,20,0,0">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <Grid Margin="0,0,16,0">
+                                <StackPanel>
+                                    <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Width="38" Height="38" CornerRadius="11" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Top" Margin="0,0,13,0">
+                                        <Border Width="38" Height="38" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Center" Margin="0,0,13,0">
                                             <TextBlock Text="&#xE768;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{DynamicResource AccentTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
-                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
                                             <TextBlock x:Name="AnimationToggleTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
                                             <TextBlock x:Name="AnimationToggleDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
                                         </StackPanel>
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock x:Name="AnimationToggleState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <ToggleButton x:Name="AnimationToggle" Style="{StaticResource SwitchToggle}" Checked="AnimationToggle_Changed" Unchecked="AnimationToggle_Changed"/>
+                                        </StackPanel>
+                                        <Button x:Name="AnimationExpandButton" Grid.Column="3" Style="{StaticResource SubmenuHeaderButton}" Width="36" Height="34" Padding="0" Margin="8,0,0,0" Click="AnimationExpandButton_Click">
+                                            <TextBlock x:Name="AnimationChevron" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                                <TextBlock.RenderTransform>
+                                                    <RotateTransform x:Name="AnimationChevronRotate" Angle="-90"/>
+                                                </TextBlock.RenderTransform>
+                                            </TextBlock>
+                                        </Button>
                                     </Grid>
-                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock x:Name="AnimationToggleState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                                        <ToggleButton x:Name="AnimationToggle" Style="{StaticResource SwitchToggle}" Checked="AnimationToggle_Changed" Unchecked="AnimationToggle_Changed"/>
-                                    </StackPanel>
-                                </Grid>
-                            </Border>
 
-                            <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,12,0,0">
-                                <StackPanel>
-                                    <TextBlock x:Name="AnimationSpeedTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
-                                    <TextBlock x:Name="AnimationSpeedDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
-                                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
-                                        <RadioButton x:Name="AnimSpeedSlow" GroupName="AnimSpeed" Style="{StaticResource LangSegment}" Tag="slow" Checked="AnimSpeed_Checked" Margin="0,0,8,0"/>
-                                        <RadioButton x:Name="AnimSpeedNormal" GroupName="AnimSpeed" Style="{StaticResource LangSegment}" Tag="normal" Checked="AnimSpeed_Checked" Margin="0,0,8,0"/>
-                                        <RadioButton x:Name="AnimSpeedFast" GroupName="AnimSpeed" Style="{StaticResource LangSegment}" Tag="fast" Checked="AnimSpeed_Checked"/>
-                                    </StackPanel>
-                                </StackPanel>
-                            </Border>
+                                    <StackPanel x:Name="AnimationBody" Visibility="Collapsed" Margin="0,14,0,0">
+                                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,0,0,14"/>
+                                        <TextBlock x:Name="AnimationSpeedTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13.5" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="AnimationSpeedDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                            <RadioButton x:Name="AnimSpeedSlow" GroupName="AnimSpeed" Style="{StaticResource LangSegment}" Tag="slow" Checked="AnimSpeed_Checked" Margin="0,0,8,0"/>
+                                            <RadioButton x:Name="AnimSpeedNormal" GroupName="AnimSpeed" Style="{StaticResource LangSegment}" Tag="normal" Checked="AnimSpeed_Checked" Margin="0,0,8,0"/>
+                                            <RadioButton x:Name="AnimSpeedFast" GroupName="AnimSpeed" Style="{StaticResource LangSegment}" Tag="fast" Checked="AnimSpeed_Checked"/>
+                                        </StackPanel>
 
-                            <Border Style="{StaticResource CardBorder}" Padding="18,16" Margin="0,12,0,0">
-                                <StackPanel>
-                                    <TextBlock x:Name="AnimationTransitionTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold"/>
-                                    <TextBlock x:Name="AnimationTransitionDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
-                                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
-                                        <RadioButton x:Name="AnimTransSlide" GroupName="AnimTrans" Style="{StaticResource LangSegment}" Tag="slide" Checked="AnimTrans_Checked" Margin="0,0,8,0"/>
-                                        <RadioButton x:Name="AnimTransFade" GroupName="AnimTrans" Style="{StaticResource LangSegment}" Tag="fade" Checked="AnimTrans_Checked" Margin="0,0,8,0"/>
-                                        <RadioButton x:Name="AnimTransZoom" GroupName="AnimTrans" Style="{StaticResource LangSegment}" Tag="zoom" Checked="AnimTrans_Checked" Margin="0,0,8,0"/>
-                                        <RadioButton x:Name="AnimTransNone" GroupName="AnimTrans" Style="{StaticResource LangSegment}" Tag="none" Checked="AnimTrans_Checked"/>
+                                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,16,0,14"/>
+                                        <TextBlock x:Name="AnimationTransitionTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13.5" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="AnimationTransitionDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                            <RadioButton x:Name="AnimTransSlide" GroupName="AnimTrans" Style="{StaticResource LangSegment}" Tag="slide" Checked="AnimTrans_Checked" Margin="0,0,8,0"/>
+                                            <RadioButton x:Name="AnimTransFade" GroupName="AnimTrans" Style="{StaticResource LangSegment}" Tag="fade" Checked="AnimTrans_Checked" Margin="0,0,8,0"/>
+                                            <RadioButton x:Name="AnimTransZoom" GroupName="AnimTrans" Style="{StaticResource LangSegment}" Tag="zoom" Checked="AnimTrans_Checked" Margin="0,0,8,0"/>
+                                            <RadioButton x:Name="AnimTransNone" GroupName="AnimTrans" Style="{StaticResource LangSegment}" Tag="none" Checked="AnimTrans_Checked"/>
+                                        </StackPanel>
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
@@ -1158,7 +1651,7 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Width="38" Height="38" CornerRadius="11" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Top" Margin="0,0,13,0">
+                                        <Border Width="38" Height="38" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Top" Margin="0,0,13,0">
                                             <TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{DynamicResource AccentTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -1179,8 +1672,10 @@
 
             </Grid>
         </Grid>
+            </Grid>
+        </Border>
     <Popup x:Name="IconPickerPopup" Placement="Bottom" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
-            <Border Background="{DynamicResource NeutralBgBrush}" BorderBrush="{DynamicResource PopupBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="9" Margin="0,4,0,0">
+            <Border Background="{DynamicResource NeutralBgBrush}" BorderBrush="{DynamicResource PopupBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSmall}" Padding="9" Margin="0,4,0,0">
                 <Border.Effect>
                     <DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.45" Color="#000000"/>
                 </Border.Effect>

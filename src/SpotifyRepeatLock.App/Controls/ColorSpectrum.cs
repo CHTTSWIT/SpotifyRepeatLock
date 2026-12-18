@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -16,6 +16,7 @@ public sealed class ColorSpectrum : FrameworkElement
     private const double BarGap = 10;
     private const double BarWidth = BarPixelWidth;
     private const double TotalWidth = SquareWidth + BarGap + BarWidth;
+    private const double CornerRadius = 11;
     private static readonly WriteableBitmap SquareBitmap = BuildSquareBitmap();
     private WriteableBitmap? _barBitmap;
     private double _barHue = double.NaN;
@@ -39,7 +40,8 @@ public sealed class ColorSpectrum : FrameworkElement
         Width = TotalWidth;
         Height = SquareHeight;
         SnapsToDevicePixels = true;
-        Focusable = false;
+        Focusable = true;
+        FocusVisualStyle = null;
         Cursor = Cursors.Hand;
     }
 
@@ -124,30 +126,44 @@ public sealed class ColorSpectrum : FrameworkElement
     {
         if (ActualWidth <= 0 || ActualHeight <= 0) return;
         var squareRect = new Rect(0, 0, SquareWidth, SquareHeight);
-        dc.DrawImage(SquareBitmap, squareRect);
-        EnsureBarBitmap();
         var barRect = new Rect(SquareWidth + BarGap, 0, BarWidth, SquareHeight);
+        var borderBrush = TryFindResource("InputBorderBrush") as Brush ?? new SolidColorBrush(Color.FromArgb(70, 0, 0, 0));
+        var edgePen = new Pen(borderBrush, 1.2);
+
+        dc.PushClip(new RectangleGeometry(squareRect, CornerRadius, CornerRadius));
+        dc.DrawImage(SquareBitmap, squareRect);
+        dc.Pop();
+        dc.DrawRoundedRectangle(null, edgePen, new Rect(0.6, 0.6, SquareWidth - 1.2, SquareHeight - 1.2), CornerRadius - 1, CornerRadius - 1);
+
+        EnsureBarBitmap();
+        dc.PushClip(new RectangleGeometry(barRect, BarWidth / 2, BarWidth / 2));
         if (_barBitmap != null) dc.DrawImage(_barBitmap, barRect);
+        dc.Pop();
+        dc.DrawRoundedRectangle(null, edgePen, new Rect(barRect.X + 0.6, 0.6, BarWidth - 1.2, SquareHeight - 1.2), BarWidth / 2 - 1, BarWidth / 2 - 1);
 
-        var edgePen = new Pen(new SolidColorBrush(Color.FromArgb(70, 0, 0, 0)), 1);
-        dc.DrawRectangle(null, edgePen, new Rect(0.5, 0.5, SquareWidth - 1, SquareHeight - 1));
-        dc.DrawRectangle(null, edgePen, new Rect(barRect.X + 0.5, 0.5, BarWidth - 1, SquareHeight - 1));
-
-        double mx = Math.Clamp(_hue / 360.0 * SquareWidth, 0, SquareWidth);
-        double my = Math.Clamp((1.0 - _saturation) * SquareHeight, 0, SquareHeight);
+        double mx = Math.Clamp(_hue / 359.999 * (SquareWidth - 1), 0, SquareWidth);
+        double my = Math.Clamp((1.0 - _saturation) * (SquareHeight - 1), 0, SquareHeight);
         var marker = new Point(mx, my);
-        dc.DrawEllipse(null, new Pen(new SolidColorBrush(Color.FromArgb(150, 0, 0, 0)), 5.5), marker, 7.0, 7.0);
-        dc.DrawEllipse(new SolidColorBrush(_selectedColor), new Pen(Brushes.White, 2.5), marker, 7.0, 7.0);
+        dc.DrawEllipse(null, new Pen(new SolidColorBrush(Color.FromArgb(140, 0, 0, 0)), 6), marker, 8.5, 8.5);
+        dc.DrawEllipse(new SolidColorBrush(_selectedColor), new Pen(Brushes.White, 2.5), marker, 7.5, 7.5);
 
-        double by = Math.Clamp((1.0 - _brightness) * SquareHeight, 0, SquareHeight);
-        dc.DrawRectangle(new SolidColorBrush(Color.FromArgb(150, 0, 0, 0)), null, new Rect(barRect.X, by - 2.0, BarWidth, 4.0));
-        dc.DrawRectangle(Brushes.White, null, new Rect(barRect.X, by - 1.0, BarWidth, 2.0));
+        double by = Math.Clamp((1.0 - _brightness) * (SquareHeight - 1), 0, SquareHeight);
+        dc.DrawRoundedRectangle(new SolidColorBrush(Color.FromArgb(130, 0, 0, 0)), null, new Rect(barRect.X - 3, by - 4, BarWidth + 6, 8), 4, 4);
+        dc.DrawRoundedRectangle(Brushes.White, null, new Rect(barRect.X - 1, by - 2, BarWidth + 2, 4), 2, 2);
+        dc.DrawRoundedRectangle(new SolidColorBrush(_selectedColor), null, new Rect(barRect.X + 4, by - 1, BarWidth - 8, 2), 1, 1);
+
+        if (IsKeyboardFocused)
+        {
+            var accent = TryFindResource("AccentBrush") as Brush ?? Brushes.DodgerBlue;
+            var focusPen = new Pen(accent, 2) { DashStyle = new DashStyle(new double[] { 3, 2 }, 0) };
+            dc.DrawRoundedRectangle(null, focusPen, new Rect(2, 2, TotalWidth - 4, SquareHeight - 4), CornerRadius - 1, CornerRadius - 1);
+        }
     }
 
     protected override void OnMouseLeftButtonDown(MouseButtonEventArgs e)
     {
         Point p = e.GetPosition(this);
-        if (p.X >= SquareWidth + BarGap - 1 && p.X <= TotalWidth + 4)
+        if (p.X >= SquareWidth + BarGap - 3 && p.X <= TotalWidth + 4)
         {
             _dragArea = 2;
         }
@@ -159,6 +175,7 @@ public sealed class ColorSpectrum : FrameworkElement
         {
             return;
         }
+        Focus();
         _dragging = true;
         CaptureMouse();
         UpdateFromPoint(p);
@@ -191,6 +208,31 @@ public sealed class ColorSpectrum : FrameworkElement
         base.OnLostMouseCapture(e);
     }
 
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        double step = (Keyboard.Modifiers & ModifierKeys.Shift) != 0 ? 10 : 2;
+        double unit = (Keyboard.Modifiers & ModifierKeys.Shift) != 0 ? 0.1 : 0.03;
+        bool changed = false;
+        switch (e.Key)
+        {
+            case Key.Left: _hue = NormalizeHue(_hue - step); changed = true; break;
+            case Key.Right: _hue = NormalizeHue(_hue + step); changed = true; break;
+            case Key.Up: _saturation = Math.Clamp(_saturation + unit, 0, 1); changed = true; break;
+            case Key.Down: _saturation = Math.Clamp(_saturation - unit, 0, 1); changed = true; break;
+            case Key.PageUp: _brightness = Math.Clamp(_brightness + unit, 0, 1); changed = true; break;
+            case Key.PageDown: _brightness = Math.Clamp(_brightness - unit, 0, 1); changed = true; break;
+            case Key.Home: _hue = 0; _saturation = 0; _brightness = 1; changed = true; break;
+        }
+        if (changed)
+        {
+            _selectedColor = ColorWheel.FromHsv(_hue, _saturation, _brightness);
+            InvalidateVisual();
+            ColorChanged?.Invoke(this, EventArgs.Empty);
+            e.Handled = true;
+        }
+        base.OnKeyDown(e);
+    }
+
     private void UpdateFromPoint(Point point)
     {
         double x = Math.Clamp(point.X, 0, TotalWidth);
@@ -201,7 +243,7 @@ public sealed class ColorSpectrum : FrameworkElement
         }
         else
         {
-            _hue = NormalizeHue(x / (SquareWidth - 1) * 360.0);
+            _hue = NormalizeHue(x / (SquareWidth - 1) * 359.999);
             _saturation = Math.Clamp(1.0 - y / (SquareHeight - 1), 0, 1);
         }
         _selectedColor = ColorWheel.FromHsv(_hue, _saturation, _brightness);
