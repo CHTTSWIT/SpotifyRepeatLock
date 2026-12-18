@@ -78,11 +78,7 @@
                 </TransformGroup>
             </Grid.RenderTransform>
 
-            <Ellipse x:Name="Anamorphic" Width="560" Height="16" Fill="{DynamicResource AccentGlowBrush}" Opacity="0" IsHitTestVisible="False">
-                <Ellipse.Effect>
-                    <BlurEffect Radius="22"/>
-                </Ellipse.Effect>
-            </Ellipse>
+            <Ellipse x:Name="Anamorphic" Width="560" Height="16" Fill="{DynamicResource AccentGlowBrush}" Opacity="0" IsHitTestVisible="False"/>
 
             <Ellipse x:Name="Orbit" Width="286" Height="286" StrokeThickness="1.4" Stroke="{DynamicResource AccentBrush}" StrokeDashArray="1 5" Opacity="0" RenderTransformOrigin="0.5,0.5">
                 <Ellipse.RenderTransform>
@@ -111,10 +107,7 @@
                 </Ellipse.RenderTransform>
             </Ellipse>
 
-            <Border x:Name="IconGlow" Width="196" Height="196" CornerRadius="50" Background="{DynamicResource AccentBrush}" Opacity="0" RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False">
-                <Border.Effect>
-                    <BlurEffect Radius="58"/>
-                </Border.Effect>
+            <Border x:Name="IconGlow" Width="250" Height="250" CornerRadius="125" Background="{DynamicResource AccentGlowBrush}" Opacity="0" RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False">
                 <Border.RenderTransform>
                     <ScaleTransform x:Name="IconGlowScale" ScaleX="0.68" ScaleY="0.68"/>
                 </Border.RenderTransform>
@@ -127,9 +120,6 @@
             </Border>
 
             <Border x:Name="IconCard" Width="170" Height="170" CornerRadius="42" Background="#0A120E" BorderThickness="1" BorderBrush="#4DFFFFFF" RenderTransformOrigin="0.5,0.5">
-                <Border.Effect>
-                    <DropShadowEffect Color="#1ED760" BlurRadius="76" ShadowDepth="0" Opacity="0.72"/>
-                </Border.Effect>
                 <Border.RenderTransform>
                     <TransformGroup>
                         <RotateTransform x:Name="IconTilt" Angle="-6"/>

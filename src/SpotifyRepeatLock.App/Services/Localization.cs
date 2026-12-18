@@ -301,9 +301,9 @@ public static class L
         Add("accent.slate", "石墨灰", "石墨灰", "Graphite");
 
         Add("anim.title", "动画效果", "動畫效果", "Animations");
-        Add("anim.subtitle", "控制界面的过渡与动效。关闭后页面将立即切换，背景光晕与卡片悬停动效也会停止。", "控制介面的過渡與動效。關閉後頁面將立即切換，背景光暈與卡片懸停動效也會停止。", "Control interface transitions and motion. When turned off, pages switch instantly and the ambient glow and card hover effects stop.");
+        Add("anim.subtitle", "控制界面的过渡与动效。关闭后页面与折叠面板将立即切换，不再播放过渡动画。", "控制介面的過渡與動效。關閉後頁面與折疊面板將立即切換，不再播放過渡動畫。", "Control interface transitions and motion. When turned off, pages and collapsible panels switch instantly without transition animations.");
         Add("anim.toggle.title", "启用动画效果", "啟用動畫效果", "Enable animations");
-        Add("anim.toggle.desc", "关闭后页面立即切换，背景光晕与卡片悬停动效也会停止；开启总开关后可展开二级菜单，调整速度与页面切换效果。", "關閉後頁面立即切換，背景光暈與卡片懸停動效也會停止；開啟總開關後可展開二級選單，調整速度與頁面切換效果。", "When off, pages switch instantly and the ambient glow and hover effects stop. Turn the master switch on to open the secondary menu and adjust speed and page transitions.");
+        Add("anim.toggle.desc", "关闭后页面与折叠面板立即切换，不再播放过渡动画；开启总开关后可展开二级菜单，调整速度与页面切换效果。", "關閉後頁面與折疊面板立即切換，不再播放過渡動畫；開啟總開關後可展開二級選單，調整速度與頁面切換效果。", "When off, pages and collapsible panels switch instantly with no transition animations. Turn the master switch on to open the secondary menu and adjust speed and page transitions.");
         Add("anim.speed.title", "动画速度", "動畫速度", "Animation speed");
         Add("anim.speed.desc", "调整页面切换等过渡效果的持续时间。", "調整頁面切換等過渡效果的持續時間。", "Adjust how long page transitions and other motion effects last.");
         Add("anim.speed.slow", "慢", "慢", "Slow");

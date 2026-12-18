@@ -14,7 +14,6 @@
         UseLayoutRounding="True"
         SnapsToDevicePixels="True"
         TextOptions.TextFormattingMode="Display"
-        RenderOptions.BitmapScalingMode="HighQuality"
         Closing="Window_Closing"
         StateChanged="Window_StateChanged">
     <shell:WindowChrome.WindowChrome>
@@ -22,11 +21,10 @@
     </shell:WindowChrome.WindowChrome>
 
     <Grid x:Name="WindowFrame" Margin="12">
-        <Border x:Name="WindowShadow" CornerRadius="16" Background="{DynamicResource BgBrush}" IsHitTestVisible="False">
-            <Border.Effect>
-                <DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.38" Color="#000000"/>
-            </Border.Effect>
-        </Border>
+        <Grid x:Name="WindowShadow" IsHitTestVisible="False">
+            <Border x:Name="WindowShadowOuter" CornerRadius="18" Background="#14000000" Margin="-4"/>
+            <Border x:Name="WindowShadowInner" CornerRadius="17" Background="#24000000" Margin="-2"/>
+        </Grid>
         <Border x:Name="WindowSurface" CornerRadius="16" Background="{DynamicResource BgBrush}" BorderBrush="{DynamicResource WindowEdgeBrush}" BorderThickness="1">
             <Grid x:Name="RootGrid" Background="{DynamicResource BgBrush}">
         <Grid.RowDefinitions>
@@ -120,7 +118,8 @@
                             <TextBlock Text="SpotifyRepeatLock" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,2"/>
                             <TextBlock x:Name="BrandTagline" Foreground="{DynamicResource TextMutedBrush}" FontSize="11.5"/>
                         </StackPanel>
-                        <StackPanel Grid.Row="1" Margin="0,8,0,0">
+                        <ScrollViewer Grid.Row="1" Margin="0,8,0,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                        <StackPanel Margin="0,0,0,6">
                             <RadioButton x:Name="NavOverview" GroupName="Nav" Style="{StaticResource NavRadio}" Tag="overview" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" Margin="0,0,12,0"/>
@@ -185,6 +184,7 @@
                                 </RadioButton>
                             </StackPanel>
                         </StackPanel>
+                        </ScrollViewer>
                         <Border Grid.Row="2" Margin="14,0,14,14" Background="{DynamicResource PanelBrush}" CornerRadius="{DynamicResource RadiusLarge}" Padding="14,12" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
@@ -1676,9 +1676,6 @@
         </Border>
     <Popup x:Name="IconPickerPopup" Placement="Bottom" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
             <Border Background="{DynamicResource NeutralBgBrush}" BorderBrush="{DynamicResource PopupBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSmall}" Padding="9" Margin="0,4,0,0">
-                <Border.Effect>
-                    <DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.45" Color="#000000"/>
-                </Border.Effect>
                 <StackPanel>
                     <TextBlock x:Name="IconPickerTitle" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10.5" FontWeight="SemiBold" Margin="2,0,0,7"/>
                     <ScrollViewer MaxHeight="228" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">

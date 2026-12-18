@@ -130,7 +130,7 @@ public partial class SplashWindow : Window
             (byte)Math.Min(255, accent.R + 80),
             (byte)Math.Min(255, accent.G + 80),
             (byte)Math.Min(255, accent.B + 80));
-        for (int i = 0; i < 34; i++)
+        for (int i = 0; i < 18; i++)
         {
             double size = 1.8 + Rng.NextDouble() * 5.0;
             Color dotColor = i % 4 == 0 ? Colors.White : i % 3 == 0 ? lightAccent : accent;

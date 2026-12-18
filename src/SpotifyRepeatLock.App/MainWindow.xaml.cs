@@ -90,9 +90,6 @@ public partial class MainWindow : Window
     private Task<string?>? _spotifySearchTask;
     private double _busyX = -180;
     private double _uiScale = 1.0;
-    private double _baseWindowWidth = 1140;
-    private double _baseWindowHeight = 720;
-    private bool _uiScaleApplying;
 
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
@@ -211,42 +208,14 @@ public partial class MainWindow : Window
     private void ApplyUiScale(double scale, bool captureBase)
     {
         scale = NormalizeUiScale(scale);
-        if (captureBase && !_uiScaleApplying && _uiScale > 0 && WindowState == WindowState.Normal && ActualWidth > 0 && ActualHeight > 0)
-        {
-            _baseWindowWidth = Math.Max(1040, ActualWidth / _uiScale);
-            _baseWindowHeight = Math.Max(720, ActualHeight / _uiScale);
-        }
-        _uiScaleApplying = true;
-        try
-        {
-            _uiScale = scale;
-            MinWidth = 1040 * scale;
-            MinHeight = 720 * scale;
-            WindowFrame.LayoutTransform = new ScaleTransform(scale, scale);
-            if (WindowState == WindowState.Normal)
-            {
-                Width = _baseWindowWidth * scale;
-                Height = _baseWindowHeight * scale;
-                if (!double.IsNaN(Left) && !double.IsNaN(Top))
-                {
-                    Rect wa = SystemParameters.WorkArea;
-                    if (Left < wa.Left) Left = wa.Left;
-                    if (Top < wa.Top) Top = wa.Top;
-                    if (Left + Width > wa.Right) Left = Math.Max(wa.Left, wa.Right - Width);
-                    if (Top + Height > wa.Bottom) Top = Math.Max(wa.Top, wa.Bottom - Height);
-                }
-            }
-        }
-        finally
-        {
-            _uiScaleApplying = false;
-        }
+        _uiScale = scale;
+        if (RootGrid != null) RootGrid.LayoutTransform = new ScaleTransform(scale, scale);
         UpdateWindowShape();
     }
 
     private void UpdateWindowShape()
     {
-        if (WindowFrame == null || WindowSurface == null || WindowShadow == null || RootGrid == null) return;
+        if (WindowFrame == null || WindowSurface == null || WindowShadow == null || WindowShadowOuter == null || WindowShadowInner == null || RootGrid == null) return;
         bool maximized = WindowState == WindowState.Maximized;
         WindowFrame.Margin = new Thickness(maximized ? 0 : 12);
         WindowShadow.Visibility = maximized ? Visibility.Collapsed : Visibility.Visible;
@@ -254,13 +223,15 @@ public partial class MainWindow : Window
             ? Math.Clamp(_settings.CornerRadius, ThemeService.MinCornerRadius, ThemeService.MaxCornerRadius)
             : 0;
         WindowSurface.CornerRadius = new CornerRadius(radius);
-        WindowShadow.CornerRadius = new CornerRadius(radius);
+        WindowShadowOuter.CornerRadius = new CornerRadius(radius > 0 ? radius + 4 : 0);
+        WindowShadowInner.CornerRadius = new CornerRadius(radius > 0 ? radius + 2 : 0);
         WindowSurface.BorderThickness = maximized ? new Thickness(0) : new Thickness(1);
+        double scale = _uiScale > 0 ? _uiScale : 1.0;
         double w = RootGrid.ActualWidth;
         double h = RootGrid.ActualHeight;
         if (radius > 0 && w > 0 && h > 0)
         {
-            double inner = Math.Max(0, radius - 1);
+            double inner = Math.Max(0, (radius - 1) / scale);
             RootGrid.Clip = new RectangleGeometry(new Rect(0, 0, w, h), inner, inner);
         }
         else
@@ -1759,8 +1730,6 @@ private Style? _cardBorderStyle;
         if (!_cardHoverHooked)
         {
             _cardBorderStyle = TryFindResource("CardBorder") as Style;
-            EventManager.RegisterClassHandler(typeof(Border), UIElement.MouseEnterEvent, new MouseEventHandler(Card_MouseEnter));
-            EventManager.RegisterClassHandler(typeof(Border), UIElement.MouseLeaveEvent, new MouseEventHandler(Card_MouseLeave));
             _cardHoverHooked = true;
         }
         if (_themePresetButtons.Count == 0) BuildThemePresetButtons();
@@ -3279,32 +3248,18 @@ private Style? _cardBorderStyle;
 
     private void StartGlowAnimation()
     {
+        if (GlowTop == null || GlowBottom == null) return;
+        GlowTop.BeginAnimation(OpacityProperty, null);
+        GlowBottom.BeginAnimation(OpacityProperty, null);
         double max = ThemeService.IsLight ? 0.55 : 0.95;
-        double min = max * 0.62;
-        var ease = new SineEase { EasingMode = EasingMode.EaseInOut };
-        GlowTop.BeginAnimation(OpacityProperty, new DoubleAnimation
-        {
-            From = min,
-            To = max,
-            Duration = TimeSpan.FromSeconds(5),
-            AutoReverse = true,
-            RepeatBehavior = RepeatBehavior.Forever,
-            EasingFunction = ease
-        });
-        GlowBottom.BeginAnimation(OpacityProperty, new DoubleAnimation
-        {
-            From = max,
-            To = min,
-            Duration = TimeSpan.FromSeconds(6.5),
-            AutoReverse = true,
-            RepeatBehavior = RepeatBehavior.Forever,
-            EasingFunction = ease
-        });
-        StartStatusPulse();
+        GlowTop.Opacity = max * 0.9;
+        GlowBottom.Opacity = max * 0.9;
+        StopStatusPulse();
     }
 
     private void StopGlowAnimation()
     {
+        if (GlowTop == null || GlowBottom == null) return;
         GlowTop.BeginAnimation(OpacityProperty, null);
         GlowBottom.BeginAnimation(OpacityProperty, null);
         double max = ThemeService.IsLight ? 0.55 : 0.95;
@@ -3315,25 +3270,7 @@ private Style? _cardBorderStyle;
 
     private void StartStatusPulse()
     {
-        if (SpotifyDot == null || SpicetifyDot == null || ExtensionDot == null || ConfigDot == null) return;
-        var dots = new[] { SpotifyDot, SpicetifyDot, ExtensionDot, ConfigDot };
-        double[] delays = { 0, 0.42, 0.84, 1.26 };
-        var ease = new SineEase { EasingMode = EasingMode.EaseInOut };
-        for (int i = 0; i < dots.Length; i++)
-        {
-            dots[i].BeginAnimation(OpacityProperty, null);
-            dots[i].Opacity = 1;
-            dots[i].BeginAnimation(OpacityProperty, new DoubleAnimation
-            {
-                From = 1,
-                To = 0.45,
-                Duration = TimeSpan.FromSeconds(1.8),
-                BeginTime = TimeSpan.FromSeconds(delays[i]),
-                AutoReverse = true,
-                RepeatBehavior = RepeatBehavior.Forever,
-                EasingFunction = ease
-            });
-        }
+        StopStatusPulse();
     }
 
     private void StopStatusPulse()
@@ -3360,34 +3297,51 @@ private Style? _cardBorderStyle;
 
     private void PlayPageTransition(FrameworkElement page)
     {
-        var group = new TransformGroup();
-        var scale = new ScaleTransform(1, 1);
-        var translate = new TranslateTransform(0, 0);
-        group.Children.Add(scale);
-        group.Children.Add(translate);
-        page.RenderTransform = group;
-        page.RenderTransformOrigin = new Point(0.5, 0.25);
+        page.BeginAnimation(OpacityProperty, null);
+        page.Opacity = 1;
+        page.RenderTransform = Transform.Identity;
+        page.CacheMode = null;
         string transition = _settings.PageTransition;
-        double ms = AnimDurationMs(340);
-        if (ms <= 0 || transition == "none")
+        double ms = AnimDurationMs(240);
+        if (!_settings.AnimationsEnabled || ms <= 0 || transition == "none")
         {
-            page.BeginAnimation(OpacityProperty, null);
-            page.Opacity = 1;
             return;
         }
         var duration = TimeSpan.FromMilliseconds(ms);
         var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
-        page.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, duration) { EasingFunction = ease });
-        if (transition == "slide")
+        page.CacheMode = new BitmapCache { SnapsToDevicePixels = true, RenderAtScale = _uiScale > 0 ? _uiScale : 1.0 };
+        void Finish()
         {
-            translate.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(30, 0, duration) { EasingFunction = ease });
-            translate.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(6, 0, duration) { EasingFunction = ease });
+            page.CacheMode = null;
+            page.RenderTransform = Transform.Identity;
+            page.Opacity = 1;
         }
-        else if (transition == "zoom")
+        if (transition == "fade")
         {
-            scale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.972, 1, duration) { EasingFunction = ease });
-            scale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.972, 1, duration) { EasingFunction = ease });
+            var fade = new DoubleAnimation(0, 1, duration) { EasingFunction = ease };
+            fade.Completed += (_, _) => Finish();
+            page.BeginAnimation(OpacityProperty, fade);
+            return;
         }
+        if (transition == "zoom")
+        {
+            var scale = new ScaleTransform(0.985, 0.985);
+            page.RenderTransform = scale;
+            page.RenderTransformOrigin = new Point(0.5, 0.35);
+            var sx = new DoubleAnimation(0.985, 1, duration) { EasingFunction = ease };
+            var sy = new DoubleAnimation(0.985, 1, duration) { EasingFunction = ease };
+            sx.Completed += (_, _) => Finish();
+            scale.BeginAnimation(ScaleTransform.ScaleXProperty, sx);
+            scale.BeginAnimation(ScaleTransform.ScaleYProperty, sy);
+            page.BeginAnimation(OpacityProperty, new DoubleAnimation(0.4, 1, duration) { EasingFunction = ease });
+            return;
+        }
+        var translate = new TranslateTransform(24, 0);
+        page.RenderTransform = translate;
+        var tx = new DoubleAnimation(24, 0, duration) { EasingFunction = ease };
+        tx.Completed += (_, _) => Finish();
+        translate.BeginAnimation(TranslateTransform.XProperty, tx);
+        page.BeginAnimation(OpacityProperty, new DoubleAnimation(0.5, 1, duration) { EasingFunction = ease });
     }
 
     private void Card_MouseEnter(object sender, MouseEventArgs e)
