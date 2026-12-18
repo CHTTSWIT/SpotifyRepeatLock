@@ -81,9 +81,6 @@ public partial class SplashWindow : Window
         AddDouble(sb, IconGlowScale, ScaleTransform.ScaleXProperty, 0.58, 1.08, 0.22, 1.1, easeOut);
         AddDouble(sb, IconGlowScale, ScaleTransform.ScaleYProperty, 0.58, 1.08, 0.22, 1.1, easeOut);
         AddFade(sb, IconGlow, 0, 0.86, 0.28, 0.55, easeOut);
-        AddDouble(sb, IconHaloScale, ScaleTransform.ScaleXProperty, 0.72, 1.04, 0.3, 1.0, easeOut);
-        AddDouble(sb, IconHaloScale, ScaleTransform.ScaleYProperty, 0.72, 1.04, 0.3, 1.0, easeOut);
-        AddKeysOpacity(sb, IconHalo, 0, 3.5, easeOut, (0.0, 0), (0.22, 0.9), (0.7, 0.55), (1.0, 0));
 
         AddExpandingRing(sb, Ring1Scale, Ring1, 0.55, 1.7, 0.8, 0.45, 1.45, 2);
         AddExpandingRing(sb, Ring2Scale, Ring2, 0.55, 1.9, 0.6, 1.05, 1.4, 2);
@@ -93,9 +90,6 @@ public partial class SplashWindow : Window
         AddKeysOpacity(sb, Orbit, 0, 3.95, smooth, (0.0, 0), (0.16, 0.58), (0.8, 0.45), (1.0, 0));
         AddDouble(sb, ArcRotate, RotateTransform.AngleProperty, 40, -130, 0, 4.0, null);
         AddKeysOpacity(sb, Arc, 0, 3.95, smooth, (0.0, 0), (0.22, 0.5), (0.78, 0.35), (1.0, 0));
-
-        AddKeysOpacity(sb, Highlight, 0, 2.1, smooth, (0.0, 0), (0.28, 0.55), (0.62, 0.4), (1.0, 0));
-        AddDouble(sb, HighlightShift, TranslateTransform.XProperty, -160, 160, 1.1, 1.0, smooth);
 
         AddDouble(sb, Sweep1Shift, TranslateTransform.XProperty, -1000, 1000, 0.75, 1.25, smooth);
         AddDouble(sb, Sweep2Shift, TranslateTransform.XProperty, -1000, 1000, 2.25, 1.15, smooth);
@@ -129,15 +123,22 @@ public partial class SplashWindow : Window
             (byte)Math.Min(255, accent.R + 80),
             (byte)Math.Min(255, accent.G + 80),
             (byte)Math.Min(255, accent.B + 80));
-        for (int i = 0; i < 18; i++)
+        var whiteBrush = new SolidColorBrush(Colors.White);
+        var lightBrush = new SolidColorBrush(lightAccent);
+        var accentBrush = new SolidColorBrush(accent);
+        whiteBrush.Freeze();
+        lightBrush.Freeze();
+        accentBrush.Freeze();
+        var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+        ease.Freeze();
+        for (int i = 0; i < 12; i++)
         {
             double size = 1.8 + Rng.NextDouble() * 5.0;
-            Color dotColor = i % 4 == 0 ? Colors.White : i % 3 == 0 ? lightAccent : accent;
             var dot = new Ellipse
             {
                 Width = size,
                 Height = size,
-                Fill = new SolidColorBrush(dotColor),
+                Fill = i % 4 == 0 ? whiteBrush : i % 3 == 0 ? lightBrush : accentBrush,
                 Opacity = 0,
                 IsHitTestVisible = false,
                 RenderTransform = new TranslateTransform()
@@ -154,10 +155,10 @@ public partial class SplashWindow : Window
             double yFrom = 18 + Rng.NextDouble() * 24;
             double yTo = -(50 + Rng.NextDouble() * 105);
             double xTo = (Rng.NextDouble() - 0.5) * 60;
-            var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+            double peak = i % 4 == 0 ? 0.95 : 0.75;
             AddDouble(sb, shift, TranslateTransform.YProperty, yFrom, yTo, begin, dur, ease);
             AddDouble(sb, shift, TranslateTransform.XProperty, 0, xTo, begin, dur, ease);
-            AddKeysOpacity(sb, dot, begin, dur, ease, (0.0, 0), (0.28, i % 4 == 0 ? 0.95 : 0.75), (0.72, 0.3), (1.0, 0));
+            AddKeysOpacity(sb, dot, begin, dur, ease, (0.0, 0), (0.32, peak), (1.0, 0));
         }
     }
 

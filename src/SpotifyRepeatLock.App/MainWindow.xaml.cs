@@ -39,8 +39,10 @@ public partial class MainWindow : Window
     private const string AppVersion = "v2.3.0-beta.7";
     private static readonly string[] MenuControlKeys = { "controlTitle", "controlOne", "controlContext" };
     private static readonly string[] MenuNativeKeys = { "nativeTitle", "nativeOne", "nativeContext" };
+    private static readonly IEasingFunction EaseOutCubic = CreateFrozenEase(EasingMode.EaseOut);
+    private static readonly IEasingFunction EaseInCubic = CreateFrozenEase(EasingMode.EaseIn);
     private readonly AppSettings _settings;
-    private readonly DispatcherTimer _busyTimer;
+    private bool _windowShapeScheduled;
     private Brush _greenBrush => ThemeService.Brush("AccentTextBrush");
     private Brush _blueBrush => ThemeService.Brush("InfoBrush");
     private Brush _amberBrush => ThemeService.Brush("WarningBrush");
@@ -88,8 +90,14 @@ public partial class MainWindow : Window
     private bool _spotifySearching;
     private bool _spotifyDownloadOpened;
     private Task<string?>? _spotifySearchTask;
-    private double _busyX = -180;
     private double _uiScale = 1.0;
+
+    private static IEasingFunction CreateFrozenEase(EasingMode mode)
+    {
+        var ease = new CubicEase { EasingMode = mode };
+        ease.Freeze();
+        return ease;
+    }
 
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
@@ -172,12 +180,10 @@ public partial class MainWindow : Window
         };
         SpotifyLocator.ApplyCached(_settings.SpotifyPath);
         L.Current = string.IsNullOrEmpty(_settings.Language) ? "SZH" : _settings.Language;
-        _busyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(16) };
-        _busyTimer.Tick += BusyTimer_Tick;
         SourceInitialized += (_, _) => ApplyWindowTheme();
-        SizeChanged += (_, _) => UpdateWindowShape();
-        RootGrid.SizeChanged += (_, _) => UpdateWindowShape();
-        WindowSurface.SizeChanged += (_, _) => UpdateWindowShape();
+        SizeChanged += (_, _) => ScheduleWindowShapeUpdate();
+        RootGrid.SizeChanged += (_, _) => ScheduleWindowShapeUpdate();
+        WindowSurface.SizeChanged += (_, _) => ScheduleWindowShapeUpdate();
         Loaded += (_, _) =>
         {
             UpdateWindowShape();
@@ -212,6 +218,17 @@ public partial class MainWindow : Window
         _uiScale = scale;
         if (RootGrid != null) RootGrid.LayoutTransform = new ScaleTransform(scale, scale);
         UpdateWindowShape();
+    }
+
+    private void ScheduleWindowShapeUpdate()
+    {
+        if (_windowShapeScheduled) return;
+        _windowShapeScheduled = true;
+        Dispatcher.BeginInvoke(DispatcherPriority.Render, new Action(() =>
+        {
+            _windowShapeScheduled = false;
+            UpdateWindowShape();
+        }));
     }
 
     private void UpdateWindowShape()
@@ -664,25 +681,32 @@ public partial class MainWindow : Window
             BusyTrack.Visibility = Visibility.Visible;
             OperationStatusText.Foreground = _secondaryBrush;
             OperationStatusText.Text = L.T("action.working");
-            _busyX = -180;
-            BusyTransform.X = _busyX;
-            _busyTimer.Start();
+            StartBusyAnimation();
         }
         else
         {
-            _busyTimer.Stop();
+            StopBusyAnimation();
             BusyTrack.Visibility = Visibility.Collapsed;
         }
         UpdateControlsEnabled();
     }
 
-    private void BusyTimer_Tick(object? sender, EventArgs e)
+    private void StartBusyAnimation()
     {
-        if (!_busy) return;
-        double width = BusyTrack.ActualWidth > 0 ? BusyTrack.ActualWidth : 620;
-        _busyX += 9;
-        if (_busyX > width) _busyX = -180;
-        BusyTransform.X = _busyX;
+        BusyTransform.BeginAnimation(TranslateTransform.XProperty, null);
+        BusyTransform.X = -180;
+        var slide = new DoubleAnimation(-180, 1080, TimeSpan.FromMilliseconds(1150))
+        {
+            RepeatBehavior = RepeatBehavior.Forever
+        };
+        slide.Freeze();
+        BusyTransform.BeginAnimation(TranslateTransform.XProperty, slide);
+    }
+
+    private void StopBusyAnimation()
+    {
+        BusyTransform.BeginAnimation(TranslateTransform.XProperty, null);
+        BusyTransform.X = -180;
     }
 
     private void Navigate(string page)
@@ -772,7 +796,7 @@ public partial class MainWindow : Window
             AboutSubTransform.BeginAnimation(TranslateTransform.YProperty, null);
             if (play)
             {
-                var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+                var ease = EaseOutCubic;
                 double ms = AnimDurationMs(240);
                 var fade = new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(ms)) { EasingFunction = ease };
                 var slide = new DoubleAnimation(-6, 0, TimeSpan.FromMilliseconds(ms)) { EasingFunction = ease };
@@ -791,7 +815,7 @@ public partial class MainWindow : Window
             AboutSubTransform.BeginAnimation(TranslateTransform.YProperty, null);
             if (play && AboutSubNav.Visibility == Visibility.Visible)
             {
-                var ease = new CubicEase { EasingMode = EasingMode.EaseIn };
+                var ease = EaseInCubic;
                 double ms = Math.Max(120, AnimDurationMs(160));
                 var fade = new DoubleAnimation(AboutSubNav.Opacity, 0, TimeSpan.FromMilliseconds(ms)) { EasingFunction = ease };
                 fade.Completed += (_, _) =>
@@ -827,7 +851,7 @@ public partial class MainWindow : Window
             NavAboutChevronRotate.Angle = angle;
             return;
         }
-        var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+        var ease = EaseOutCubic;
         NavAboutChevronRotate.BeginAnimation(RotateTransform.AngleProperty,
             new DoubleAnimation(from, angle, TimeSpan.FromMilliseconds(AnimDurationMs(200))) { EasingFunction = ease });
     }
@@ -1663,7 +1687,7 @@ private void SyncMenuCustomPanel()
             e.Cancel = true;
             return;
         }
-        _busyTimer.Stop();
+        StopBusyAnimation();
     }
 
     private void AboutRepoButton_Click(object sender, RoutedEventArgs e)
@@ -2006,7 +2030,7 @@ private Style? _cardBorderStyle;
         chevron.BeginAnimation(RotateTransform.AngleProperty, null);
         if (animationsEnabled)
         {
-            var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+            var ease = EaseOutCubic;
             chevron.BeginAnimation(RotateTransform.AngleProperty, new DoubleAnimation(to, TimeSpan.FromMilliseconds(180)) { EasingFunction = ease });
         }
         else
@@ -2292,7 +2316,7 @@ private Style? _cardBorderStyle;
             if (animate && _settings.AnimationsEnabled && IsLoaded)
             {
                 show.BeginAnimation(OpacityProperty, null);
-                var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+                var ease = EaseOutCubic;
                 show.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(AnimDurationMs(200))) { EasingFunction = ease });
             }
             else
@@ -2601,7 +2625,7 @@ private Style? _cardBorderStyle;
             if (animate && _settings.AnimationsEnabled && IsLoaded)
             {
                 show.BeginAnimation(OpacityProperty, null);
-                var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+                var ease = EaseOutCubic;
                 show.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(AnimDurationMs(200))) { EasingFunction = ease });
             }
             else
@@ -3301,20 +3325,21 @@ private Style? _cardBorderStyle;
         page.BeginAnimation(OpacityProperty, null);
         page.Opacity = 1;
         page.RenderTransform = Transform.Identity;
+        page.RenderTransformOrigin = new Point(0, 0);
         page.CacheMode = null;
         string transition = _settings.PageTransition;
-        double ms = AnimDurationMs(240);
+        double ms = AnimDurationMs(220);
         if (!_settings.AnimationsEnabled || ms <= 0 || transition == "none")
         {
             return;
         }
         var duration = TimeSpan.FromMilliseconds(ms);
-        var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
-        page.CacheMode = new BitmapCache { SnapsToDevicePixels = true, RenderAtScale = _uiScale > 0 ? _uiScale : 1.0 };
+        var ease = EaseOutCubic;
         void Finish()
         {
             page.CacheMode = null;
             page.RenderTransform = Transform.Identity;
+            page.RenderTransformOrigin = new Point(0, 0);
             page.Opacity = 1;
         }
         if (transition == "fade")
@@ -3366,17 +3391,25 @@ private Style? _cardBorderStyle;
             return;
         }
         double current = border.RenderTransform is TranslateTransform existing ? existing.Y : 0;
-        var transform = new TranslateTransform(current, 0);
-        border.RenderTransform = transform;
-        if (!_settings.AnimationsEnabled || AnimDurationMs(150) <= 0)
+        if (border.RenderTransform is not TranslateTransform transform)
+        {
+            transform = new TranslateTransform();
+            border.RenderTransform = transform;
+        }
+        transform.BeginAnimation(TranslateTransform.YProperty, null);
+        transform.Y = current;
+        double ms = AnimDurationMs(150);
+        if (!_settings.AnimationsEnabled || ms <= 0)
         {
             transform.Y = targetY;
             return;
         }
-        transform.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(targetY, TimeSpan.FromMilliseconds(AnimDurationMs(160)))
+        if (Math.Abs(current - targetY) < 0.01) return;
+        var lift = new DoubleAnimation(current, targetY, TimeSpan.FromMilliseconds(ms))
         {
-            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-        });
+            EasingFunction = EaseOutCubic
+        };
+        transform.BeginAnimation(TranslateTransform.YProperty, lift);
     }
 
     private void OpenUrl(string url)
