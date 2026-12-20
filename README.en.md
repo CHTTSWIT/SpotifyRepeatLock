@@ -24,7 +24,7 @@ A modern Windows desktop utility for locking Spotify's repeat-one and repeat-all
 | **Profiles** | **About** |
 | ![Profiles page in English](assets/screenshot-config-en.png?v=3) | ![About page in English](assets/screenshot-about-en.png?v=3) |
 
-Online showcase: [showcase.html](https://chttswit.github.io/SpotifyRepeatLock/showcase.html?lang=en&v=8)
+Online showcase: [SpotifyRepeatLock · Feature Showcase](https://chttswit.github.io/SpotifyRepeatLock/showcase.html?lang=en&v=8)
 
 ## Main Changes and New Features
 
