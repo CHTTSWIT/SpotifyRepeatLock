@@ -182,9 +182,9 @@ public static class L
         Add("features.native.title", "Spotify 原生右键菜单", "Spotify 原生右鍵選單", "Spotify native context menu");
         Add("features.native.desc", "在歌曲、歌单、专辑或任意列表上点击右键，打开“播放方式锁定”二级菜单，随时开启或关闭两种锁定。可按需启用或关闭。", "在歌曲、播放清單、專輯或任意清單上按右鍵，開啟「播放方式鎖定」二級選單，隨時開啟或關閉兩種鎖定。可依需求啟用或關閉。", "Right-click any track, playlist, album or list to open the Playback mode lock submenu and switch either lock on or off. Can be enabled or disabled as needed.");
         Add("features.lockOne.title", "锁定单曲循环", "鎖定單首重複播放", "Lock repeat one");
-        Add("features.lockOne.desc", "开启后，即使切歌或被界面重置，也会自动保持单曲循环。默认开启。", "開啟後，即使切歌或被介面重設，也會自動保持單首重複播放。預設開啟。", "Keeps repeat one active after track changes or resets. Enabled by default.");
+        Add("features.lockOne.desc", "开启后始终保持单曲循环，与锁定循环播放互斥。默认开启。", "開啟後始終保持單首重複播放，與鎖定重複播放互斥。預設開啟。", "Always keeps repeat one active; exclusive with the other lock. Enabled by default.");
         Add("features.lockContext.title", "锁定循环播放", "鎖定重複播放", "Lock repeat");
-        Add("features.lockContext.desc", "开启后，切换歌单或播放环境仍会保持列表循环。可按需开启。", "開啟後，切換播放清單或播放環境仍會保持重複播放。可依需求開啟。", "Keeps repeat active after switching playlists or playback context. Optional.");
+        Add("features.lockContext.desc", "开启后始终保持列表循环，与锁定单曲循环互斥。可按需开启。", "開啟後始終保持重複播放，與鎖定單首重複播放互斥。可依需求開啟。", "Always keeps repeat list active; exclusive with the other lock. Optional.");
         Add("features.applyHint.notInstalled", "更改已保存，将在首次安装时写入 Spotify。", "更改已儲存，將在首次安裝時寫入 Spotify。", "Changes are saved and will be written to Spotify when you install.");
         Add("features.applyHint.synced", "当前设置已与 Spotify 中安装的插件同步。", "目前設定已與 Spotify 中安裝的外掛同步。", "Current settings match the installed extension.");
         Add("features.applyHint.pending", "设置已修改但尚未写入 Spotify。", "設定已修改但尚未寫入 Spotify。", "Settings changed but not yet applied to Spotify.");

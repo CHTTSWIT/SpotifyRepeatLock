@@ -42,10 +42,9 @@ Online showcase: [SpotifyRepeatLock · Feature Showcase](https://chttswit.github
 
 ### Repeat Locking and Menus
 
-- Repeat-one lock: automatically restores repeat-one after switching tracks or UI resets.
-- Repeat-all lock: maintains playlist repeat after changing playlists or playback context.
-- Added a Spotify native context menu with independent toggles for repeat-one and repeat-all locking.
-- Added a bottom playback bar repeat-button submenu with an independent enable switch.
+- Repeat-one lock and repeat-list lock are mutually exclusive: only one can be enabled at a time.
+- While a lock is enabled, the selected repeat mode is kept no matter what happens, including rapid track switching, playlist changes, playback context changes or UI resets.
+- Both the Spotify native context menu and the bottom playback bar repeat-button submenu can switch or turn off the lock.
 - Added custom menu labels and built-in Spotify leading icons with live preview.
 - Added multiple profiles with save, switch, delete, JSON import and export, and one-click reset of default labels and icons.
 
@@ -65,12 +64,12 @@ Online showcase: [SpotifyRepeatLock · Feature Showcase](https://chttswit.github
 
 ## Download and Edition Comparison
 
-Download `v2.3.0` from [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases):
+Download `v2.3.1` from [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases):
 
 | Edition | File | Spicetify source | Network needed during install |
 | --- | --- | --- | --- |
-| Lite | `SpotifyRepeatLock-v2.3.0-Lite.7z` | Downloads from the official Spicetify GitHub repository when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
-| Offline Full | `SpotifyRepeatLock-v2.3.0-Offline-Full.7z` | Embeds the official Spicetify 2.46.7 Windows x64 archive | Not needed at all |
+| Lite | `SpotifyRepeatLock-v2.3.1-Lite.7z` | Downloads from the official Spicetify GitHub repository when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
+| Offline Full | `SpotifyRepeatLock-v2.3.1-Offline-Full.7z` | Embeds the official Spicetify 2.46.7 Windows x64 archive | Not needed at all |
 
 Both editions are self-contained single-file applications for `win-x64` and do not require a separate .NET runtime. Archives use maximum 7-Zip LZMA2 compression. Extract and run `SpotifyRepeatLock.exe`.
 

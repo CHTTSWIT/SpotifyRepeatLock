@@ -21,7 +21,7 @@ public static class InstallerService
     private static HttpClient CreateHttpClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("SpotifyRepeatLock/2.3.0");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("SpotifyRepeatLock/2.3.1");
         return client;
     }
 

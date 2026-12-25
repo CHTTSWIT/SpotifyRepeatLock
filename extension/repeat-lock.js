@@ -3,11 +3,9 @@
   var REPEAT_OFF = 0;
   var REPEAT_CONTEXT = 1;
   var REPEAT_ONE = 2;
-  var TRACK_GUARD_MS = 2000;
-  var NAV_GUARD_MS = 2000;
-  var DROP_GRACE_MS = 5000;
-  var USER_CLICK_MS = 1500;
+  var FORCE_COOLDOWN_MS = 300;
   var POLL_MS = 200;
+  var ENFORCE_DELAYS = [120, 350, 750, 1200, 2000];
   var STORE_ONE = "repeat-lock.lockOne";
   var STORE_CTX = "repeat-lock.lockContext";
   var INSTALL_LANG = "__SRL_LANG__";
@@ -79,17 +77,13 @@
   var CONTROL_MENU_ON = CONTROL_MENU_ENABLED !== "false";
   var CONTROL_ICONS_ON = CONTROL_ICONS_ENABLED === "true";
   var NATIVE_MENU_ON = NATIVE_MENU_ENABLED !== "false";
+  var lockMode = REPEAT_ONE;
   var lockOne = true;
   var lockContext = false;
-  var lockedMode = REPEAT_OFF;
   var initialized = false;
-  var lastRepeat = null;
   var lastUri = null;
   var lastContext = null;
-  var lastTrackChangeAt = 0;
-  var lastNavClickAt = 0;
-  var pendingDropAt = 0;
-  var lastUserClickAt = 0;
+  var lastForceAt = 0;
   var enforceTimers = [];
   var itemOne = null;
   var itemContext = null;
@@ -190,21 +184,27 @@
     return "";
   }
 
-  function desiredFor(mode) {
-    if (mode === REPEAT_ONE) return lockOne ? REPEAT_ONE : REPEAT_OFF;
-    if (mode === REPEAT_CONTEXT) return lockContext ? REPEAT_CONTEXT : REPEAT_OFF;
-    return REPEAT_OFF;
+  function syncFlags() {
+    lockOne = lockMode === REPEAT_ONE;
+    lockContext = lockMode === REPEAT_CONTEXT;
   }
 
   function loadSettings() {
+    var a = "";
+    var b = "";
     try {
-      var a = Spicetify.LocalStorage.get(STORE_ONE);
-      var b = Spicetify.LocalStorage.get(STORE_CTX);
-      if (a === "0") lockOne = false;
-      if (a === "1") lockOne = true;
-      if (b === "0") lockContext = false;
-      if (b === "1") lockContext = true;
+      a = Spicetify.LocalStorage.get(STORE_ONE);
+      b = Spicetify.LocalStorage.get(STORE_CTX);
     } catch (e) { }
+    a = a == null ? "" : String(a);
+    b = b == null ? "" : String(b);
+    if (a === "1" && b === "1") lockMode = readRepeat() === REPEAT_CONTEXT ? REPEAT_CONTEXT : REPEAT_ONE;
+    else if (a === "1") lockMode = REPEAT_ONE;
+    else if (b === "1") lockMode = REPEAT_CONTEXT;
+    else if (a === "" && b === "") lockMode = REPEAT_ONE;
+    else lockMode = REPEAT_OFF;
+    syncFlags();
+    saveSettings();
   }
 
   function saveSettings() {
@@ -219,95 +219,49 @@
     enforceTimers = [];
   }
 
-  function enforce() {
-    if (lockedMode === REPEAT_OFF || !playerReady()) return;
-    if (Date.now() - lastUserClickAt <= USER_CLICK_MS) return;
-    if (readRepeat() !== lockedMode) {
-      try { Spicetify.Player.setRepeat(lockedMode); } catch (e) { }
-    }
+  function enforce(force) {
+    if (lockMode === REPEAT_OFF || !playerReady()) return;
+    if (readRepeat() === lockMode) return;
+    var now = Date.now();
+    if (!force && now - lastForceAt < FORCE_COOLDOWN_MS) return;
+    lastForceAt = now;
+    try { Spicetify.Player.setRepeat(lockMode); } catch (e) { }
   }
 
   function armEnforce() {
     clearEnforceTimers();
-    enforce();
-    var delays = [120, 350, 750, 1200, 2000];
-    for (var i = 0; i < delays.length; i++) {
-      (function (delay) {
-        enforceTimers.push(setTimeout(function () {
-          if (lockedMode !== REPEAT_OFF) enforce();
-        }, delay));
-      })(delays[i]);
+    enforce(true);
+    for (var i = 0; i < ENFORCE_DELAYS.length; i++) {
+      enforceTimers.push(setTimeout(function () {
+        if (lockMode !== REPEAT_OFF) enforce(false);
+      }, ENFORCE_DELAYS[i]));
     }
-  }
-
-  function onTrackChange(now) {
-    lastTrackChangeAt = now;
-    pendingDropAt = 0;
-    if (lockedMode !== REPEAT_OFF && now - lastUserClickAt > USER_CLICK_MS) armEnforce();
-  }
-
-  function nearSwitch(now) {
-    return now - lastTrackChangeAt <= TRACK_GUARD_MS || now - lastNavClickAt <= NAV_GUARD_MS;
   }
 
   function evaluate() {
     if (!playerReady()) return;
-    var now = Date.now();
-    var repeat = readRepeat();
-    if (repeat === null) return;
     var uri = readUri();
     var ctx = readContext();
+    var switched = false;
     if (!initialized) {
       initialized = true;
       lastUri = uri || "";
       lastContext = ctx || "";
-      lastRepeat = repeat;
-      lockedMode = desiredFor(repeat);
+    } else {
+      if (uri && uri !== lastUri) {
+        lastUri = uri;
+        switched = true;
+      }
+      if (ctx && ctx !== lastContext) {
+        lastContext = ctx;
+        switched = true;
+      }
+    }
+    if (switched && lockMode !== REPEAT_OFF) {
+      armEnforce();
       return;
     }
-    var switched = false;
-    if (uri && uri !== lastUri) {
-      lastUri = uri;
-      switched = true;
-    }
-    if (ctx && ctx !== lastContext) {
-      lastContext = ctx;
-      switched = true;
-    }
-    if (switched) onTrackChange(now);
-    if (repeat !== lastRepeat) {
-      var prev = lastRepeat;
-      var recentClick = now - lastUserClickAt <= USER_CLICK_MS;
-      lastRepeat = repeat;
-      lastUserClickAt = 0;
-      if (repeat === REPEAT_OFF) {
-        if (prev !== REPEAT_OFF) {
-          if (recentClick || lockedMode === REPEAT_OFF) {
-            lockedMode = REPEAT_OFF;
-            pendingDropAt = 0;
-            clearEnforceTimers();
-          } else if (nearSwitch(now)) {
-            pendingDropAt = 0;
-            armEnforce();
-          } else {
-            pendingDropAt = now;
-          }
-        }
-      } else {
-        pendingDropAt = 0;
-        lockedMode = desiredFor(repeat);
-        clearEnforceTimers();
-      }
-    }
-    if (pendingDropAt && now - pendingDropAt > DROP_GRACE_MS) {
-      if (lockedMode !== REPEAT_OFF && nearSwitch(now) && now - lastUserClickAt > USER_CLICK_MS) {
-        pendingDropAt = 0;
-        armEnforce();
-      } else {
-        lockedMode = REPEAT_OFF;
-        pendingDropAt = 0;
-      }
-    }
+    enforce(false);
   }
 
   function hookClick() {
@@ -316,12 +270,15 @@
         var t = e.target;
         if (!t || !t.closest) return;
         if (t.closest('[data-testid="control-button-repeat"]')) {
-          lastUserClickAt = Date.now();
-          setTimeout(function () { evaluate(); }, 80);
-          setTimeout(function () { evaluate(); }, 320);
+          setTimeout(function () { enforce(true); }, 0);
+          setTimeout(function () { enforce(true); }, 120);
+          setTimeout(function () { enforce(true); }, 360);
           return;
         }
-        if (t.closest('[data-testid="control-button-skip-forward"], [data-testid="control-button-skip-back"]')) lastNavClickAt = Date.now();
+        if (t.closest('[data-testid="control-button-skip-forward"], [data-testid="control-button-skip-back"]')) {
+          setTimeout(function () { evaluate(); }, 60);
+          setTimeout(function () { evaluate(); }, 300);
+        }
       }, true);
     } catch (e) { }
   }
@@ -550,28 +507,34 @@
     updateControlChecks();
   }
 
-  function applySettings() {
-    var r = readRepeat();
-    if (r === null) return;
-    pendingDropAt = 0;
-    lastRepeat = r;
-    lockedMode = desiredFor(r);
+  function applyLock(mode) {
+    lockMode = mode;
+    syncFlags();
+    saveSettings();
+    clearEnforceTimers();
+    updateMenu();
   }
 
   function toggleOne() {
-    lockOne = !lockOne;
-    saveSettings();
-    applySettings();
-    updateMenu();
-    notify(lockOne ? T.onOne : T.offOne);
+    if (lockMode === REPEAT_ONE) {
+      applyLock(REPEAT_OFF);
+      notify(T.offOne);
+      return;
+    }
+    applyLock(REPEAT_ONE);
+    armEnforce();
+    notify(T.onOne);
   }
 
   function toggleContext() {
-    lockContext = !lockContext;
-    saveSettings();
-    applySettings();
-    updateMenu();
-    notify(lockContext ? T.onContext : T.offContext);
+    if (lockMode === REPEAT_CONTEXT) {
+      applyLock(REPEAT_OFF);
+      notify(T.offContext);
+      return;
+    }
+    applyLock(REPEAT_CONTEXT);
+    armEnforce();
+    notify(T.onContext);
   }
 
   function registerMenu() {

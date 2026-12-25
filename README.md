@@ -42,10 +42,9 @@
 
 ### 循环锁定与菜单
 
-- 单曲循环锁定: 切换歌曲或被界面重置后自动恢复单曲循环.
-- 列表循环锁定: 切换歌单或播放环境后保持列表循环.
-- 新增 Spotify 原生右键菜单, 支持独立开关单曲循环与列表循环锁定.
-- 新增底部播放控制栏循环按钮二级菜单, 支持单独启用或关闭.
+- 单曲循环锁定与列表循环锁定互斥, 同一时间只能开启一个.
+- 锁定开启后, 无论切歌, 快速切歌, 切换歌单, 播放环境变化或被界面重置, 始终保持所选循环模式.
+- Spotify 原生右键菜单与底部播放控制栏循环按钮二级菜单均可切换或关闭锁定.
 - 支持自定义两类菜单的文案与 Spotify 内置前置图标, 并提供实时预览.
 - 新增多套配置方案, 支持保存, 切换, 删除, 导入与导出 JSON 配置, 以及一键还原默认文案与图标.
 
@@ -65,12 +64,12 @@
 
 ## 下载与版本选择
 
-前往 [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases) 下载 `v2.3.0`:
+前往 [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases) 下载 `v2.3.1`:
 
 | 版本 | 文件名 | Spicetify 来源 | 安装时是否需要联网 |
 | --- | --- | --- | --- |
-| 简洁版 Lite | `SpotifyRepeatLock-v2.3.0-Lite.7z` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要; 否则需要联网下载 |
-| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.3.0-Offline-Full.7z` | 内嵌 Spicetify 2.46.7 官方 Windows x64 压缩包 | 完全不需要联网 |
+| 简洁版 Lite | `SpotifyRepeatLock-v2.3.1-Lite.7z` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要; 否则需要联网下载 |
+| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.3.1-Offline-Full.7z` | 内嵌 Spicetify 2.46.7 官方 Windows x64 压缩包 | 完全不需要联网 |
 
 两个版本均为自包含单文件程序 (`win-x64`), 无需单独安装 .NET 运行时. 压缩包使用 7-Zip LZMA2 最高压缩率打包, 解压后运行 `SpotifyRepeatLock.exe`.
 
