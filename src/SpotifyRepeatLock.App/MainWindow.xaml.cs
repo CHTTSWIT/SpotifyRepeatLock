@@ -101,7 +101,7 @@ public partial class MainWindow : Window
     private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
 
     private const double FallbackCornerRadius = 8;
-    private const double FallbackShadowMargin = 20;
+    private const double FallbackShadowMargin = 24;
     private static readonly bool UseNativeCorners = Environment.OSVersion.Version.Build >= 22000 && Environment.GetEnvironmentVariable("SRL_FORCE_FALLBACK_ROUNDING") != "1";
 
 
@@ -255,7 +255,19 @@ public partial class MainWindow : Window
         bool rounded = !UseNativeCorners && !maximized;
         double scale = _uiScale > 0 ? _uiScale : 1.0;
         if (WindowFrame != null) WindowFrame.Margin = rounded ? new Thickness(FallbackShadowMargin) : new Thickness(0);
-        if (WindowShadow != null) WindowShadow.Visibility = rounded ? Visibility.Visible : Visibility.Collapsed;
+        if (WindowShadow != null)
+        {
+            WindowShadow.Visibility = rounded ? Visibility.Visible : Visibility.Collapsed;
+            WindowShadow.CornerRadius = new CornerRadius(rounded ? FallbackCornerRadius : 0);
+        }
+        if (rounded)
+        {
+            WindowSurface.Background = Brushes.Transparent;
+        }
+        else
+        {
+            WindowSurface.SetResourceReference(Border.BackgroundProperty, "BgBrush");
+        }
         WindowSurface.CornerRadius = new CornerRadius(rounded ? FallbackCornerRadius : 0);
         WindowSurface.BorderBrush = rounded ? TryFindResource("WindowEdgeBrush") as Brush : null;
         WindowSurface.BorderThickness = new Thickness(rounded ? 1 : 0);
@@ -265,12 +277,10 @@ public partial class MainWindow : Window
         if (SidebarBorder != null) SidebarBorder.CornerRadius = new CornerRadius(0);
         if (RootGrid == null) return;
         RootGrid.OpacityMask = null;
-        if (rounded)
+        if (rounded && RootGrid.ActualWidth > 0 && RootGrid.ActualHeight > 0)
         {
-            double w = WindowSurface.ActualWidth / scale;
-            double h = WindowSurface.ActualHeight / scale;
-            double r = FallbackCornerRadius / scale;
-            RootGrid.Clip = w > 0 && h > 0 ? new RectangleGeometry(new Rect(0, 0, w, h), r, r) : null;
+            double r = Math.Max(0, (FallbackCornerRadius - 1) / scale);
+            RootGrid.Clip = new RectangleGeometry(new Rect(0, 0, RootGrid.ActualWidth, RootGrid.ActualHeight), r, r);
         }
         else
         {

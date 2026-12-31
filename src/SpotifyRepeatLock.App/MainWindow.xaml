@@ -21,19 +21,12 @@
     </shell:WindowChrome.WindowChrome>
 
     <Grid x:Name="WindowFrame">
-        <Grid x:Name="WindowShadow" Visibility="Collapsed" IsHitTestVisible="False">
-            <Border x:Name="WindowShadowAmbient" CornerRadius="12" Background="#000000">
-                <Border.Effect>
-                    <DropShadowEffect BlurRadius="30" ShadowDepth="0" Color="#000000" Opacity="0.38" RenderingBias="Quality"/>
-                </Border.Effect>
-            </Border>
-            <Border x:Name="WindowShadowContact" CornerRadius="10" Background="#000000">
-                <Border.Effect>
-                    <DropShadowEffect BlurRadius="8" ShadowDepth="0" Color="#000000" Opacity="0.45" RenderingBias="Quality"/>
-                </Border.Effect>
-            </Border>
-        </Grid>
-        <Border x:Name="WindowSurface" Background="{DynamicResource BgBrush}">
+        <Border x:Name="WindowShadow" Visibility="Collapsed" IsHitTestVisible="False" Background="{DynamicResource BgBrush}">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="24" ShadowDepth="0" Color="#000000" Opacity="0.36" RenderingBias="Quality"/>
+            </Border.Effect>
+        </Border>
+        <Border x:Name="WindowSurface" Background="Transparent">
             <Grid x:Name="RootGrid" Background="Transparent">
         <Grid.RowDefinitions>
             <RowDefinition Height="48"/>
