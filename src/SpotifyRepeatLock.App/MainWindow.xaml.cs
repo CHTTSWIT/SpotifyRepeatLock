@@ -8,6 +8,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using SpotifyRepeatLock.Controls;
@@ -269,8 +270,15 @@ public partial class MainWindow : Window
             WindowSurface.SetResourceReference(Border.BackgroundProperty, "BgBrush");
         }
         WindowSurface.CornerRadius = new CornerRadius(rounded ? FallbackCornerRadius : 0);
-        WindowSurface.BorderBrush = rounded ? TryFindResource("WindowEdgeBrush") as Brush : null;
-        WindowSurface.BorderThickness = new Thickness(rounded ? 1 : 0);
+        WindowSurface.BorderBrush = null;
+        WindowSurface.BorderThickness = new Thickness(0);
+        if (WindowEdge != null)
+        {
+            WindowEdge.Visibility = rounded ? Visibility.Visible : Visibility.Collapsed;
+            WindowEdge.CornerRadius = new CornerRadius(rounded ? FallbackCornerRadius : 0);
+            WindowEdge.BorderBrush = ThemeService.IsLight ? Brushes.Black : Brushes.White;
+            WindowEdge.Opacity = ThemeService.IsLight ? 0.18 : 0.55;
+        }
         WindowSurface.Clip = null;
         WindowSurface.OpacityMask = null;
         if (TitleBarBorder != null) TitleBarBorder.CornerRadius = new CornerRadius(0);

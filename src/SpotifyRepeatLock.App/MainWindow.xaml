@@ -1469,6 +1469,11 @@
         </Grid>
             </Grid>
         </Border>
+        <Border x:Name="WindowEdge" Visibility="Collapsed" IsHitTestVisible="False" Background="Transparent" CornerRadius="8" BorderThickness="2" BorderBrush="#FFFFFF">
+            <Border.Effect>
+                <BlurEffect Radius="3" RenderingBias="Quality"/>
+            </Border.Effect>
+        </Border>
     <Popup x:Name="IconPickerPopup" Placement="Bottom" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
             <Border Background="{DynamicResource NeutralBgBrush}" BorderBrush="{DynamicResource PopupBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSmall}" Padding="9" Margin="0,4,0,0">
                 <StackPanel>
