@@ -2,19 +2,15 @@
 
 <p>
   <a href="README.md">
-    <img src="assets/flag-cn.svg" width="22" alt="China flag">
     简体中文
   </a>
   &nbsp;|&nbsp;
   <a href="README.en.md">
-    <img src="assets/flag-us.svg" width="22" alt="United States flag">
     <b>English</b>
   </a>
 </p>
 
-A modern Windows desktop utility for locking Spotify's repeat-one and repeat-all states. It integrates the repeat-lock extension, Spicetify deployment, and trilingual configuration into one application with one-click install and uninstall.
-
-> Repository: <https://github.com/CHTTSWIT/SpotifyRepeatLock>
+A modern Windows desktop utility for locking Spotify's repeat-one and repeat-all states. It integrates the repeat-lock extension, Spicetify deployment, and trilingual configuration, and supports one-click install and one-click uninstall.
 
 ## Preview
 
@@ -31,70 +27,61 @@ Online showcase: [SpotifyRepeatLock · Feature Showcase](https://chttswit.github
 ### Appearance and Interface
 
 - Theme supports Dark, Light, and Follow System.
-- Accent color is configured independently with a color wheel, classic palette, HSV / RGB / HEX input, and saved colors.
+- Accent color is configured independently, with a color wheel, classic palette, HSV / RGB / HEX input, and saved common colors.
 - All interface elements use sharp right-angle borders and crisp edge lines.
-- Added interface content scaling at 50% / 75% / 85% / 95% / 100%. Only interface content is scaled while the window size remains unchanged.
-- Added animation settings: master switch, animation speed, page transition effect, and startup animation toggle.
-- Upgraded the app icon with options to follow the accent color, classic Spotify green, or a custom color.
-- Accent color, app icon, interface scaling, and animations use a master switch with a collapsible secondary menu.
-- Refactored rendering and animations and optimized window resize, page transition, and hover performance.
-- Redesigned the interface around a warm graphite scale with a single accent color: the primary button is now a light solid, the accent color marks only the selection bar, switches and status lamps; the sidebar is a compact navigation rail with an unboxed footer, and the overview is a status readout list with indicator lamps; removed gradient surfaces, ambient glows and button gloss, switched all interface elements to sharp right-angle borders, simplified motion to short transitions, and shortened the splash screen to about 2 seconds.
-- Removed custom theme colors and the live preview section to simplify the interface and settings.
-- Switched to a native opaque window and removed window shadow and glow effects, enabled single-file compression, and trimmed unused satellite resources for a smaller package and smoother rendering and animations.
-- Added project GitHub links in the sidebar and About page.
+- Interface content scaling: 50% / 75% / 85% / 95% / 100%; only interface content is scaled while the window size stays unchanged.
+- Animation settings: master switch, animation speed, page transition effect, and startup animation toggle.
+- App icon: supports following the accent color, classic Spotify green, or a custom color.
 
 ### Repeat Locking and Menus
 
 - Repeat-one lock and repeat-list lock are mutually exclusive: only one can be enabled at a time.
-- While a lock is enabled, the selected repeat mode is kept no matter what happens, including rapid track switching, playlist changes, playback context changes or UI resets.
+- While a lock is enabled, the selected repeat mode is kept no matter what happens, including track changes, rapid track switching, playlist changes, playback context changes or UI resets.
 - Both the Spotify native context menu and the bottom playback bar repeat-button submenu can switch or turn off the lock.
-- Added custom menu labels and built-in Spotify leading icons with live preview.
-- Added multiple profiles with save, switch, delete, JSON import and export, and one-click reset of default labels and icons. The Profiles page also provides an Apply now button to write the selected profile straight to Spotify.
+- Supports custom labels for both menu types and built-in Spotify leading icons, with live preview.
+- Multiple profiles: save, switch, delete, import and export JSON profiles, and one-click reset of default labels and icons. The Profiles page provides an Apply now button to write the selected profile straight to Spotify.
 
 ### Installation and Languages
 
-- One-click install: deploys Spicetify, writes the extension script, registers and injects it into Spotify, and restarts the client.
-- One-click uninstall: restores the Spotify client and removes the Spicetify runtime and repeat-lock extension.
+- One-click install: automatically deploys Spicetify, writes the extension script, registers the extension, injects it into Spotify, and restarts the client.
+- One-click uninstall: restores the Spotify client and removes the Spicetify environment and the repeat-lock extension.
 - Automatically adapts to Spotify version updates by refreshing the backup and re-injecting the extension on reinstall.
-- Supports all-drive detection of desktop Spotify and opens the official desktop installer download when Spotify is not found.
-- Supports Simplified Chinese, Traditional Chinese, and English with synchronized UI and in-Spotify menu language.
-- Added runtime status detection, live operation logs, and GitHub Release update checks.
+- Supports all-drive detection of desktop Spotify, and opens the official desktop installer download link when not found.
+- Supports Simplified Chinese, Traditional Chinese, and English, with synchronized UI and in-Spotify menu language.
 
 ### Editions and Privacy
 
 - Provides Lite and Offline Full editions.
-- No telemetry, no accounts, and no user data upload. Settings are stored locally at `%APPDATA%\SpotifyRepeatLock\settings.json`.
+- No telemetry, no accounts, no user data upload. Settings are stored only locally at `%APPDATA%\SpotifyRepeatLock\settings.json`.
 
 ## Download and Edition Comparison
-
-Download `v2.4.1` from [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases):
 
 | Edition | File | Spicetify source | Network needed during install |
 | --- | --- | --- | --- |
 | Lite | `SpotifyRepeatLock-v2.4.1-Lite.7z` | Downloads from the official Spicetify GitHub repository when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
 | Offline Full | `SpotifyRepeatLock-v2.4.1-Offline-Full.7z` | Embeds the official Spicetify 2.46.7 Windows x64 archive | Not needed at all |
 
-Both editions are self-contained single-file applications for `win-x64` and do not require a separate .NET runtime. Archives use maximum 7-Zip LZMA2 compression. Extract and run `SpotifyRepeatLock.exe`.
+Both editions are self-contained single-file applications (`win-x64`) and do not require a separate .NET runtime.
 
 ## Usage
 
 1. Extract the downloaded archive and run `SpotifyRepeatLock.exe`.
 2. Choose the interface language on first launch: `SZH` Simplified Chinese, `TZH` Traditional Chinese, or `EN` English.
-3. Check the status on Overview and click "One-click install":
+3. Check the running status on Overview and click "One-click install":
    - Closes Spotify automatically.
-   - Detects Spicetify and downloads or extracts the offline package when missing.
-   - Creates or refreshes the original file backup on first install or after a Spotify update.
-   - Writes the extension script for current settings and registers it with Spicetify.
+   - Detects Spicetify; if missing, downloads and installs it by edition or extracts the embedded offline archive.
+   - Creates or refreshes the original file backup on first install or after a Spotify version update.
+   - Writes the extension script for the current settings and registers it with Spicetify.
    - Injects into Spotify and restarts the client.
-4. Configure language, menus, leading icons, custom labels, themes, scaling, and animations in Features, then click "Apply now".
-5. Save, switch, delete, import, or export multiple profiles on the Profiles page, then click "Apply now" to write changes to Spotify.
-6. Click "One-click uninstall" to remove the extension and restore the Spotify client.
+4. Adjust language, menus, leading icons, custom labels, theme, scaling, and animations in Features, then click "Apply now".
+5. Save, switch, delete, import, or export multiple profiles on the Profiles page; after changing settings, click "Apply now" directly to write them to Spotify.
+6. To remove everything, click "One-click uninstall" to restore the Spotify client and remove Spicetify and this extension.
 
 ### Using It in Spotify
 
 - Native context menu: right-click any track, playlist, album, or list and open the "Playback mode lock" submenu.
 - Bottom playback bar menu: right-click the repeat button in the playback bar and open the "Playback mode lock" submenu.
-- A check mark indicates whether the corresponding lock is enabled. Each change shows a native Spotify notification.
+- A check mark indicates whether the corresponding lock is enabled; each change shows a native Spotify notification.
 
 > Uninstall restores the client through Spicetify `restore` and removes `%LOCALAPPDATA%\spicetify` and `%APPDATA%\spicetify`. Other installed Spicetify customizations will also be removed.
 
