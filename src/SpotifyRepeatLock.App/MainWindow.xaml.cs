@@ -100,6 +100,10 @@ public partial class MainWindow : Window
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
 
+    private const int FallbackCornerRadius = 8;
+    private static readonly bool UseNativeCorners = Environment.OSVersion.Version.Build >= 22000 && Environment.GetEnvironmentVariable("SRL_FORCE_FALLBACK_ROUNDING") != "1";
+
+
     private static bool OfflineEdition
     {
         get
@@ -152,6 +156,11 @@ public partial class MainWindow : Window
         _settings = SettingsStore.Load();
         ThemeService.Apply(_settings);
         ThemeService.ThemeChanged += OnThemeChanged;
+        if (!UseNativeCorners)
+        {
+            AllowsTransparency = true;
+            Background = Brushes.Transparent;
+        }
         ApplyUiScale(_settings.UiScaleEnabled ? _settings.UiScale : 1.0, false);
         UpdateWindowIcon();
         try
@@ -196,8 +205,11 @@ public partial class MainWindow : Window
             IntPtr handle = new WindowInteropHelper(this).Handle;
             int dark = ThemeService.IsLight ? 0 : 1;
             DwmSetWindowAttribute(handle, 20, ref dark, sizeof(int));
-            int cornerPreference = 2;
-            DwmSetWindowAttribute(handle, 33, ref cornerPreference, sizeof(int));
+            if (UseNativeCorners)
+            {
+                int cornerPreference = 2;
+                DwmSetWindowAttribute(handle, 33, ref cornerPreference, sizeof(int));
+            }
         }
         catch
         {
@@ -234,10 +246,19 @@ public partial class MainWindow : Window
     private void UpdateWindowShape()
     {
         if (WindowSurface == null) return;
-        WindowSurface.CornerRadius = new CornerRadius(0);
-        WindowSurface.BorderThickness = new Thickness(0);
+        bool maximized = WindowState == WindowState.Maximized;
+        bool rounded = !UseNativeCorners && !maximized;
+        if (WindowFrame != null) WindowFrame.Margin = rounded ? new Thickness(12) : new Thickness(0);
+        if (WindowShadow != null) WindowShadow.Visibility = rounded ? Visibility.Visible : Visibility.Collapsed;
+        WindowSurface.CornerRadius = new CornerRadius(rounded ? FallbackCornerRadius : 0);
+        WindowSurface.BorderBrush = rounded ? TryFindResource("WindowEdgeBrush") as Brush : null;
+        WindowSurface.BorderThickness = new Thickness(rounded ? 1 : 0);
         WindowSurface.Clip = null;
         WindowSurface.OpacityMask = null;
+        double scale = _uiScale > 0 ? _uiScale : 1.0;
+        double inner = rounded ? FallbackCornerRadius / scale : 0;
+        if (TitleBarBorder != null) TitleBarBorder.CornerRadius = new CornerRadius(inner, inner, 0, 0);
+        if (SidebarBorder != null) SidebarBorder.CornerRadius = new CornerRadius(0, 0, 0, inner);
         if (RootGrid == null) return;
         RootGrid.Clip = null;
         RootGrid.OpacityMask = null;
