@@ -20,11 +20,11 @@
 
 | 概览 | 功能设置 |
 | :---: | :---: |
-| ![简体中文 - 概览](assets/screenshot-zh.png?v=5) | ![简体中文 - 功能设置](assets/screenshot-features-zh.png?v=5) |
+| ![简体中文 - 概览](assets/screenshot-zh.png?v=6) | ![简体中文 - 功能设置](assets/screenshot-features-zh.png?v=6) |
 | **配置方案** | **关于软件** |
-| ![简体中文 - 配置方案](assets/screenshot-config-zh.png?v=5) | ![简体中文 - 关于软件](assets/screenshot-about-zh.png?v=5) |
+| ![简体中文 - 配置方案](assets/screenshot-config-zh.png?v=6) | ![简体中文 - 关于软件](assets/screenshot-about-zh.png?v=6) |
 
-在线功能展示: [SpotifyRepeatLock · 完整功能展示](https://chttswit.github.io/SpotifyRepeatLock/showcase.html?lang=zh&v=8)
+在线功能展示: [SpotifyRepeatLock · 完整功能展示](https://chttswit.github.io/SpotifyRepeatLock/showcase.html?lang=zh&v=9)
 
 ## 主要修改与新增功能
 
@@ -47,7 +47,7 @@
 - 锁定开启后, 无论切歌, 快速切歌, 切换歌单, 播放环境变化或被界面重置, 始终保持所选循环模式.
 - Spotify 原生右键菜单与底部播放控制栏循环按钮二级菜单均可切换或关闭锁定.
 - 支持自定义两类菜单的文案与 Spotify 内置前置图标, 并提供实时预览.
-- 新增多套配置方案, 支持保存, 切换, 删除, 导入与导出 JSON 配置, 以及一键还原默认文案与图标.
+- 新增多套配置方案, 支持保存, 切换, 删除, 导入与导出 JSON 配置, 以及一键还原默认文案与图标; 配置页面提供立即应用按钮, 切换方案后可直接写入 Spotify.
 
 ### 安装与语言
 
@@ -65,12 +65,12 @@
 
 ## 下载与版本选择
 
-前往 [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases) 下载 `v2.5.0`:
+前往 [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases) 下载 `v2.4.0`:
 
 | 版本 | 文件名 | Spicetify 来源 | 安装时是否需要联网 |
 | --- | --- | --- | --- |
-| 简洁版 Lite | `SpotifyRepeatLock-v2.5.0-Lite.7z` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要; 否则需要联网下载 |
-| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.5.0-Offline-Full.7z` | 内嵌 Spicetify 2.46.7 官方 Windows x64 压缩包 | 完全不需要联网 |
+| 简洁版 Lite | `SpotifyRepeatLock-v2.4.0-Lite.7z` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要; 否则需要联网下载 |
+| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.4.0-Offline-Full.7z` | 内嵌 Spicetify 2.46.7 官方 Windows x64 压缩包 | 完全不需要联网 |
 
 两个版本均为自包含单文件程序 (`win-x64`), 无需单独安装 .NET 运行时. 压缩包使用 7-Zip LZMA2 最高压缩率打包, 解压后运行 `SpotifyRepeatLock.exe`.
 
@@ -85,7 +85,7 @@
    - 写入当前设置对应的插件脚本并注册到 Spicetify.
    - 注入 Spotify 并重新启动客户端.
 4. 在"功能"中调整语言, 菜单, 前置图标, 自定义文案, 主题, 缩放与动画, 然后点击"立即应用".
-5. 在"配置"页面保存, 切换, 删除, 导入或导出多套配置方案.
+5. 在"配置"页面保存, 切换, 删除, 导入或导出多套配置方案, 设置变更后可直接点击"立即应用"写入 Spotify.
 6. 如需彻底移除, 点击"一键卸载"还原 Spotify 客户端并移除 Spicetify 与本插件.
 
 ### 在 Spotify 中使用

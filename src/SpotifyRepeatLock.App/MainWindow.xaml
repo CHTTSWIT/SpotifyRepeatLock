@@ -13,7 +13,8 @@
         FontFamily="Bahnschrift, Microsoft JhengHei UI, Microsoft YaHei UI, Segoe UI"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True"
-        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType"
         Closing="Window_Closing"
         StateChanged="Window_StateChanged">
     <shell:WindowChrome.WindowChrome>
@@ -314,8 +315,8 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Width="38" Height="38" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource InsetBrush}" VerticalAlignment="Top" Margin="0,0,12,0">
-                                            <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Border Width="32" Height="32" CornerRadius="{DynamicResource RadiusSmall}" Background="Transparent" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" VerticalAlignment="Top" Margin="0,0,11,0">
+                                            <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                             <TextBlock x:Name="FeaturesLanguageTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold"/>
@@ -342,8 +343,8 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <Border Width="38" Height="38" CornerRadius="{DynamicResource RadiusSmall}" Background="{DynamicResource InsetBrush}" VerticalAlignment="Top" Margin="0,0,12,0">
-                                                <TextBlock Text="&#xE8EE;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <Border Width="32" Height="32" CornerRadius="{DynamicResource RadiusSmall}" Background="Transparent" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" VerticalAlignment="Top" Margin="0,0,11,0">
+                                                <TextBlock Text="&#xE8EE;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             </Border>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                                 <TextBlock x:Name="FeaturesControlTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold"/>
@@ -351,7 +352,7 @@
                                             </StackPanel>
                                         </Grid>
                                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock x:Name="ControlToggleState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <TextBlock x:Name="ControlToggleState" Foreground="{DynamicResource TextMutedBrush}" FontFamily="Cascadia Mono, Consolas" FontSize="11" VerticalAlignment="Center" Margin="0,0,10,0" MinWidth="56" TextAlignment="Right"/>
                                             <ToggleButton x:Name="ControlToggle" Style="{StaticResource SwitchToggle}" Checked="ControlToggle_Changed" Unchecked="ControlToggle_Changed"/>
                                         </StackPanel>
                                     </Grid>
@@ -366,7 +367,7 @@
                                                 <TextBlock x:Name="FeaturesControlIconsDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" LineHeight="16" Margin="0,4,0,0"/>
                                             </StackPanel>
                                             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock x:Name="ControlIconsToggleState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                                <TextBlock x:Name="ControlIconsToggleState" Foreground="{DynamicResource TextMutedBrush}" FontFamily="Cascadia Mono, Consolas" FontSize="11" VerticalAlignment="Center" Margin="0,0,10,0" MinWidth="56" TextAlignment="Right"/>
                                                 <ToggleButton x:Name="ControlIconsToggle" Style="{StaticResource SwitchToggle}" Checked="ControlIconsToggle_Changed" Unchecked="ControlIconsToggle_Changed"/>
                                             </StackPanel>
                                         </Grid>
@@ -383,7 +384,7 @@
                                                     <TextBlock x:Name="ControlCustomTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" FontWeight="SemiBold"/>
                                                     <TextBlock x:Name="ControlCustomDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" LineHeight="16" Margin="0,4,0,0"/>
                                                 </StackPanel>
-                                                <Button x:Name="ControlCustomExpandButton" Grid.Column="1" Style="{StaticResource SmallSecondaryButton}" Foreground="{DynamicResource AccentTextBrush}" VerticalAlignment="Center" Click="ControlCustomExpandButton_Click"/>
+                                                <Button x:Name="ControlCustomExpandButton" Grid.Column="1" Style="{StaticResource SmallSecondaryButton}" VerticalAlignment="Center" Click="ControlCustomExpandButton_Click"/>
                                             </Grid>
                                             <StackPanel x:Name="ControlCustomBody" Visibility="Collapsed" Margin="0,12,0,0">
                                                 <Grid>
@@ -468,7 +469,7 @@
                                                                     <ColumnDefinition Width="Auto"/>
                                                                 </Grid.ColumnDefinitions>
                                                                 <TextBlock x:Name="ControlPreviewTitle" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" FontWeight="Medium" VerticalAlignment="Center"/>
-                                                                <TextBlock x:Name="ControlPreviewTargetText" Grid.Column="1" Foreground="{DynamicResource AccentTextBrush}" FontSize="11" VerticalAlignment="Center"/>
+                                                                <TextBlock x:Name="ControlPreviewTargetText" Grid.Column="1" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" VerticalAlignment="Center"/>
                                                             </Grid>
                                                             <Border Background="#1F1F1F" CornerRadius="8" Padding="5" Margin="0,9,0,0">
                                                                 <StackPanel>
@@ -546,8 +547,8 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <Border Width="38" Height="38" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource InsetBrush}" VerticalAlignment="Top" Margin="0,0,12,0">
-                                                <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <Border Width="32" Height="32" CornerRadius="{DynamicResource RadiusSmall}" Background="Transparent" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" VerticalAlignment="Top" Margin="0,0,11,0">
+                                                <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             </Border>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                                 <TextBlock x:Name="FeaturesNativeTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold"/>
@@ -555,7 +556,7 @@
                                             </StackPanel>
                                         </Grid>
                                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock x:Name="NativeToggleState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <TextBlock x:Name="NativeToggleState" Foreground="{DynamicResource TextMutedBrush}" FontFamily="Cascadia Mono, Consolas" FontSize="11" VerticalAlignment="Center" Margin="0,0,10,0" MinWidth="56" TextAlignment="Right"/>
                                             <ToggleButton x:Name="NativeToggle" Style="{StaticResource SwitchToggle}" Checked="NativeToggle_Changed" Unchecked="NativeToggle_Changed"/>
                                         </StackPanel>
                                     </Grid>
@@ -594,7 +595,7 @@
                                                     <TextBlock x:Name="NativeCustomTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" FontWeight="SemiBold"/>
                                                     <TextBlock x:Name="NativeCustomDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" LineHeight="16" Margin="0,4,0,0"/>
                                                 </StackPanel>
-                                                <Button x:Name="NativeCustomExpandButton" Grid.Column="1" Style="{StaticResource SmallSecondaryButton}" Foreground="{DynamicResource AccentTextBrush}" VerticalAlignment="Center" Click="NativeCustomExpandButton_Click"/>
+                                                <Button x:Name="NativeCustomExpandButton" Grid.Column="1" Style="{StaticResource SmallSecondaryButton}" VerticalAlignment="Center" Click="NativeCustomExpandButton_Click"/>
                                             </Grid>
                                             <StackPanel x:Name="NativeCustomBody" Visibility="Collapsed" Margin="0,12,0,0">
                                                 <Grid>
@@ -679,7 +680,7 @@
                                                                     <ColumnDefinition Width="Auto"/>
                                                                 </Grid.ColumnDefinitions>
                                                                 <TextBlock x:Name="NativePreviewTitle" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" FontWeight="Medium" VerticalAlignment="Center"/>
-                                                                <TextBlock x:Name="NativePreviewTargetText" Grid.Column="1" Foreground="{DynamicResource AccentTextBrush}" FontSize="11" VerticalAlignment="Center"/>
+                                                                <TextBlock x:Name="NativePreviewTargetText" Grid.Column="1" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" VerticalAlignment="Center"/>
                                                             </Grid>
                                                             <Border Background="#1F1F1F" CornerRadius="8" Padding="5" Margin="0,9,0,0">
                                                                 <StackPanel>
@@ -774,6 +775,17 @@
                                     </Grid>
                                     <TextBlock x:Name="MenuTransferStatus" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed"/>
                                 </StackPanel>
+                            </Border>
+
+                            <Border x:Name="ConfigApplyBar" Background="{DynamicResource ApplyBarBg}" BorderBrush="{DynamicResource ApplyBarBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusMedium}" Padding="16,11" Margin="0,12,0,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="ConfigApplyHintText" Foreground="{DynamicResource ApplyHintBrush}" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0"/>
+                                    <Button x:Name="ConfigApplyNowButton" Grid.Column="1" Style="{StaticResource PrimaryButton}" Height="36" Padding="16,0" Click="ApplyNowButton_Click"/>
+                                </Grid>
                             </Border>
                         </StackPanel>
 
@@ -945,7 +957,7 @@
                                             <TextBlock x:Name="ThemeCustomDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
-                                            <TextBlock x:Name="CustomThemeToggleState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <TextBlock x:Name="CustomThemeToggleState" Foreground="{DynamicResource TextMutedBrush}" FontFamily="Cascadia Mono, Consolas" FontSize="11" VerticalAlignment="Center" Margin="0,0,10,0" MinWidth="56" TextAlignment="Right"/>
                                             <ToggleButton x:Name="CustomThemeToggle" Style="{StaticResource SwitchToggle}" Checked="CustomThemeToggle_Changed" Unchecked="CustomThemeToggle_Changed"/>
                                         </StackPanel>
                                         <Button x:Name="CustomThemeExpandButton" Grid.Column="3" Style="{StaticResource SubmenuHeaderButton}" Width="36" Height="34" Padding="0" Margin="8,0,0,0" Click="CustomThemeExpandButton_Click">
@@ -1100,7 +1112,7 @@
                                             <TextBlock x:Name="AppIconDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
-                                            <TextBlock x:Name="AppIconToggleState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <TextBlock x:Name="AppIconToggleState" Foreground="{DynamicResource TextMutedBrush}" FontFamily="Cascadia Mono, Consolas" FontSize="11" VerticalAlignment="Center" Margin="0,0,10,0" MinWidth="56" TextAlignment="Right"/>
                                             <ToggleButton x:Name="AppIconCustomToggle" Style="{StaticResource SwitchToggle}" Checked="AppIconCustomToggle_Changed" Unchecked="AppIconCustomToggle_Changed"/>
                                         </StackPanel>
                                         <Button x:Name="AppIconExpandButton" Grid.Column="3" Style="{StaticResource SubmenuHeaderButton}" Width="36" Height="34" Padding="0" Margin="8,0,0,0" Click="AppIconExpandButton_Click">
@@ -1161,7 +1173,7 @@
                                             <TextBlock x:Name="ThemeCornerDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock x:Name="WindowCornerToggleState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <TextBlock x:Name="WindowCornerToggleState" Foreground="{DynamicResource TextMutedBrush}" FontFamily="Cascadia Mono, Consolas" FontSize="11" VerticalAlignment="Center" Margin="0,0,10,0" MinWidth="56" TextAlignment="Right"/>
                                             <ToggleButton x:Name="WindowCornerToggle" Style="{StaticResource SwitchToggle}" Checked="WindowCornerToggle_Changed" Unchecked="WindowCornerToggle_Changed"/>
                                         </StackPanel>
                                         <Button x:Name="CornerExpandButton" Grid.Column="2" Style="{StaticResource SubmenuHeaderButton}" Width="36" Height="34" Padding="0" Margin="8,0,0,0" Click="CornerExpandButton_Click">
@@ -1277,7 +1289,7 @@
                                             <TextBlock x:Name="UiScaleDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock x:Name="UiScaleToggleState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <TextBlock x:Name="UiScaleToggleState" Foreground="{DynamicResource TextMutedBrush}" FontFamily="Cascadia Mono, Consolas" FontSize="11" VerticalAlignment="Center" Margin="0,0,10,0" MinWidth="56" TextAlignment="Right"/>
                                             <ToggleButton x:Name="UiScaleToggle" Style="{StaticResource SwitchToggle}" Checked="UiScaleToggle_Changed" Unchecked="UiScaleToggle_Changed"/>
                                         </StackPanel>
                                         <Button x:Name="UiScaleExpandButton" Grid.Column="2" Style="{StaticResource SubmenuHeaderButton}" Width="36" Height="34" Padding="0" Margin="8,0,0,0" Click="UiScaleExpandButton_Click">
@@ -1313,7 +1325,7 @@
                                                     <TextBlock x:Name="ThemePreviewButtonText" Foreground="{DynamicResource AccentForegroundBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                                 </Border>
                                                 <Border Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource AccentBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSmall}" Height="34" Padding="12,0" Margin="8,0,0,0">
-                                                    <TextBlock x:Name="ThemePreviewTagText" Foreground="{DynamicResource AccentTextBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="ThemePreviewTagText" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                                 </Border>
                                                 <Border Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSmall}" Height="34" Padding="12,0" Margin="8,0,0,0">
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -1363,7 +1375,7 @@
                                             <TextBlock x:Name="ColorWheelDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock x:Name="AccentCustomToggleState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <TextBlock x:Name="AccentCustomToggleState" Foreground="{DynamicResource TextMutedBrush}" FontFamily="Cascadia Mono, Consolas" FontSize="11" VerticalAlignment="Center" Margin="0,0,10,0" MinWidth="56" TextAlignment="Right"/>
                                             <ToggleButton x:Name="AccentCustomToggle" Style="{StaticResource SwitchToggle}" Checked="AccentCustomToggle_Changed" Unchecked="AccentCustomToggle_Changed"/>
                                         </StackPanel>
                                         <Button x:Name="AccentExpandButton" Grid.Column="2" Style="{StaticResource SubmenuHeaderButton}" Width="36" Height="34" Padding="0" Margin="8,0,0,0" Click="AccentExpandButton_Click">
@@ -1502,15 +1514,15 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Width="38" Height="38" CornerRadius="{DynamicResource RadiusSmall}" Background="{DynamicResource InsetBrush}" VerticalAlignment="Center" Margin="0,0,12,0">
-                                            <TextBlock Text="&#xE768;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Border Width="32" Height="32" CornerRadius="{DynamicResource RadiusSmall}" Background="Transparent" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" VerticalAlignment="Center" Margin="0,0,11,0">
+                                            <TextBlock Text="&#xE768;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
                                             <TextBlock x:Name="AnimationToggleTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold"/>
                                             <TextBlock x:Name="AnimationToggleDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock x:Name="AnimationToggleState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <TextBlock x:Name="AnimationToggleState" Foreground="{DynamicResource TextMutedBrush}" FontFamily="Cascadia Mono, Consolas" FontSize="11" VerticalAlignment="Center" Margin="0,0,10,0" MinWidth="56" TextAlignment="Right"/>
                                             <ToggleButton x:Name="AnimationToggle" Style="{StaticResource SwitchToggle}" Checked="AnimationToggle_Changed" Unchecked="AnimationToggle_Changed"/>
                                         </StackPanel>
                                         <Button x:Name="AnimationExpandButton" Grid.Column="3" Style="{StaticResource SubmenuHeaderButton}" Width="36" Height="34" Padding="0" Margin="8,0,0,0" Click="AnimationExpandButton_Click">
@@ -1556,8 +1568,8 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Width="38" Height="38" CornerRadius="{DynamicResource RadiusSmall}" Background="{DynamicResource InsetBrush}" VerticalAlignment="Top" Margin="0,0,12,0">
-                                            <TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Border Width="32" Height="32" CornerRadius="{DynamicResource RadiusSmall}" Background="Transparent" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" VerticalAlignment="Top" Margin="0,0,11,0">
+                                            <TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                             <TextBlock x:Name="AnimationStartupTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold"/>
@@ -1565,7 +1577,7 @@
                                         </StackPanel>
                                     </Grid>
                                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock x:Name="AnimationStartupState" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                        <TextBlock x:Name="AnimationStartupState" Foreground="{DynamicResource TextMutedBrush}" FontFamily="Cascadia Mono, Consolas" FontSize="11" VerticalAlignment="Center" Margin="0,0,10,0" MinWidth="56" TextAlignment="Right"/>
                                         <ToggleButton x:Name="StartupAnimationToggle" Style="{StaticResource SwitchToggle}" Checked="StartupAnimationToggle_Changed" Unchecked="StartupAnimationToggle_Changed"/>
                                     </StackPanel>
                                 </Grid>

@@ -6,6 +6,7 @@
         WindowStyle="None" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
         ShowInTaskbar="False" Topmost="True" Background="{DynamicResource BgBrush}"
         UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
         MouseLeftButtonDown="Splash_MouseLeftButtonDown" KeyDown="Splash_KeyDown" Focusable="True">
     <Grid x:Name="Root" ClipToBounds="True">
         <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1"/>

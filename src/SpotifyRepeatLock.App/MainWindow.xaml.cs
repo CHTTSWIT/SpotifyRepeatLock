@@ -36,7 +36,7 @@ public partial class MainWindow : Window
         public bool Expanded { get; set; }
     }
 
-    private const string AppVersion = "v2.5.0";
+    private const string AppVersion = "v2.4.0";
     private static readonly string[] MenuControlKeys = { "controlTitle", "controlOne", "controlContext" };
     private static readonly string[] MenuNativeKeys = { "nativeTitle", "nativeOne", "nativeContext" };
     private static readonly IEasingFunction EaseOutCubic = CreateFrozenEase(EasingMode.EaseOut);
@@ -380,6 +380,7 @@ public partial class MainWindow : Window
         LockContextTitle.Text = L.T("features.lockContext.title");
         LockContextDesc.Text = L.T("features.lockContext.desc");
         ApplyNowButton.Content = L.T("features.applyNow");
+        ConfigApplyNowButton.Content = L.T("features.applyNow");
 
         AboutTitle.Text = L.T("about.title");
         AboutSubtitle.Text = L.T("about.subtitle");
@@ -621,18 +622,21 @@ public partial class MainWindow : Window
             configSuffix = L.T("status.config.notInstalled");
             ApplyHintText.Text = L.T("features.applyHint.notInstalled");
             ApplyNowButton.Visibility = Visibility.Collapsed;
+            ConfigApplyHintText.Text = L.T("features.applyHint.notInstalled");
         }
         else if (pending)
         {
             configSuffix = L.T("status.config.pending");
             ApplyHintText.Text = L.T("features.applyHint.pending");
             ApplyNowButton.Visibility = Visibility.Visible;
+            ConfigApplyHintText.Text = L.T("features.applyHint.pending");
         }
         else
         {
             configSuffix = L.T("status.config.synced");
             ApplyHintText.Text = L.T("features.applyHint.synced");
             ApplyNowButton.Visibility = Visibility.Collapsed;
+            ConfigApplyHintText.Text = L.T("features.applyHint.synced");
         }
         ConfigDetail.Text = L.F("status.config.summary", currentControl, currentIcons, currentNative) + " · " + configSuffix;
         ConfigDot.Fill = _blueBrush;
@@ -649,6 +653,7 @@ public partial class MainWindow : Window
         InstallButton.Content = L.T(installed ? "action.title.apply" : "action.title.install");
         UninstallButton.Content = L.T("action.uninstall");
         ApplyNowButton.Content = L.T("features.applyNow");
+        ConfigApplyNowButton.Content = L.T("features.applyNow");
     }
 
     private void UpdateControlsEnabled()

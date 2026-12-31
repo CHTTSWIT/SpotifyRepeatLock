@@ -20,11 +20,11 @@ A modern Windows desktop utility for locking Spotify's repeat-one and repeat-all
 
 | Overview | Feature settings |
 | :---: | :---: |
-| ![Overview in English](assets/screenshot-en.png?v=5) | ![Feature settings in English](assets/screenshot-features-en.png?v=5) |
+| ![Overview in English](assets/screenshot-en.png?v=6) | ![Feature settings in English](assets/screenshot-features-en.png?v=6) |
 | **Profiles** | **About** |
-| ![Profiles page in English](assets/screenshot-config-en.png?v=5) | ![About page in English](assets/screenshot-about-en.png?v=5) |
+| ![Profiles page in English](assets/screenshot-config-en.png?v=6) | ![About page in English](assets/screenshot-about-en.png?v=6) |
 
-Online showcase: [SpotifyRepeatLock · Feature Showcase](https://chttswit.github.io/SpotifyRepeatLock/showcase.html?lang=en&v=8)
+Online showcase: [SpotifyRepeatLock · Feature Showcase](https://chttswit.github.io/SpotifyRepeatLock/showcase.html?lang=en&v=9)
 
 ## Main Changes and New Features
 
@@ -47,7 +47,7 @@ Online showcase: [SpotifyRepeatLock · Feature Showcase](https://chttswit.github
 - While a lock is enabled, the selected repeat mode is kept no matter what happens, including rapid track switching, playlist changes, playback context changes or UI resets.
 - Both the Spotify native context menu and the bottom playback bar repeat-button submenu can switch or turn off the lock.
 - Added custom menu labels and built-in Spotify leading icons with live preview.
-- Added multiple profiles with save, switch, delete, JSON import and export, and one-click reset of default labels and icons.
+- Added multiple profiles with save, switch, delete, JSON import and export, and one-click reset of default labels and icons. The Profiles page also provides an Apply now button to write the selected profile straight to Spotify.
 
 ### Installation and Languages
 
@@ -65,12 +65,12 @@ Online showcase: [SpotifyRepeatLock · Feature Showcase](https://chttswit.github
 
 ## Download and Edition Comparison
 
-Download `v2.5.0` from [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases):
+Download `v2.4.0` from [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases):
 
 | Edition | File | Spicetify source | Network needed during install |
 | --- | --- | --- | --- |
-| Lite | `SpotifyRepeatLock-v2.5.0-Lite.7z` | Downloads from the official Spicetify GitHub repository when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
-| Offline Full | `SpotifyRepeatLock-v2.5.0-Offline-Full.7z` | Embeds the official Spicetify 2.46.7 Windows x64 archive | Not needed at all |
+| Lite | `SpotifyRepeatLock-v2.4.0-Lite.7z` | Downloads from the official Spicetify GitHub repository when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
+| Offline Full | `SpotifyRepeatLock-v2.4.0-Offline-Full.7z` | Embeds the official Spicetify 2.46.7 Windows x64 archive | Not needed at all |
 
 Both editions are self-contained single-file applications for `win-x64` and do not require a separate .NET runtime. Archives use maximum 7-Zip LZMA2 compression. Extract and run `SpotifyRepeatLock.exe`.
 
@@ -85,7 +85,7 @@ Both editions are self-contained single-file applications for `win-x64` and do n
    - Writes the extension script for current settings and registers it with Spicetify.
    - Injects into Spotify and restarts the client.
 4. Configure language, menus, leading icons, custom labels, themes, scaling, and animations in Features, then click "Apply now".
-5. Save, switch, delete, import, or export multiple profiles on the Profiles page.
+5. Save, switch, delete, import, or export multiple profiles on the Profiles page, then click "Apply now" to write changes to Spotify.
 6. Click "One-click uninstall" to remove the extension and restore the Spotify client.
 
 ### Using It in Spotify
