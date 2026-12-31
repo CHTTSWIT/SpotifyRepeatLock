@@ -1,6 +1,5 @@
 using System.Windows;
 using System.Windows.Media;
-using System.Windows.Media.Effects;
 
 namespace SpotifyRepeatLock.Services;
 
@@ -79,102 +78,30 @@ public static class ThemeService
         ["DangerButtonPressedBg"] = new[] { "#221615", "#F1D2CE" }
     };
 
-    private static readonly Dictionary<string, double> CustomSurfaceTints = new()
-    {
-        ["BgBrush"] = 0.25,
-        ["TitleBarBrush"] = 0.22,
-        ["SidebarBrush"] = 0.24,
-        ["CardBrush"] = 0.18,
-        ["CardBorderBrush"] = 0.26,
-        ["BorderSubtleBrush"] = 0.20,
-        ["PanelBrush"] = 0.18,
-        ["PanelBorderBrush"] = 0.24,
-        ["InsetBrush"] = 0.18,
-        ["InsetBorderBrush"] = 0.24,
-        ["InsetDeepBrush"] = 0.18,
-        ["InsetDeepBorderBrush"] = 0.24,
-        ["InputBgBrush"] = 0.18,
-        ["InputBorderBrush"] = 0.25,
-        ["InputHoverBorderBrush"] = 0.32,
-        ["NeutralBgBrush"] = 0.18,
-        ["NeutralBorderBrush"] = 0.24,
-        ["PopupBorderBrush"] = 0.28,
-        ["ApplyBarBg"] = 0.18,
-        ["ApplyBarBorder"] = 0.26,
-        ["ApplyHintBrush"] = 0.16,
-        ["SubButtonBg"] = 0.16,
-        ["SubButtonBorder"] = 0.24,
-        ["SubButtonHoverBg"] = 0.20,
-        ["SubButtonHoverBorder"] = 0.28,
-        ["SubButtonPressedBg"] = 0.14,
-        ["SubButtonForeground"] = 0.06,
-        ["GhostHoverBg"] = 0.18,
-        ["GhostPressedBg"] = 0.14,
-        ["IconButtonHoverBg"] = 0.18,
-        ["IconButtonPressedBg"] = 0.14,
-        ["NavHoverBg"] = 0.20,
-        ["SegmentBg"] = 0.16,
-        ["SegmentBorder"] = 0.26,
-        ["SegmentHoverBorder"] = 0.34,
-        ["SegmentCheckedFg"] = 0.05,
-        ["LangCardBg"] = 0.16,
-        ["LangCardBorder"] = 0.24,
-        ["LangCardHoverBg"] = 0.20,
-        ["LangCardHoverBorder"] = 0.30,
-        ["ListBg"] = 0.16,
-        ["ListItemHoverBg"] = 0.20,
-        ["PickerTileBg"] = 0.16,
-        ["PickerTileBorder"] = 0.24,
-        ["PickerTileHoverBg"] = 0.20,
-        ["PickerTileHoverBorder"] = 0.30,
-        ["PickerTilePressedBg"] = 0.14,
-        ["PickerButtonHoverBg"] = 0.18,
-        ["PickerButtonPressedBg"] = 0.14,
-        ["LogTextBrush"] = 0.12,
-        ["ScrollThumbBrush"] = 0.24,
-        ["SwitchTrackOff"] = 0.22,
-        ["TextPrimaryBrush"] = 0.05,
-        ["TextSecondaryBrush"] = 0.08,
-        ["TextMutedBrush"] = 0.08
-    };
-
     private static readonly Dictionary<string, Color> ActiveColors = new();
     private static bool _isLight;
-    private static bool _isCustom;
     private static string _accentHex = DefaultAccent;
     private static string _mode = "dark";
-    private static string _themeColorHex = ThemeColorPresets.DefaultHex;
 
     public static bool IsLight => _isLight;
-    public static bool IsCustomMode => _isCustom;
     public static string CurrentAccentHex => _accentHex;
-    public static string CurrentThemeColorHex => _themeColorHex;
     public static string CurrentMode => _mode;
 
     public static event Action? ThemeChanged;
 
     public static void Apply(AppSettings settings)
     {
-        _mode = settings.CustomThemeEnabled ? "custom" : (settings.ThemeStandardMode is "light" or "system" ? settings.ThemeStandardMode : "dark");
-        _isCustom = _mode == "custom";
+        _mode = settings.ThemeStandardMode is "light" or "system" ? settings.ThemeStandardMode : "dark";
         _accentHex = settings.AccentCustomEnabled ? (NormalizeHex(settings.AccentColor) ?? DefaultAccent) : DefaultAccent;
-        _themeColorHex = ThemeColorPresets.Normalize(settings.CustomThemeColor);
-        Color themeColor = Parse(_themeColorHex);
-        if (_isCustom) _isLight = RelativeLuminance(themeColor) >= 0.42;
-        else _isLight = _mode == "light" || (_mode == "system" && IsSystemLight());
+        _isLight = _mode == "light" || (_mode == "system" && IsSystemLight());
 
         var resources = Application.Current?.Resources;
         if (resources == null) return;
 
         ActiveColors.Clear();
-        double tintScale = _isLight ? 1.15 : 0.92;
         foreach (var pair in Palette)
         {
             Color color = Parse(pair.Value[_isLight ? 1 : 0]);
-            if (_isCustom && CustomSurfaceTints.TryGetValue(pair.Key, out double amount))
-            {
-                color = Mix(color, themeColor, Math.Clamp(amount * tintScale, 0, 0.62));
-            }
             ActiveColors[pair.Key] = color;
             resources[pair.Key] = new SolidColorBrush(color);
         }
@@ -220,28 +147,12 @@ public static class ThemeService
             : settings.AppIconColorMode switch
             {
                 "brand" => Parse(DefaultAccent),
-                "accent" => accent,
                 "custom" => Parse(NormalizeHex(settings.CustomIconColor) ?? DefaultAccent),
-                _ => _isCustom ? themeColor : accent
+                _ => accent
             };
         if (RelativeLuminance(iconColor) < 0.22) iconColor = LightenUntil(iconColor, 0.34);
         resources["IconForegroundBrush"] = new SolidColorBrush(iconColor);
         resources["IconBackgroundBrush"] = new SolidColorBrush(_isLight ? Color.FromRgb(24, 26, 32) : Color.FromRgb(15, 17, 23));
-        Color edgeBase = _isCustom ? themeColor : accent;
-        Color edgeTint = _isLight ? DarkenUntil(edgeBase, 0.24) : LightenUntil(edgeBase, 0.60);
-        Color edgeColor = Mix(ActiveColors["BgBrush"], edgeTint, _isLight ? 0.60 : 0.84);
-        resources["WindowEdgeBrush"] = new SolidColorBrush(Color.FromArgb((byte)(_isLight ? 0xB4 : 0xE4), edgeColor.R, edgeColor.G, edgeColor.B));
-        var cardGlow = new DropShadowEffect
-        {
-            ShadowDepth = 0,
-            Direction = 0,
-            BlurRadius = 8,
-            Color = _isLight ? Colors.White : Colors.Black,
-            Opacity = _isLight ? 0.95 : 0.55,
-            RenderingBias = RenderingBias.Quality
-        };
-        cardGlow.Freeze();
-        resources["CardGlowEffect"] = cardGlow;
 
         ApplyCornerRadius();
         ThemeChanged?.Invoke();
@@ -251,9 +162,9 @@ public static class ThemeService
     {
         var resources = Application.Current?.Resources;
         if (resources == null) return;
-        resources["RadiusLarge"] = new CornerRadius(8);
-        resources["RadiusMedium"] = new CornerRadius(4);
-        resources["RadiusSmall"] = new CornerRadius(4);
+        resources["RadiusLarge"] = new CornerRadius(0);
+        resources["RadiusMedium"] = new CornerRadius(0);
+        resources["RadiusSmall"] = new CornerRadius(0);
     }
 
 
@@ -377,35 +288,4 @@ public static class AccentPresets
         string? normalized = ThemeService.NormalizeHex(hex);
         return All.FirstOrDefault(p => string.Equals(p.Hex, normalized, StringComparison.OrdinalIgnoreCase)) ?? All[0];
     }
-}
-
-public sealed class ThemeColorPreset
-{
-    public string Id { get; init; } = "";
-    public string Hex { get; init; } = "";
-    public string NameKey { get; init; } = "";
-}
-
-public static class ThemeColorPresets
-{
-    public const string DefaultHex = "#1E3A8A";
-
-    public static readonly ThemeColorPreset[] Curated =
-    {
-        new() { Id = "midnight", Hex = "#1E3A8A", NameKey = "theme.color.midnight" },
-        new() { Id = "forest", Hex = "#14532D", NameKey = "theme.color.forest" },
-        new() { Id = "plum", Hex = "#5B21B6", NameKey = "theme.color.plum" },
-        new() { Id = "ember", Hex = "#9A3412", NameKey = "theme.color.ember" },
-        new() { Id = "rose", Hex = "#F9A8D4", NameKey = "theme.color.rose" },
-        new() { Id = "sand", Hex = "#E6C99A", NameKey = "theme.color.sand" }
-    };
-
-    public static ThemeColorPreset? Find(string? hex)
-    {
-        string? normalized = ThemeService.NormalizeHex(hex);
-        if (normalized == null) return null;
-        return Curated.FirstOrDefault(p => string.Equals(p.Hex, normalized, StringComparison.OrdinalIgnoreCase));
-    }
-
-    public static string Normalize(string? hex) => ThemeService.NormalizeHex(hex) ?? DefaultHex;
 }

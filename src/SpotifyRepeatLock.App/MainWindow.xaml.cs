@@ -37,7 +37,7 @@ public partial class MainWindow : Window
         public bool Expanded { get; set; }
     }
 
-    private const string AppVersion = "v2.4.0";
+    private const string AppVersion = "v2.4.1";
     private static readonly string[] MenuControlKeys = { "controlTitle", "controlOne", "controlContext" };
     private static readonly string[] MenuNativeKeys = { "nativeTitle", "nativeOne", "nativeContext" };
     private static readonly IEasingFunction EaseOutCubic = CreateFrozenEase(EasingMode.EaseOut);
@@ -50,11 +50,8 @@ public partial class MainWindow : Window
     private Brush _mutedBrush => ThemeService.Brush("TextMutedBrush");
     private Brush _errorBrush => ThemeService.Brush("DangerBrush");
     private Brush _secondaryBrush => ThemeService.Brush("TextSecondaryBrush");
-    private readonly List<Button> _themePresetButtons = new();
     private readonly List<Button> _colorSwatchButtons = new();
     private readonly List<Button> _savedColorButtons = new();
-    private readonly List<Button> _savedThemeColorButtons = new();
-    private readonly List<Button> _themeColorSwatchButtons = new();
     private string _currentPage = "overview";
     private bool _cardHoverHooked;
     private bool _systemEventsHooked;
@@ -62,10 +59,6 @@ public partial class MainWindow : Window
     private bool _wheelSynced;
     private bool _wheelHooked;
     private bool _classicSynced;
-    private bool _themeWheelSynced;
-    private bool _themeWheelHooked;
-    private bool _themeClassicSynced;
-    private bool _customThemeExpanded;
     private bool _appIconExpanded;
     private bool _uiScaleExpanded;
     private bool _accentExpanded;
@@ -101,9 +94,6 @@ public partial class MainWindow : Window
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
 
-    private const double FallbackCornerRadius = 8;
-    private const double FallbackShadowMargin = 24;
-    private static readonly bool UseNativeCorners = Environment.OSVersion.Version.Build >= 22000 && Environment.GetEnvironmentVariable("SRL_FORCE_FALLBACK_ROUNDING") != "1";
 
 
     private static bool OfflineEdition
@@ -158,15 +148,6 @@ public partial class MainWindow : Window
         _settings = SettingsStore.Load();
         ThemeService.Apply(_settings);
         ThemeService.ThemeChanged += OnThemeChanged;
-        if (!UseNativeCorners)
-        {
-            AllowsTransparency = true;
-            Background = Brushes.Transparent;
-            Width += FallbackShadowMargin * 2;
-            Height += FallbackShadowMargin * 2;
-            MinWidth += FallbackShadowMargin * 2;
-            MinHeight += FallbackShadowMargin * 2;
-        }
         ApplyUiScale(_settings.UiScaleEnabled ? _settings.UiScale : 1.0, false);
         UpdateWindowIcon();
         try
@@ -211,11 +192,8 @@ public partial class MainWindow : Window
             IntPtr handle = new WindowInteropHelper(this).Handle;
             int dark = ThemeService.IsLight ? 0 : 1;
             DwmSetWindowAttribute(handle, 20, ref dark, sizeof(int));
-            if (UseNativeCorners)
-            {
-                int cornerPreference = 2;
-                DwmSetWindowAttribute(handle, 33, ref cornerPreference, sizeof(int));
-            }
+            int cornerPreference = 1;
+            DwmSetWindowAttribute(handle, 33, ref cornerPreference, sizeof(int));
         }
         catch
         {
@@ -252,47 +230,12 @@ public partial class MainWindow : Window
     private void UpdateWindowShape()
     {
         if (WindowSurface == null) return;
-        bool maximized = WindowState == WindowState.Maximized;
-        bool rounded = !UseNativeCorners && !maximized;
-        double scale = _uiScale > 0 ? _uiScale : 1.0;
-        if (WindowFrame != null) WindowFrame.Margin = rounded ? new Thickness(FallbackShadowMargin) : new Thickness(0);
-        if (WindowShadow != null)
-        {
-            WindowShadow.Visibility = rounded ? Visibility.Visible : Visibility.Collapsed;
-            WindowShadow.CornerRadius = new CornerRadius(rounded ? FallbackCornerRadius : 0);
-        }
-        if (rounded)
-        {
-            WindowSurface.Background = Brushes.Transparent;
-        }
-        else
-        {
-            WindowSurface.SetResourceReference(Border.BackgroundProperty, "BgBrush");
-        }
-        WindowSurface.CornerRadius = new CornerRadius(rounded ? FallbackCornerRadius : 0);
-        WindowSurface.BorderBrush = null;
-        WindowSurface.BorderThickness = new Thickness(0);
-        if (WindowEdge != null)
-        {
-            WindowEdge.Visibility = rounded ? Visibility.Visible : Visibility.Collapsed;
-            WindowEdge.CornerRadius = new CornerRadius(rounded ? FallbackCornerRadius : 0);
-
-        }
-        WindowSurface.Clip = null;
-        WindowSurface.OpacityMask = null;
+        WindowSurface.SetResourceReference(Border.BackgroundProperty, "BgBrush");
+        WindowSurface.CornerRadius = new CornerRadius(0);
         if (TitleBarBorder != null) TitleBarBorder.CornerRadius = new CornerRadius(0);
         if (SidebarBorder != null) SidebarBorder.CornerRadius = new CornerRadius(0);
         if (RootGrid == null) return;
-        RootGrid.OpacityMask = null;
-        if (rounded && RootGrid.ActualWidth > 0 && RootGrid.ActualHeight > 0)
-        {
-            double r = Math.Max(0, (FallbackCornerRadius - 1) / scale);
-            RootGrid.Clip = new RectangleGeometry(new Rect(0, 0, RootGrid.ActualWidth, RootGrid.ActualHeight), r, r);
-        }
-        else
-        {
-            RootGrid.Clip = null;
-        }
+        RootGrid.Clip = null;
     }
 
     private void UpdateWindowIcon()
@@ -453,44 +396,8 @@ public partial class MainWindow : Window
         ThemeLightDesc.Text = L.T("theme.mode.lightDesc");
         ThemeSystemTitle.Text = L.T("theme.mode.system");
         ThemeSystemDesc.Text = L.T("theme.mode.systemDesc");
-        ThemePresetTitle.Text = L.T("theme.preset.title");
-        ThemePresetDesc.Text = L.T("theme.preset.desc");
-        ThemePreviewTitle.Text = L.T("theme.preview.title");
-        ThemePreviewDesc.Text = L.T("theme.preview.desc");
-        ThemePreviewButtonText.Text = L.T("theme.preview.sample");
-        ThemePreviewTagText.Text = L.T("theme.preview.tag");
-        ThemeCustomTitle.Text = L.T("theme.custom.title");
-        ThemeCustomDesc.Text = L.T("theme.custom.desc");
-        ThemePickPreviewLabel.Text = L.T("color.classic.preview");
-        ThemePickModeWheel.Content = L.T("color.picker.wheel");
-        ThemePickModeClassic.Content = L.T("color.picker.classic");
-        ThemeBrightnessLabel.Text = L.T("color.wheel.brightness");
-        ThemeWheelHint.Text = L.T("color.wheel.hint");
-        System.Windows.Automation.AutomationProperties.SetName(ThemeWheel, L.T("color.wheel.title"));
-        System.Windows.Automation.AutomationProperties.SetHelpText(ThemeWheel, L.T("color.wheel.desc"));
-        System.Windows.Automation.AutomationProperties.SetName(ThemeSpectrum, L.T("color.classic.title"));
-        System.Windows.Automation.AutomationProperties.SetHelpText(ThemeSpectrum, L.T("color.classic.desc"));
-        ThemePickHueLabel.Text = L.T("color.classic.hue");
-        ThemePickSatLabel.Text = L.T("color.classic.sat");
-        ThemePickValLabel.Text = L.T("color.classic.val");
-        ThemePickRedLabel.Text = L.T("color.classic.red");
-        ThemePickGreenLabel.Text = L.T("color.classic.green");
-        ThemePickBlueLabel.Text = L.T("color.classic.blue");
-        ThemePickClassicApply.Content = L.T("color.apply");
-        ThemePickClassicAdd.Content = L.T("color.classic.add");
-        ThemeHexBox.ToolTip = L.T("color.placeholder");
-        ThemeApplyButton.Content = L.T("color.apply");
-        ThemeSaveButton.Content = L.T("color.save");
-        ThemeResetButton.Content = L.T("color.reset");
-        ThemeColorStatusText.Visibility = Visibility.Collapsed;
-        ThemePaletteTitle.Text = L.T("theme.custom.paletteTitle");
-        ThemePaletteDesc.Text = L.T("theme.custom.paletteDesc");
-        ThemeCustomSavedTitle.Text = L.T("theme.custom.savedTitle");
-        ThemeCustomSavedDesc.Text = L.T("color.saved.desc.theme");
-        ThemeCustomSavedEmpty.Text = L.T("theme.custom.savedEmpty");
         AppIconTitle.Text = L.T("theme.icon.title");
         AppIconDesc.Text = L.T("theme.icon.desc");
-        AppIconModeTheme.Content = L.T("theme.icon.theme");
         AppIconModeAccent.Content = L.T("theme.icon.accent");
         AppIconModeBrand.Content = L.T("theme.icon.brand");
         AppIconModeCustom.Content = L.T("theme.icon.custom");
@@ -498,8 +405,6 @@ public partial class MainWindow : Window
         IconColorApplyButton.Content = L.T("color.apply");
         System.Windows.Automation.AutomationProperties.SetName(AppIconCustomToggle, L.T("theme.icon.title"));
         System.Windows.Automation.AutomationProperties.SetName(AppIconExpandButton, L.T("theme.icon.title"));
-        System.Windows.Automation.AutomationProperties.SetName(CustomThemeToggle, L.T("theme.custom.title"));
-        System.Windows.Automation.AutomationProperties.SetName(CustomThemeExpandButton, L.T("theme.custom.title"));
         System.Windows.Automation.AutomationProperties.SetName(UiScaleToggle, L.T("theme.scale.title"));
         System.Windows.Automation.AutomationProperties.SetName(UiScaleExpandButton, L.T("theme.scale.title"));
         UiScale50.Content = "50%";
@@ -547,10 +452,7 @@ public partial class MainWindow : Window
         ColorSavedDesc.Text = L.T("color.saved.desc");
         ColorSavedEmpty.Text = L.T("color.saved.empty");
         ColorStatusText.Visibility = Visibility.Collapsed;
-        BuildThemePresetButtons();
         BuildColorSwatches();
-        BuildThemeColorSwatches();
-        BuildThemeCustomSavedButtons();
         BuildSavedColorButtons();
 
         AnimationTitle.Text = L.T("anim.title");
@@ -1783,25 +1685,17 @@ private Style? _cardBorderStyle;
             _cardBorderStyle = TryFindResource("CardBorder") as Style;
             _cardHoverHooked = true;
         }
-        if (_themePresetButtons.Count == 0) BuildThemePresetButtons();
         if (_colorSwatchButtons.Count == 0) BuildColorSwatches();
-        if (_themeColorSwatchButtons.Count == 0) BuildThemeColorSwatches();
         if (!_wheelHooked)
         {
             Wheel.ColorChanged += Wheel_ColorChanged;
             _wheelHooked = true;
-        }
-        if (!_themeWheelHooked)
-        {
-            ThemeWheel.ColorChanged += ThemeWheel_ColorChanged;
-            _themeWheelHooked = true;
         }
         if (!_iconWheelHooked)
         {
             IconWheel.ColorChanged += IconWheel_ColorChanged;
             _iconWheelHooked = true;
         }
-        BuildThemeCustomSavedButtons();
         BuildSavedColorButtons();
         SyncAppearanceUi();
         if (_settings.AnimationsEnabled) StartGlowAnimation();
@@ -1809,125 +1703,10 @@ private Style? _cardBorderStyle;
     }
 
     private string CurrentPickerMode => _settings.ColorPickerMode == "classic" ? "classic" : "wheel";
-    private string CurrentThemePickerMode => _settings.ThemePickerMode == "classic" ? "classic" : "wheel";
-
-    private string CurrentThemeEditingHex() => ThemeService.NormalizeHex(_settings.CustomThemeColor) ?? ThemeColorPresets.DefaultHex;
-
     private string AccentDisplayName(string hex)
     {
         var accent = AccentPresets.Find(hex);
         return string.Equals(accent.Hex, hex, StringComparison.OrdinalIgnoreCase) ? L.T(accent.NameKey) : L.T("color.customName");
-    }
-
-    private string ThemeDisplayName(string hex)
-    {
-        var themePreset = ThemeColorPresets.Find(hex);
-        return themePreset != null ? L.T(themePreset.NameKey) : L.T("color.theme.customName");
-    }
-
-    private void BuildThemePresetButtons()
-    {
-        ThemePresetPanel.Children.Clear();
-        _themePresetButtons.Clear();
-        foreach (var preset in ThemeColorPresets.Curated)
-        {
-            Color presetColor = ThemeService.Parse(preset.Hex);
-            var edge = Color.FromArgb(ThemeService.IsLight ? (byte)0x22 : (byte)0x2E, 255, 255, 255);
-            var dot = new Border
-            {
-                Width = 32,
-                Height = 32,
-                CornerRadius = new CornerRadius(8),
-                Background = new SolidColorBrush(presetColor),
-                BorderBrush = new SolidColorBrush(edge),
-                BorderThickness = new Thickness(1),
-                VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(0, 0, 9, 0)
-            };
-            var name = new TextBlock
-            {
-                Text = L.T(preset.NameKey),
-                FontSize = 12,
-                FontWeight = FontWeights.SemiBold,
-                VerticalAlignment = VerticalAlignment.Center
-            };
-            name.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
-            var hex = new TextBlock
-            {
-                Text = preset.Hex,
-                FontSize = 10,
-                FontFamily = new FontFamily("Consolas, Microsoft YaHei UI"),
-                VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(8, 1, 0, 0)
-            };
-            hex.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
-            var row = new StackPanel { Orientation = Orientation.Horizontal };
-            row.Children.Add(dot);
-            row.Children.Add(name);
-            row.Children.Add(hex);
-            var button = new Button
-            {
-                Style = (Style)FindResource("PresetButton"),
-                Content = row,
-                Uid = preset.Hex,
-                MinWidth = 178
-            };
-            System.Windows.Automation.AutomationProperties.SetName(button, L.T(preset.NameKey));
-            button.Click += ThemePreset_Click;
-            ThemePresetPanel.Children.Add(button);
-            _themePresetButtons.Add(button);
-        }
-    }
-
-    private void BuildThemeCustomSavedButtons()
-    {
-        if (ThemeCustomSavedPanel == null) return;
-        ThemeCustomSavedPanel.Children.Clear();
-        _savedThemeColorButtons.Clear();
-        var colors = _settings.SavedThemeColors ?? new List<string>();
-        foreach (string hex in colors)
-        {
-            var button = new Button
-            {
-                Style = (Style)FindResource("SwatchButton"),
-                Background = new SolidColorBrush(ThemeService.Parse(hex)),
-                Uid = hex,
-                ToolTip = hex + "  ·  " + L.T("color.saved.desc.theme")
-            };
-            System.Windows.Automation.AutomationProperties.SetName(button, hex);
-            button.Click += ThemeSavedColor_Click;
-            button.MouseRightButtonUp += ThemeSavedColor_RightClick;
-            ThemeCustomSavedPanel.Children.Add(button);
-            _savedThemeColorButtons.Add(button);
-        }
-        if (ThemeCustomSavedEmpty != null)
-        {
-            ThemeCustomSavedEmpty.Visibility = colors.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-        }
-        ThemeCustomSavedPanel.Visibility = colors.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
-        UpdateThemeSelection();
-    }
-
-    private void BuildThemeColorSwatches()
-    {
-        if (ThemeColorSwatchPanel == null) return;
-        ThemeColorSwatchPanel.Children.Clear();
-        _themeColorSwatchButtons.Clear();
-        foreach (var preset in AccentPresets.All)
-        {
-            string name = L.T(preset.NameKey);
-            var button = new Button
-            {
-                Style = (Style)FindResource("SwatchButton"),
-                Background = new SolidColorBrush(ThemeService.Parse(preset.Hex)),
-                Uid = preset.Hex,
-                ToolTip = name + " · " + preset.Hex
-            };
-            System.Windows.Automation.AutomationProperties.SetName(button, name);
-            button.Click += ThemeColorSwatch_Click;
-            ThemeColorSwatchPanel.Children.Add(button);
-            _themeColorSwatchButtons.Add(button);
-        }
     }
 
     private void BuildColorSwatches()
@@ -1956,12 +1735,9 @@ private Style? _cardBorderStyle;
         if (ThemeDark == null) return;
         bool prev = _suppressEvents;
         _suppressEvents = true;
-        bool customTheme = _settings.CustomThemeEnabled && _settings.ThemeMode == "custom";
-        ThemeDark.IsChecked = !customTheme && _settings.ThemeMode == "dark";
-        ThemeLight.IsChecked = !customTheme && _settings.ThemeMode == "light";
-        ThemeSystem.IsChecked = !customTheme && _settings.ThemeMode == "system";
-        CustomThemeToggle.IsChecked = _settings.CustomThemeEnabled;
-        AppIconModeTheme.IsChecked = _settings.AppIconColorMode != "accent" && _settings.AppIconColorMode != "brand" && _settings.AppIconColorMode != "custom";
+        ThemeDark.IsChecked = _settings.ThemeMode == "dark";
+        ThemeLight.IsChecked = _settings.ThemeMode == "light";
+        ThemeSystem.IsChecked = _settings.ThemeMode == "system";
         AppIconModeAccent.IsChecked = _settings.AppIconColorMode == "accent";
         AppIconModeBrand.IsChecked = _settings.AppIconColorMode == "brand";
         AppIconModeCustom.IsChecked = _settings.AppIconColorMode == "custom";
@@ -1986,14 +1762,9 @@ private Style? _cardBorderStyle;
         string pickerMode = CurrentPickerMode;
         ColorModeWheel.IsChecked = pickerMode != "classic";
         ColorModeClassic.IsChecked = pickerMode == "classic";
-        string themePickerMode = CurrentThemePickerMode;
-        ThemePickModeWheel.IsChecked = themePickerMode != "classic";
-        ThemePickModeClassic.IsChecked = themePickerMode == "classic";
         SyncIconColorPickerUi();
         _suppressEvents = prev;
         ApplyColorPickerMode(pickerMode, false);
-        ApplyThemeColorPickerMode(themePickerMode, false);
-        ThemePreviewMode.Text = L.T(ThemeService.IsCustomMode ? "theme.mode.customShort" : (ThemeService.IsLight ? "theme.mode.light" : "theme.mode.dark"));
         SyncFoldUi();
         UpdateThemeSelection();
         UpdateColorPreview();
@@ -2001,18 +1772,15 @@ private Style? _cardBorderStyle;
 
     private void SyncFoldUi()
     {
-        if (CustomThemeBody == null) return;
-        bool customTheme = _settings.CustomThemeEnabled;
+        if (AppIconBody == null) return;
         bool icon = _settings.AppIconCustomEnabled;
         bool scale = _settings.UiScaleEnabled;
         bool accent = _settings.AccentCustomEnabled;
         bool anim = _settings.AnimationsEnabled;
-        CustomThemeToggleState.Text = L.T(customTheme ? "state.on" : "state.off");
         AppIconToggleState.Text = L.T(icon ? "state.on" : "state.off");
         UiScaleToggleState.Text = L.T(scale ? "state.on" : "state.off");
         AccentCustomToggleState.Text = L.T(accent ? "state.on" : "state.off");
         AnimationToggleState.Text = L.T(anim ? "state.on" : "state.off");
-        SetFold(CustomThemeBody, CustomThemeExpandButton, CustomThemeChevronRotate, customTheme, _customThemeExpanded);
         SetFold(AppIconBody, AppIconExpandButton, AppIconChevronRotate, icon, _appIconExpanded);
         SetFold(UiScaleBody, UiScaleExpandButton, UiScaleChevronRotate, scale, _uiScaleExpanded);
         SetFold(AccentCustomBody, AccentExpandButton, AccentChevronRotate, accent, _accentExpanded);
@@ -2175,22 +1943,7 @@ private Style? _cardBorderStyle;
 
     private void UpdateThemeSelection()
     {
-        if (ThemePreviewMode != null) ThemePreviewMode.Text = L.T(ThemeService.IsCustomMode ? "theme.mode.customShort" : (ThemeService.IsLight ? "theme.mode.light" : "theme.mode.dark"));
-        bool customActive = _settings.CustomThemeEnabled && _settings.ThemeMode == "custom";
-        string themeHex = CurrentThemeEditingHex();
         string accentHex = ThemeService.CurrentAccentHex;
-        foreach (var button in _themePresetButtons)
-        {
-            button.Tag = customActive && string.Equals(button.Uid, themeHex, StringComparison.OrdinalIgnoreCase) ? "selected" : null;
-        }
-        foreach (var button in _themeColorSwatchButtons)
-        {
-            button.Tag = customActive && string.Equals(button.Uid, themeHex, StringComparison.OrdinalIgnoreCase) ? "selected" : null;
-        }
-        foreach (var button in _savedThemeColorButtons)
-        {
-            button.Tag = customActive && string.Equals(button.Uid, themeHex, StringComparison.OrdinalIgnoreCase) ? "selected" : null;
-        }
         foreach (var button in _colorSwatchButtons)
         {
             button.Tag = string.Equals(button.Uid, accentHex, StringComparison.OrdinalIgnoreCase) ? "selected" : null;
@@ -2199,32 +1952,6 @@ private Style? _cardBorderStyle;
         {
             button.Tag = string.Equals(button.Uid, accentHex, StringComparison.OrdinalIgnoreCase) ? "selected" : null;
         }
-        UpdateThemeCustomUi();
-    }
-
-    private void UpdateThemeCustomUi()
-    {
-        if (ThemeCustomSwatch == null) return;
-        string editHex = CurrentThemeEditingHex();
-        ThemeCustomSwatch.Background = new SolidColorBrush(ThemeService.Parse(editHex));
-        bool custom = _settings.CustomThemeEnabled && _settings.ThemeMode == "custom";
-        ThemeCustomStatus.Text = custom
-            ? string.Format(L.T("theme.custom.statusCustom"), ThemeService.CurrentThemeColorHex)
-            : L.T("theme.custom.statusStandard");
-        if (!ThemeHexBox.IsKeyboardFocusWithin && !string.Equals(ThemeHexBox.Text, editHex, StringComparison.OrdinalIgnoreCase))
-        {
-            SetThemeHexBoxSilently(editHex);
-        }
-        UpdateThemePickerPreview(editHex);
-        SyncThemePickersFromHex(editHex);
-    }
-
-    private void UpdateThemePickerPreview(string hex)
-    {
-        if (ThemePickPreviewSwatch == null) return;
-        ThemePickPreviewSwatch.Background = new SolidColorBrush(ThemeService.Parse(hex));
-        ThemePickPreviewHex.Text = hex;
-        ThemePickPreviewName.Text = ThemeDisplayName(hex);
     }
 
     private void UpdateColorPreview()
@@ -2581,14 +2308,6 @@ private Style? _cardBorderStyle;
         ColorStatusText.Visibility = Visibility.Visible;
     }
 
-    private void ShowThemeStatus(string text, bool error)
-    {
-        if (ThemeColorStatusText == null) return;
-        ThemeColorStatusText.Text = text;
-        ThemeColorStatusText.SetResourceReference(TextBlock.ForegroundProperty, error ? "DangerBrush" : "TextSecondaryBrush");
-        ThemeColorStatusText.Visibility = Visibility.Visible;
-    }
-
     private void ApplyAccent(string hex, string? status)
     {
         string? normalized = ThemeService.NormalizeHex(hex);
@@ -2601,372 +2320,21 @@ private Style? _cardBorderStyle;
         if (status != null) ShowColorStatus(status, false);
     }
 
-    private void ApplyThemeColor(string hex, string? status)
-    {
-        string? normalized = ThemeService.NormalizeHex(hex);
-        if (normalized == null) return;
-        _settings.CustomThemeColor = normalized;
-        _settings.CustomThemeEnabled = true;
-        _settings.ThemeMode = "custom";
-        SettingsStore.Save(_settings);
-        ThemeService.Apply(_settings);
-        UpdateThemeSelection();
-        if (status != null) ShowThemeStatus(status, false);
-    }
-
-    private void ApplyThemeColorPickerMode(string mode, bool animate)
-    {
-        if (ThemePickPickerTitle == null || ThemePickWheelPanel == null || ThemePickClassicPanel == null) return;
-        bool classic = mode == "classic";
-        ThemePickPickerTitle.Text = L.T(classic ? "color.classic.title" : "color.wheel.title");
-        ThemePickPickerDesc.Text = L.T(classic ? "color.classic.desc" : "color.wheel.desc");
-        FrameworkElement show = classic ? ThemePickClassicPanel : ThemePickWheelPanel;
-        FrameworkElement hide = classic ? ThemePickWheelPanel : ThemePickClassicPanel;
-        hide.Visibility = Visibility.Collapsed;
-        if (show.Visibility != Visibility.Visible)
-        {
-            show.Visibility = Visibility.Visible;
-            if (animate && _settings.AnimationsEnabled && IsLoaded)
-            {
-                show.BeginAnimation(OpacityProperty, null);
-                var ease = EaseOutCubic;
-                show.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(AnimDurationMs(200))) { EasingFunction = ease });
-            }
-            else
-            {
-                show.BeginAnimation(OpacityProperty, null);
-                show.Opacity = 1;
-            }
-        }
-    }
-
-    private void ThemeColorPickerMode_Checked(object sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents || !IsLoaded || sender is not RadioButton button || button.Tag is not string mode) return;
-        if (mode is not ("wheel" or "classic")) return;
-        if (_settings.ThemePickerMode == mode) return;
-        _settings.ThemePickerMode = mode;
-        SettingsStore.Save(_settings);
-        ApplyThemeColorPickerMode(mode, true);
-        string hex = ThemeService.NormalizeHex(ThemeHexBox.Text) ?? CurrentThemeEditingHex();
-        SyncThemePickersFromHex(hex);
-    }
-
-    private void SyncThemeWheelFromHex(string hex)
-    {
-        if (ThemeWheel == null || ThemeBrightnessSlider == null) return;
-        Color color = ThemeService.Parse(hex);
-        ColorWheel.RgbToHsv(color, out _, out _, out double value);
-        bool prev = _themeWheelSynced;
-        _themeWheelSynced = true;
-        try
-        {
-            ThemeWheel.SetColor(color);
-            ThemeBrightnessSlider.Value = Math.Round(value * 100);
-            if (ThemeBrightnessValue != null) ThemeBrightnessValue.Text = $"{(int)Math.Round(ThemeBrightnessSlider.Value)}%";
-        }
-        finally
-        {
-            _themeWheelSynced = prev;
-        }
-    }
-
-    private void ThemeWheel_ColorChanged(object? sender, EventArgs e)
-    {
-        if (_themeWheelSynced || ThemeWheel == null || ThemeHexBox == null) return;
-        string hex = ColorToHex(ThemeWheel.SelectedColor);
-        SetThemeHexBoxSilently(hex);
-        UpdateThemePickerPreview(hex);
-        SyncThemeClassicFromHex(hex);
-    }
-
-    private void SetThemeHexBoxSilently(string hex)
-    {
-        if (ThemeHexBox == null) return;
-        bool prev = _suppressEvents;
-        _suppressEvents = true;
-        ThemeHexBox.Text = hex;
-        _suppressEvents = prev;
-    }
-
-    private void SyncThemePickersFromHex(string hex)
-    {
-        SyncThemeWheelFromHex(hex);
-        SyncThemeClassicFromHex(hex);
-    }
-
-    private void SyncThemeClassicFromHex(string hex)
-    {
-        if (ThemeSpectrum == null) return;
-        Color color = ThemeService.Parse(hex);
-        bool prev = _themeClassicSynced;
-        _themeClassicSynced = true;
-        try
-        {
-            ThemeSpectrum.SetColor(color);
-            FillThemeClassicFields(color, null);
-            UpdateThemePickerPreview(hex);
-        }
-        finally
-        {
-            _themeClassicSynced = prev;
-        }
-    }
-
-    private void FillThemeClassicFields(Color color, TextBox? skip)
-    {
-        ColorWheel.RgbToHsv(color, out double h, out double s, out double v);
-        int hue = (int)Math.Round(h) % 360;
-        int sat = (int)Math.Round(s * 100);
-        int val = (int)Math.Round(v * 100);
-        SetClassicBox(ThemePickHueBox, hue.ToString(), skip);
-        SetClassicBox(ThemePickSatBox, sat.ToString(), skip);
-        SetClassicBox(ThemePickValBox, val.ToString(), skip);
-        SetClassicBox(ThemePickRedBox, color.R.ToString(), skip);
-        SetClassicBox(ThemePickGreenBox, color.G.ToString(), skip);
-        SetClassicBox(ThemePickBlueBox, color.B.ToString(), skip);
-    }
-
-    private void PreviewThemeColorInput()
-    {
-        string? normalized = ThemeService.NormalizeHex(ThemeHexBox.Text);
-        if (normalized == null) return;
-        UpdateThemePickerPreview(normalized);
-        SyncThemePickersFromHex(normalized);
-    }
-
-    private void ThemeHexBox_TextChanged(object sender, TextChangedEventArgs e)
-    {
-        if (_suppressEvents || !IsLoaded) return;
-        PreviewThemeColorInput();
-    }
-
-    private void ThemeHexBox_KeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.Key != Key.Enter) return;
-        ApplyThemeFromInput();
-        e.Handled = true;
-    }
-
-    private void ThemeApplyButton_Click(object sender, RoutedEventArgs e) => ApplyThemeFromInput();
-
-    private void ThemeClassicApplyButton_Click(object sender, RoutedEventArgs e) => ApplyThemeFromInput();
-
-    private void ApplyThemeFromInput()
-    {
-        string? normalized = ThemeService.NormalizeHex(ThemeHexBox.Text);
-        if (normalized == null)
-        {
-            ShowThemeStatus(L.T("color.invalid"), true);
-            return;
-        }
-        ApplyThemeColor(normalized, string.Format(L.T("color.theme.applied"), normalized));
-    }
-
-    private void ThemeSaveButton_Click(object sender, RoutedEventArgs e) => SaveCurrentThemeColor();
-
-    private void ThemeClassicAddButton_Click(object sender, RoutedEventArgs e) => SaveCurrentThemeColor();
-
-    private void SaveCurrentThemeColor()
-    {
-        string? normalized = ThemeService.NormalizeHex(ThemeHexBox.Text);
-        if (normalized == null)
-        {
-            ShowThemeStatus(L.T("color.invalid"), true);
-            return;
-        }
-        var saved = _settings.SavedThemeColors ??= new List<string>();
-        if (saved.Any(c => string.Equals(c, normalized, StringComparison.OrdinalIgnoreCase)))
-        {
-            ShowThemeStatus(L.T("color.savedExists"), false);
-            return;
-        }
-        if (saved.Count >= 24)
-        {
-            ShowThemeStatus(L.T("color.savedMax"), true);
-            return;
-        }
-        saved.Add(normalized);
-        SettingsStore.Save(_settings);
-        BuildThemeCustomSavedButtons();
-        ShowThemeStatus(string.Format(L.T("color.savedDone"), normalized), false);
-    }
-
-    private void ThemeResetButton_Click(object sender, RoutedEventArgs e)
-    {
-        _settings.CustomThemeColor = ThemeColorPresets.DefaultHex;
-        _settings.CustomThemeEnabled = true;
-        _settings.ThemeMode = "custom";
-        SettingsStore.Save(_settings);
-        ThemeService.Apply(_settings);
-        UpdateThemeSelection();
-        ShowThemeStatus(string.Format(L.T("color.theme.resetDone"), ThemeColorPresets.DefaultHex), false);
-    }
-
-    private void ThemeColorSwatch_Click(object sender, RoutedEventArgs e)
-    {
-        if (sender is Button button && button.Uid is string hex)
-        {
-            string? normalized = ThemeService.NormalizeHex(hex);
-            if (normalized == null) return;
-            ApplyThemeColor(normalized, string.Format(L.T("color.theme.applied"), normalized));
-        }
-    }
-
-    private void ThemeSpectrum_ColorChanged(object? sender, EventArgs e)
-    {
-        if (_themeClassicSynced || ThemeSpectrum == null || ThemeHexBox == null) return;
-        Color color = ThemeSpectrum.SelectedColor;
-        string hex = ColorToHex(color);
-        bool prev = _themeClassicSynced;
-        _themeClassicSynced = true;
-        try
-        {
-            FillThemeClassicFields(color, null);
-            SetThemeHexBoxSilently(hex);
-            UpdateThemePickerPreview(hex);
-        }
-        finally
-        {
-            _themeClassicSynced = prev;
-        }
-    }
-
-    private void ThemeClassicHsvBox_TextChanged(object sender, TextChangedEventArgs e)
-    {
-        if (_themeClassicSynced || ThemeSpectrum == null || !IsLoaded) return;
-        if (!TryReadNumericBox(ThemePickHueBox, 0, 360, out int h)) return;
-        if (!TryReadNumericBox(ThemePickSatBox, 0, 100, out int s)) return;
-        if (!TryReadNumericBox(ThemePickValBox, 0, 100, out int v)) return;
-        Color color = ColorWheel.FromHsv(h, s / 100.0, v / 100.0);
-        string hex = ColorToHex(color);
-        bool prev = _themeClassicSynced;
-        _themeClassicSynced = true;
-        try
-        {
-            ThemeSpectrum.SetHsv(h, s / 100.0, v / 100.0);
-            FillThemeClassicFields(color, sender as TextBox);
-            SetThemeHexBoxSilently(hex);
-            UpdateThemePickerPreview(hex);
-        }
-        finally
-        {
-            _themeClassicSynced = prev;
-        }
-    }
-
-    private void ThemeClassicRgbBox_TextChanged(object sender, TextChangedEventArgs e)
-    {
-        if (_themeClassicSynced || ThemeSpectrum == null || !IsLoaded) return;
-        if (!TryReadNumericBox(ThemePickRedBox, 0, 255, out int r)) return;
-        if (!TryReadNumericBox(ThemePickGreenBox, 0, 255, out int g)) return;
-        if (!TryReadNumericBox(ThemePickBlueBox, 0, 255, out int b)) return;
-        Color color = Color.FromRgb((byte)r, (byte)g, (byte)b);
-        string hex = ColorToHex(color);
-        bool prev = _themeClassicSynced;
-        _themeClassicSynced = true;
-        try
-        {
-            ThemeSpectrum.SetColor(color);
-            FillThemeClassicFields(color, sender as TextBox);
-            SetThemeHexBoxSilently(hex);
-            UpdateThemePickerPreview(hex);
-        }
-        finally
-        {
-            _themeClassicSynced = prev;
-        }
-    }
-
-    private void ThemeClassicBox_LostFocus(object sender, RoutedEventArgs e)
-    {
-        if (ThemeSpectrum == null) return;
-        SyncThemeClassicFromHex(ColorToHex(ThemeSpectrum.SelectedColor));
-    }
-
-    private void ThemeClassicBox_KeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.Key != Key.Enter) return;
-        ThemeClassicBox_LostFocus(sender, e);
-        e.Handled = true;
-    }
-
-    private void ThemeBrightnessSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
-    {
-        if (ThemeBrightnessValue != null) ThemeBrightnessValue.Text = $"{(int)Math.Round(e.NewValue)}%";
-        if (_themeWheelSynced || ThemeWheel == null || !IsLoaded) return;
-        ThemeWheel.Brightness = Math.Clamp(e.NewValue / 100.0, 0, 1);
-    }
-
-    private void ThemeSavedColor_Click(object sender, RoutedEventArgs e)
-    {
-        if (sender is Button button && button.Uid is string hex)
-        {
-            string? normalized = ThemeService.NormalizeHex(hex);
-            if (normalized != null) ApplyThemeColor(normalized, string.Format(L.T("color.theme.applied"), normalized));
-        }
-    }
-
-    private void ThemeSavedColor_RightClick(object sender, MouseButtonEventArgs e)
-    {
-        if (sender is Button button && button.Uid is string hex)
-        {
-            string? normalized = ThemeService.NormalizeHex(hex);
-            if (normalized != null && _settings.SavedThemeColors.RemoveAll(c => string.Equals(c, normalized, StringComparison.OrdinalIgnoreCase)) > 0)
-            {
-                SettingsStore.Save(_settings);
-                BuildThemeCustomSavedButtons();
-                ShowThemeStatus(string.Format(L.T("color.savedRemoved"), normalized), false);
-            }
-            e.Handled = true;
-        }
-    }
-
     private void ThemeMode_Checked(object sender, RoutedEventArgs e)
     {
         if (_suppressEvents || !IsLoaded || sender is not RadioButton button || button.Tag is not string mode) return;
         if (mode is not ("dark" or "light" or "system")) return;
-        if (!_settings.CustomThemeEnabled && _settings.ThemeMode == mode && _settings.ThemeStandardMode == mode) return;
-        _settings.CustomThemeEnabled = false;
-        _customThemeExpanded = false;
+        if (_settings.ThemeMode == mode) return;
         _settings.ThemeStandardMode = mode;
         _settings.ThemeMode = mode;
         SettingsStore.Save(_settings);
         ThemeService.Apply(_settings);
     }
 
-    private void CustomThemeToggle_Changed(object sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents || !IsLoaded || _settings == null || CustomThemeToggle == null) return;
-        bool value = CustomThemeToggle.IsChecked == true;
-        if (_settings.CustomThemeEnabled == value) return;
-        _settings.CustomThemeEnabled = value;
-        if (value)
-        {
-            _settings.ThemeMode = "custom";
-            _customThemeExpanded = true;
-        }
-        else
-        {
-            _customThemeExpanded = false;
-            _settings.ThemeMode = _settings.ThemeStandardMode is "light" or "system" ? _settings.ThemeStandardMode : "dark";
-        }
-        SettingsStore.Save(_settings);
-        ThemeService.Apply(_settings);
-    }
-
-    private void CustomThemeExpandButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (_settings == null || !_settings.CustomThemeEnabled) return;
-        _customThemeExpanded = !_customThemeExpanded;
-        SyncFoldUi();
-        AnimateChevron(CustomThemeChevronRotate, _customThemeExpanded, _settings.AnimationsEnabled && IsLoaded);
-    }
-
     private void AppIconMode_Checked(object sender, RoutedEventArgs e)
     {
         if (_suppressEvents || !IsLoaded || sender is not RadioButton button || button.Tag is not string mode) return;
-        if (mode is not ("theme" or "accent" or "brand" or "custom")) return;
+        if (mode is not ("accent" or "brand" or "custom")) return;
         if (_settings.AppIconColorMode == mode && _settings.AppIconCustomEnabled) return;
         _settings.AppIconColorMode = mode;
         _settings.AppIconCustomEnabled = true;
@@ -3059,14 +2427,6 @@ private Style? _cardBorderStyle;
         _animationExpanded = !_animationExpanded;
         SyncFoldUi();
         AnimateChevron(AnimationChevronRotate, _animationExpanded, _settings.AnimationsEnabled && IsLoaded);
-    }
-
-    private void ThemePreset_Click(object sender, RoutedEventArgs e)
-    {
-        if (sender is Button button && button.Uid is string hex)
-        {
-            ApplyThemeColor(hex, string.Format(L.T("color.theme.applied"), hex));
-        }
     }
 
     private void ColorSwatch_Click(object sender, RoutedEventArgs e)
@@ -3175,8 +2535,6 @@ private Style? _cardBorderStyle;
         SyncAppearanceUi();
         Wheel?.InvalidateVisual();
         Spectrum?.InvalidateVisual();
-        ThemeWheel?.InvalidateVisual();
-        ThemeSpectrum?.InvalidateVisual();
         UpdateWindowIcon();
         UpdateWindowShape();
     }

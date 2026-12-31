@@ -16,12 +16,8 @@ public sealed class AppSettings
     public string ActiveMenuProfile { get; set; } = "";
     public string ThemeMode { get; set; } = "dark";
     public string ThemeStandardMode { get; set; } = "dark";
-    public bool CustomThemeEnabled { get; set; }
     public string AccentColor { get; set; } = "#38BDF8";
     public bool AccentCustomEnabled { get; set; } = true;
-    public string CustomThemeColor { get; set; } = "#5B21B6";
-    public string ThemePickerMode { get; set; } = "wheel";
-    public List<string> SavedThemeColors { get; set; } = new();
     public string AppIconColorMode { get; set; } = "theme";
     public bool AppIconCustomEnabled { get; set; } = true;
     public string CustomIconColor { get; set; } = "#1ED760";
@@ -99,29 +95,11 @@ public static class SettingsStore
                     data.MenuProfiles = data.MenuProfiles.Where(p => p != null && !string.IsNullOrWhiteSpace(p.Name)).ToList();
                     foreach (var profile in data.MenuProfiles) profile.Config ??= new MenuConfig();
                     data.ActiveMenuProfile ??= "";
-                    if (data.ThemeMode is not ("dark" or "light" or "system" or "custom")) data.ThemeMode = "dark";
                     if (data.ThemeStandardMode is not ("dark" or "light" or "system")) data.ThemeStandardMode = "dark";
-                    if (data.ThemeMode == "custom") data.CustomThemeEnabled = true;
-                    if (data.CustomThemeEnabled)
-                    {
-                        data.ThemeMode = "custom";
-                    }
-                    else
-                    {
-                        if (data.ThemeMode != "custom") data.ThemeStandardMode = data.ThemeMode;
-                        data.ThemeMode = data.ThemeStandardMode;
-                    }
+                    if (data.ThemeMode is not ("dark" or "light" or "system")) data.ThemeMode = data.ThemeStandardMode;
+                    data.ThemeStandardMode = data.ThemeMode;
                     data.AccentColor = ThemeService.NormalizeHex(data.AccentColor) ?? "";
-                    data.CustomThemeColor = ThemeService.NormalizeHex(data.CustomThemeColor) ?? (data.ThemeMode == "custom" ? ThemeColorPresets.DefaultHex : "");
-                    if (data.ThemePickerMode is not ("wheel" or "classic")) data.ThemePickerMode = "wheel";
-                    data.SavedThemeColors = (data.SavedThemeColors ?? new List<string>())
-                        .Select(ThemeService.NormalizeHex)
-                        .Where(c => c != null)
-                        .Select(c => c!)
-                        .Distinct(StringComparer.OrdinalIgnoreCase)
-                        .Take(24)
-                        .ToList();
-                    if (data.AppIconColorMode is not ("theme" or "accent" or "brand" or "custom")) data.AppIconColorMode = "accent";
+                    if (data.AppIconColorMode is not ("accent" or "brand" or "custom")) data.AppIconColorMode = "accent";
                     data.CustomIconColor = ThemeService.NormalizeHex(data.CustomIconColor) ?? ThemeService.DefaultAccent;
                     double[] scales = { 0.5, 0.75, 0.85, 0.95, 1.0 };
                     if (double.IsNaN(data.UiScale) || double.IsInfinity(data.UiScale)) data.UiScale = 1.0;

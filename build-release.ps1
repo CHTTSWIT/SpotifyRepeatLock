@@ -1,11 +1,11 @@
-param(
+﻿param(
     [string]$DotNet = 'dotnet',
     [string]$Configuration = 'Release'
 )
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $MyInvocation.MyCommand.Path
-$version = '2.4.0'
+$version = '2.4.1'
 $spicetifyVersion = '2.46.7'
 $spicetifySha = 'C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E'
 $spicetifyUrl = "https://github.com/spicetify/cli/releases/download/v$spicetifyVersion/spicetify-$spicetifyVersion-windows-x64.zip"
@@ -61,6 +61,7 @@ function Build-Edition {
         '-p:IncludeNativeLibrariesForSelfExtract=true',
         '-p:EnableCompressionInSingleFile=false',
         '-p:DebugType=none',
+        '-p:SatelliteResourceLanguages=en',
         '-p:DebugSymbols=false',
         "-p:BundleSpicetify=$bundleValue",
         '-o', $stage,

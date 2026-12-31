@@ -20,9 +20,9 @@ A modern Windows desktop utility for locking Spotify's repeat-one and repeat-all
 
 | Overview | Feature settings |
 | :---: | :---: |
-| ![Overview in English](assets/screenshot-en.png?v=6) | ![Feature settings in English](assets/screenshot-features-en.png?v=6) |
+| ![Overview in English](assets/screenshot-en.png?v=7) | ![Feature settings in English](assets/screenshot-features-en.png?v=7) |
 | **Profiles** | **About** |
-| ![Profiles page in English](assets/screenshot-config-en.png?v=6) | ![About page in English](assets/screenshot-about-en.png?v=6) |
+| ![Profiles page in English](assets/screenshot-config-en.png?v=7) | ![About page in English](assets/screenshot-about-en.png?v=7) |
 
 Online showcase: [SpotifyRepeatLock · Feature Showcase](https://chttswit.github.io/SpotifyRepeatLock/showcase.html?lang=en&v=9)
 
@@ -30,15 +30,17 @@ Online showcase: [SpotifyRepeatLock · Feature Showcase](https://chttswit.github
 
 ### Appearance and Interface
 
-- Rebuilt the theme system with Light, Dark, Follow System, and custom theme colors.
-- Theme color and accent color are configured independently, with a color wheel, classic palette, HSV / RGB / HEX input, and saved colors.
-- Added outer-window corner rounding and card rounding controls with unified inner and outer corner transitions.
+- Theme supports Dark, Light, and Follow System.
+- Accent color is configured independently with a color wheel, classic palette, HSV / RGB / HEX input, and saved colors.
+- All interface elements use sharp right-angle borders and crisp edge lines.
 - Added interface content scaling at 50% / 75% / 85% / 95% / 100%. Only interface content is scaled while the window size remains unchanged.
 - Added animation settings: master switch, animation speed, page transition effect, and startup animation toggle.
-- Upgraded the app icon with options to follow the theme color, accent color, classic Spotify green, or a custom color.
-- Theme, accent color, app icon, corners, interface scaling, and animations use a master switch with a collapsible secondary menu.
+- Upgraded the app icon with options to follow the accent color, classic Spotify green, or a custom color.
+- Accent color, app icon, interface scaling, and animations use a master switch with a collapsible secondary menu.
 - Refactored rendering and animations and optimized window resize, page transition, and hover performance.
-- Redesigned the interface around a warm graphite scale with a single accent color: the primary button is now a light solid, the accent color marks only the selection bar, switches and status lamps; the sidebar is a compact navigation rail with an unboxed footer, and the overview is a status readout list with indicator lamps; removed gradient surfaces, ambient glows and button gloss, nested corner radii proportionally, simplified motion to short transitions, and shortened the splash screen to about 2 seconds.
+- Redesigned the interface around a warm graphite scale with a single accent color: the primary button is now a light solid, the accent color marks only the selection bar, switches and status lamps; the sidebar is a compact navigation rail with an unboxed footer, and the overview is a status readout list with indicator lamps; removed gradient surfaces, ambient glows and button gloss, switched all interface elements to sharp right-angle borders, simplified motion to short transitions, and shortened the splash screen to about 2 seconds.
+- Removed custom theme colors and the live preview section to simplify the interface and settings.
+- Switched to a native opaque window and removed window shadow and glow effects, enabled single-file compression, and trimmed unused satellite resources for a smaller package and smoother rendering and animations.
 - Added project GitHub links in the sidebar and About page.
 
 ### Repeat Locking and Menus
@@ -65,12 +67,12 @@ Online showcase: [SpotifyRepeatLock · Feature Showcase](https://chttswit.github
 
 ## Download and Edition Comparison
 
-Download `v2.4.0` from [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases):
+Download `v2.4.1` from [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases):
 
 | Edition | File | Spicetify source | Network needed during install |
 | --- | --- | --- | --- |
-| Lite | `SpotifyRepeatLock-v2.4.0-Lite.7z` | Downloads from the official Spicetify GitHub repository when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
-| Offline Full | `SpotifyRepeatLock-v2.4.0-Offline-Full.7z` | Embeds the official Spicetify 2.46.7 Windows x64 archive | Not needed at all |
+| Lite | `SpotifyRepeatLock-v2.4.1-Lite.7z` | Downloads from the official Spicetify GitHub repository when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
+| Offline Full | `SpotifyRepeatLock-v2.4.1-Offline-Full.7z` | Embeds the official Spicetify 2.46.7 Windows x64 archive | Not needed at all |
 
 Both editions are self-contained single-file applications for `win-x64` and do not require a separate .NET runtime. Archives use maximum 7-Zip LZMA2 compression. Extract and run `SpotifyRepeatLock.exe`.
 
