@@ -2,14 +2,14 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Application.Resources>
-        <SolidColorBrush x:Key="BgBrush" Color="#101114"/>
+        <SolidColorBrush x:Key="BgBrush" Color="#111110"/>
         <SolidColorBrush x:Key="WindowEdgeBrush" Color="#1FFFFFFF"/>
         <SolidColorBrush x:Key="IconForegroundBrush" Color="#1ED760"/>
         <SolidColorBrush x:Key="IconBackgroundBrush" Color="#0F1117"/>
-        <SolidColorBrush x:Key="TitleBarBrush" Color="#15161A"/>
-        <SolidColorBrush x:Key="SidebarBrush" Color="#15161A"/>
-        <SolidColorBrush x:Key="CardBrush" Color="#1A1B1F"/>
-        <SolidColorBrush x:Key="CardBorderBrush" Color="#2A2C31"/>
+        <SolidColorBrush x:Key="TitleBarBrush" Color="#131312"/>
+        <SolidColorBrush x:Key="SidebarBrush" Color="#131312"/>
+        <SolidColorBrush x:Key="CardBrush" Color="#1B1B19"/>
+        <SolidColorBrush x:Key="CardBorderBrush" Color="#2D2C28"/>
         <SolidColorBrush x:Key="AccentBrush" Color="#1ED760"/>
         <SolidColorBrush x:Key="AccentTextBrush" Color="#1ED760"/>
         <SolidColorBrush x:Key="AccentHoverBrush" Color="#3BE477"/>
@@ -20,73 +20,78 @@
         <SolidColorBrush x:Key="AccentGradientBrush" Color="#1ED760"/>
         <SolidColorBrush x:Key="AccentGlowBrush" Color="#001ED760"/>
         <SolidColorBrush x:Key="AccentGlowSoftBrush" Color="#001ED760"/>
-        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F3F4F6"/>
-        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A2A7B0"/>
-        <SolidColorBrush x:Key="TextMutedBrush" Color="#7B818B"/>
-        <SolidColorBrush x:Key="DangerBrush" Color="#F28B82"/>
-        <SolidColorBrush x:Key="WarningBrush" Color="#E8B26A"/>
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F2F0EA"/>
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#B4B1A7"/>
+        <SolidColorBrush x:Key="TextMutedBrush" Color="#85827A"/>
+        <SolidColorBrush x:Key="DangerBrush" Color="#F08A7E"/>
+        <SolidColorBrush x:Key="WarningBrush" Color="#E7B36B"/>
         <SolidColorBrush x:Key="SuccessBrush" Color="#1ED760"/>
-        <SolidColorBrush x:Key="BorderSubtleBrush" Color="#25272C"/>
-        <SolidColorBrush x:Key="PanelBrush" Color="#17181C"/>
-        <SolidColorBrush x:Key="PanelBorderBrush" Color="#26282D"/>
-        <SolidColorBrush x:Key="InsetBrush" Color="#121316"/>
-        <SolidColorBrush x:Key="InsetBorderBrush" Color="#24262B"/>
-        <SolidColorBrush x:Key="InsetDeepBrush" Color="#0D0E10"/>
-        <SolidColorBrush x:Key="InsetDeepBorderBrush" Color="#1F2125"/>
-        <SolidColorBrush x:Key="InputBgBrush" Color="#121316"/>
-        <SolidColorBrush x:Key="InputBorderBrush" Color="#2B2D33"/>
-        <SolidColorBrush x:Key="InputHoverBorderBrush" Color="#3E4148"/>
-        <SolidColorBrush x:Key="NeutralBgBrush" Color="#1F2126"/>
-        <SolidColorBrush x:Key="NeutralBorderBrush" Color="#2E3137"/>
-        <SolidColorBrush x:Key="PopupBorderBrush" Color="#3A3D44"/>
-        <SolidColorBrush x:Key="InfoBrush" Color="#8FD7FF"/>
-        <SolidColorBrush x:Key="InfoSoftBrush" Color="#1A2430"/>
-        <SolidColorBrush x:Key="ApplyBarBg" Color="#14171A"/>
-        <SolidColorBrush x:Key="ApplyBarBorder" Color="#262A2F"/>
-        <SolidColorBrush x:Key="ApplyHintBrush" Color="#A2A7B0"/>
-        <SolidColorBrush x:Key="SubButtonForeground" Color="#EDEFF2"/>
-        <SolidColorBrush x:Key="SubButtonBg" Color="#22242A"/>
-        <SolidColorBrush x:Key="SubButtonBorder" Color="#34373E"/>
-        <SolidColorBrush x:Key="SubButtonHoverBg" Color="#2A2D34"/>
-        <SolidColorBrush x:Key="SubButtonHoverBorder" Color="#454952"/>
-        <SolidColorBrush x:Key="SubButtonPressedBg" Color="#1B1D21"/>
-        <SolidColorBrush x:Key="GhostHoverBg" Color="#22242A"/>
-        <SolidColorBrush x:Key="GhostPressedBg" Color="#1B1D21"/>
-        <SolidColorBrush x:Key="IconButtonForeground" Color="#A2A7B0"/>
-        <SolidColorBrush x:Key="IconButtonHoverBg" Color="#22242A"/>
-        <SolidColorBrush x:Key="IconButtonPressedBg" Color="#1A1C20"/>
-        <SolidColorBrush x:Key="NavHoverBg" Color="#1B1D22"/>
-        <SolidColorBrush x:Key="NavCheckedBg" Color="#15211C"/>
-        <SolidColorBrush x:Key="SegmentBg" Color="#17181C"/>
-        <SolidColorBrush x:Key="SegmentBorder" Color="#2B2D33"/>
-        <SolidColorBrush x:Key="SegmentHoverBorder" Color="#454952"/>
-        <SolidColorBrush x:Key="SegmentCheckedFg" Color="#F3F4F6"/>
-        <SolidColorBrush x:Key="LangCardBg" Color="#1A1B1F"/>
-        <SolidColorBrush x:Key="LangCardBorder" Color="#2A2C31"/>
-        <SolidColorBrush x:Key="LangCardHoverBg" Color="#1F2126"/>
-        <SolidColorBrush x:Key="LangCardHoverBorder" Color="#3A3D44"/>
-        <SolidColorBrush x:Key="SwitchTrackOff" Color="#33363D"/>
+        <SolidColorBrush x:Key="BorderSubtleBrush" Color="#262521"/>
+        <SolidColorBrush x:Key="PanelBrush" Color="#181816"/>
+        <SolidColorBrush x:Key="PanelBorderBrush" Color="#2A2925"/>
+        <SolidColorBrush x:Key="InsetBrush" Color="#161614"/>
+        <SolidColorBrush x:Key="InsetBorderBrush" Color="#2A2925"/>
+        <SolidColorBrush x:Key="InsetDeepBrush" Color="#0E0E0D"/>
+        <SolidColorBrush x:Key="InsetDeepBorderBrush" Color="#232220"/>
+        <SolidColorBrush x:Key="InputBgBrush" Color="#151513"/>
+        <SolidColorBrush x:Key="InputBorderBrush" Color="#302F2B"/>
+        <SolidColorBrush x:Key="InputHoverBorderBrush" Color="#47453F"/>
+        <SolidColorBrush x:Key="NeutralBgBrush" Color="#22221F"/>
+        <SolidColorBrush x:Key="NeutralBorderBrush" Color="#33322D"/>
+        <SolidColorBrush x:Key="PopupBorderBrush" Color="#403E38"/>
+        <SolidColorBrush x:Key="InfoBrush" Color="#A8CBE8"/>
+        <SolidColorBrush x:Key="InfoSoftBrush" Color="#22221F"/>
+        <SolidColorBrush x:Key="ApplyBarBg" Color="#151514"/>
+        <SolidColorBrush x:Key="ApplyBarBorder" Color="#2A2925"/>
+        <SolidColorBrush x:Key="ApplyHintBrush" Color="#B4B1A7"/>
+        <SolidColorBrush x:Key="SubButtonForeground" Color="#EDEBE4"/>
+        <SolidColorBrush x:Key="SubButtonBg" Color="#262521"/>
+        <SolidColorBrush x:Key="SubButtonBorder" Color="#383631"/>
+        <SolidColorBrush x:Key="SubButtonHoverBg" Color="#2E2D28"/>
+        <SolidColorBrush x:Key="SubButtonHoverBorder" Color="#4A4841"/>
+        <SolidColorBrush x:Key="SubButtonPressedBg" Color="#1E1D1A"/>
+        <SolidColorBrush x:Key="GhostHoverBg" Color="#262521"/>
+        <SolidColorBrush x:Key="GhostPressedBg" Color="#1E1D1A"/>
+        <SolidColorBrush x:Key="IconButtonForeground" Color="#B4B1A7"/>
+        <SolidColorBrush x:Key="IconButtonHoverBg" Color="#262521"/>
+        <SolidColorBrush x:Key="IconButtonPressedBg" Color="#1D1C19"/>
+        <SolidColorBrush x:Key="NavHoverBg" Color="#1F1F1C"/>
+        <SolidColorBrush x:Key="NavCheckedBg" Color="#181816"/>
+        <SolidColorBrush x:Key="SegmentBg" Color="#171715"/>
+        <SolidColorBrush x:Key="SegmentBorder" Color="#302F2B"/>
+        <SolidColorBrush x:Key="SegmentHoverBorder" Color="#4A4841"/>
+        <SolidColorBrush x:Key="SegmentCheckedFg" Color="#F2F0EA"/>
+        <SolidColorBrush x:Key="LangCardBg" Color="#1B1B19"/>
+        <SolidColorBrush x:Key="LangCardBorder" Color="#2D2C28"/>
+        <SolidColorBrush x:Key="LangCardHoverBg" Color="#22221F"/>
+        <SolidColorBrush x:Key="LangCardHoverBorder" Color="#403E38"/>
+        <SolidColorBrush x:Key="SwitchTrackOff" Color="#3A3833"/>
         <SolidColorBrush x:Key="SwitchThumb" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="ScrollThumbBrush" Color="#3A3D44"/>
-        <SolidColorBrush x:Key="ListBg" Color="#121316"/>
-        <SolidColorBrush x:Key="ListItemHoverBg" Color="#22242A"/>
+        <SolidColorBrush x:Key="ScrollThumbBrush" Color="#45433D"/>
+        <SolidColorBrush x:Key="ListBg" Color="#151513"/>
+        <SolidColorBrush x:Key="ListItemHoverBg" Color="#262521"/>
         <SolidColorBrush x:Key="ListItemSelectedBg" Color="#163322"/>
         <SolidColorBrush x:Key="ListItemSelectedBorder" Color="#1F5C3A"/>
-        <SolidColorBrush x:Key="PickerTileBg" Color="#1A1B1F"/>
-        <SolidColorBrush x:Key="PickerTileBorder" Color="#2A2C31"/>
-        <SolidColorBrush x:Key="PickerTileHoverBg" Color="#24262C"/>
-        <SolidColorBrush x:Key="PickerTileHoverBorder" Color="#42464E"/>
-        <SolidColorBrush x:Key="PickerTilePressedBg" Color="#15161A"/>
-        <SolidColorBrush x:Key="PickerButtonHoverBg" Color="#1F2126"/>
-        <SolidColorBrush x:Key="PickerButtonPressedBg" Color="#15161A"/>
-        <SolidColorBrush x:Key="LogTextBrush" Color="#9AA0AA"/>
-        <SolidColorBrush x:Key="DangerTextBrush" Color="#FF9A9A"/>
-        <SolidColorBrush x:Key="DangerButtonBg" Color="#29171A"/>
-        <SolidColorBrush x:Key="DangerButtonBorder" Color="#4B252B"/>
-        <SolidColorBrush x:Key="DangerButtonHoverBg" Color="#3A1D22"/>
-        <SolidColorBrush x:Key="DangerButtonHoverBorder" Color="#6A323B"/>
-        <SolidColorBrush x:Key="DangerButtonPressedBg" Color="#221215"/>
+        <SolidColorBrush x:Key="PickerTileBg" Color="#1B1B19"/>
+        <SolidColorBrush x:Key="PickerTileBorder" Color="#2D2C28"/>
+        <SolidColorBrush x:Key="PickerTileHoverBg" Color="#262521"/>
+        <SolidColorBrush x:Key="PickerTileHoverBorder" Color="#4A4841"/>
+        <SolidColorBrush x:Key="PickerTilePressedBg" Color="#171614"/>
+        <SolidColorBrush x:Key="PickerButtonHoverBg" Color="#22221F"/>
+        <SolidColorBrush x:Key="PickerButtonPressedBg" Color="#171614"/>
+        <SolidColorBrush x:Key="LogTextBrush" Color="#9C988E"/>
+        <SolidColorBrush x:Key="DangerTextBrush" Color="#F0A9A0"/>
+        <SolidColorBrush x:Key="DangerButtonBg" Color="#2A1B19"/>
+        <SolidColorBrush x:Key="DangerButtonBorder" Color="#3E2A27"/>
+        <SolidColorBrush x:Key="DangerButtonHoverBg" Color="#33211E"/>
+        <SolidColorBrush x:Key="DangerButtonHoverBorder" Color="#5E3A34"/>
+        <SolidColorBrush x:Key="DangerButtonPressedBg" Color="#221615"/>
         <SolidColorBrush x:Key="SelectionBrush" Color="#1D4B31"/>
+        <SolidColorBrush x:Key="PrimaryButtonBgBrush" Color="#F2F0EA"/>
+        <SolidColorBrush x:Key="PrimaryButtonHoverBrush" Color="#FFFFFD"/>
+        <SolidColorBrush x:Key="PrimaryButtonPressedBrush" Color="#D8D5CA"/>
+        <SolidColorBrush x:Key="PrimaryButtonForegroundBrush" Color="#16150F"/>
+        <SolidColorBrush x:Key="NavBarBrush" Color="#1ED760"/>
         <SolidColorBrush x:Key="GlowTopBrush" Color="#00000000"/>
         <SolidColorBrush x:Key="GlowBottomBrush" Color="#00000000"/>
         <SolidColorBrush x:Key="WindowGlowTopBrush" Color="#00000000"/>
@@ -107,8 +112,8 @@
         </Style>
 
         <Style x:Key="PrimaryButton" TargetType="Button">
-            <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}"/>
-            <Setter Property="Background" Value="{DynamicResource AccentGradientBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryButtonForegroundBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource PrimaryButtonBgBrush}"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Height" Value="42"/>
@@ -126,10 +131,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bg" Property="Background" Value="{DynamicResource AccentHoverBrush}"/>
+                                <Setter TargetName="Bg" Property="Background" Value="{DynamicResource PrimaryButtonHoverBrush}"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Bg" Property="Background" Value="{DynamicResource AccentPressedBrush}"/>
+                                <Setter TargetName="Bg" Property="Background" Value="{DynamicResource PrimaryButtonPressedBrush}"/>
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
@@ -398,7 +403,7 @@
 
         <Style x:Key="DangerButton" TargetType="Button">
             <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}"/>
-            <Setter Property="Background" Value="{DynamicResource DangerButtonBg}"/>
+            <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderBrush" Value="{DynamicResource DangerButtonBorder}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="FontSize" Value="12.5"/>
@@ -535,21 +540,21 @@
 
         <Style x:Key="NavRadio" TargetType="RadioButton">
             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
-            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="FontSize" Value="13"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="Root" Background="Transparent" CornerRadius="{DynamicResource RadiusMedium}" Margin="10,2" Height="44">
+                        <Border x:Name="Root" Background="Transparent" CornerRadius="{DynamicResource RadiusSmall}" Margin="8,1" Height="34">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="3"/>
+                                    <ColumnDefinition Width="2"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <Border x:Name="Bar" Grid.Column="0" Width="3" Height="16" CornerRadius="1.5" Background="{DynamicResource AccentBrush}" Visibility="Collapsed" VerticalAlignment="Center"/>
-                                <ContentPresenter Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                                <Border x:Name="Bar" Grid.Column="0" Width="2" Height="14" CornerRadius="1" Background="{DynamicResource NavBarBrush}" Visibility="Collapsed" VerticalAlignment="Center"/>
+                                <ContentPresenter Grid.Column="1" Margin="11,0,8,0" VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
                             </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -570,21 +575,21 @@
 
         <Style x:Key="NavSubRadio" TargetType="RadioButton">
             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
-            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontSize" Value="12"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="Root" Background="Transparent" CornerRadius="{DynamicResource RadiusSmall}" Margin="0,1,10,1" Height="36">
+                        <Border x:Name="Root" Background="Transparent" CornerRadius="{DynamicResource RadiusSmall}" Margin="0,1,8,1" Height="30">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="3"/>
+                                    <ColumnDefinition Width="2"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <Border x:Name="Bar" Grid.Column="0" Width="3" Height="14" CornerRadius="1.5" Background="{DynamicResource AccentBrush}" Visibility="Collapsed" VerticalAlignment="Center"/>
-                                <ContentPresenter Grid.Column="1" Margin="23,0,10,0" VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                                <Border x:Name="Bar" Grid.Column="0" Width="2" Height="12" CornerRadius="1" Background="{DynamicResource NavBarBrush}" Visibility="Collapsed" VerticalAlignment="Center"/>
+                                <ContentPresenter Grid.Column="1" Margin="22,0,8,0" VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
                             </Grid>
                         </Border>
                         <ControlTemplate.Triggers>

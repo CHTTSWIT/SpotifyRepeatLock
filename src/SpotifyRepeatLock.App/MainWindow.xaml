@@ -10,7 +10,7 @@
         AllowsTransparency="True"
         ResizeMode="CanResize"
         Background="Transparent"
-        FontFamily="Microsoft YaHei UI, Segoe UI"
+        FontFamily="Bahnschrift, Microsoft JhengHei UI, Microsoft YaHei UI, Segoe UI"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True"
         TextOptions.TextFormattingMode="Display"
@@ -113,28 +113,24 @@
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <StackPanel Margin="20,24,20,16">
-                            <controls:BrandIcon Width="44" Height="44" HorizontalAlignment="Left"/>
-                            <TextBlock Text="SpotifyRepeatLock" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,4"/>
-                            <TextBlock x:Name="BrandTagline" Foreground="{DynamicResource TextMutedBrush}" FontSize="12"/>
-                        </StackPanel>
+                        <TextBlock x:Name="BrandTagline" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" FontWeight="Medium" Margin="20,20,20,8"/>
                         <ScrollViewer Grid.Row="1" Margin="0,8,0,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
                         <StackPanel Margin="0,0,0,6">
                             <RadioButton x:Name="NavOverview" GroupName="Nav" Style="{StaticResource NavRadio}" Tag="overview" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
                                     <TextBlock x:Name="NavOverviewText" FontSize="13" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavFeatures" GroupName="Nav" Style="{StaticResource NavRadio}" Tag="features" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
                                     <TextBlock x:Name="NavFeaturesText" FontSize="13" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton x:Name="NavConfig" GroupName="Nav" Style="{StaticResource NavRadio}" Tag="config" Checked="Nav_Checked">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE8FD;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <TextBlock Text="&#xE8FD;" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
                                     <TextBlock x:Name="NavConfigText" FontSize="13" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </RadioButton>
@@ -145,7 +141,7 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
                                     <TextBlock x:Name="NavAboutText" Grid.Column="1" FontSize="13" VerticalAlignment="Center"/>
                                     <TextBlock x:Name="NavAboutChevron" Grid.Column="2" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10" VerticalAlignment="Center" Margin="0,0,2,0" RenderTransformOrigin="0.5,0.5">
                                         <TextBlock.RenderTransform>
@@ -154,7 +150,7 @@
                                     </TextBlock>
                                 </Grid>
                             </RadioButton>
-                            <StackPanel x:Name="AboutSubNav" Margin="14,0,0,0" Visibility="Collapsed" Opacity="0">
+                            <StackPanel x:Name="AboutSubNav" Margin="10,0,0,0" Visibility="Collapsed" Opacity="0">
                                 <StackPanel.RenderTransform>
                                     <TranslateTransform x:Name="AboutSubTransform" Y="-6"/>
                                 </StackPanel.RenderTransform>
@@ -185,120 +181,84 @@
                             </StackPanel>
                         </StackPanel>
                         </ScrollViewer>
-                        <Border Grid.Row="2" Margin="14,0,14,14" Background="{DynamicResource PanelBrush}" CornerRadius="{DynamicResource RadiusLarge}" Padding="14,12" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1">
-                            <StackPanel>
-                                <StackPanel Orientation="Horizontal">
-                                    <Ellipse Width="7" Height="7" Fill="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                    <TextBlock x:Name="SidebarEditionText" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" FontWeight="SemiBold"/>
-                                </StackPanel>
-                                <TextBlock x:Name="SidebarEditionDesc" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="15"/>
-                                <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,10,0,8"/>
-                                <TextBlock x:Name="SidebarVersionText" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" FontFamily="Consolas, Microsoft YaHei UI"/>
-                                <Button x:Name="SidebarGithubButton" Style="{StaticResource GhostButton}" Height="28" Padding="8,0" HorizontalAlignment="Left" Margin="-8,4,0,0" Foreground="{DynamicResource TextSecondaryBrush}" Click="SidebarGithubButton_Click"/>
+                        <StackPanel Grid.Row="2" Margin="20,0,20,16">
+                            <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,0,0,12"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="6" Height="6" Fill="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock x:Name="SidebarEditionText" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" FontWeight="Medium"/>
                             </StackPanel>
-                        </Border>
+                            <TextBlock x:Name="SidebarEditionDesc" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="14,4,0,0" LineHeight="15"/>
+                            <TextBlock x:Name="SidebarVersionText" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" FontFamily="Cascadia Mono, Consolas" Margin="0,10,0,0"/>
+                            <Button x:Name="SidebarGithubButton" Style="{StaticResource GhostButton}" Height="26" Padding="8,0" HorizontalAlignment="Left" Margin="-8,2,0,0" Foreground="{DynamicResource TextSecondaryBrush}" Click="SidebarGithubButton_Click"/>
+                        </StackPanel>
                     </Grid>
                 </Border>
 
                 <ScrollViewer x:Name="PageScroll" Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <Grid Margin="32,24,30,26">
                         <StackPanel x:Name="OverviewPage" Visibility="Visible">
-                            <StackPanel Orientation="Horizontal">
-                                <Border Width="4" Height="24" CornerRadius="2" Background="{DynamicResource AccentGradientBrush}" Margin="0,0,12,0"/>
-                                <TextBlock x:Name="OverviewTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="28" FontWeight="SemiBold"/>
-                            </StackPanel>
+                            <TextBlock x:Name="OverviewTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="24" FontWeight="SemiBold"/>
                             <TextBlock x:Name="OverviewSubtitle" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" LineHeight="19" MaxWidth="700" HorizontalAlignment="Left" Margin="0,8,0,0"/>
 
-                            <Grid Margin="0,20,0,0">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-
-                                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource CardBorder}" Padding="16" Margin="0,0,8,12">
-                                    <Grid>
+                            <Border Style="{StaticResource CardBorder}" Padding="0" Margin="0,20,0,0">
+                                <StackPanel>
+                                    <Grid Margin="20,14">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="20"/>
+                                            <ColumnDefinition Width="128"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Width="36" Height="36" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource InsetBrush}" VerticalAlignment="Top" Margin="0,0,12,0">
-                                            <TextBlock Text="&#xE768;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        </Border>
-                                        <StackPanel Grid.Column="1">
-                                            <Grid>
-                                                <TextBlock x:Name="SpotifyLabel" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" FontWeight="Medium"/>
-                                                <Ellipse x:Name="SpotifyDot" Width="8" Height="8" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,2,0"/>
-                                            </Grid>
-                                            <TextBlock x:Name="SpotifyStatus" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0"/>
-                                            <TextBlock x:Name="SpotifyDetail" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="15"/>
+                                        <Ellipse x:Name="SpotifyDot" Width="8" Height="8" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="SpotifyLabel" Grid.Column="1" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,1,8,0"/>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock x:Name="SpotifyStatus" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold"/>
+                                            <TextBlock x:Name="SpotifyDetail" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0" LineHeight="15"/>
                                         </StackPanel>
                                     </Grid>
-                                </Border>
-
-                                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource CardBorder}" Padding="16" Margin="8,0,0,12">
-                                    <Grid>
+                                    <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="20,0"/>
+                                    <Grid Margin="20,14">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="20"/>
+                                            <ColumnDefinition Width="128"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Width="36" Height="36" CornerRadius="{DynamicResource RadiusSmall}" Background="{DynamicResource InsetBrush}" VerticalAlignment="Top" Margin="0,0,12,0">
-                                            <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        </Border>
-                                        <StackPanel Grid.Column="1">
-                                            <Grid>
-                                                <TextBlock x:Name="SpicetifyLabel" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" FontWeight="Medium"/>
-                                                <Ellipse x:Name="SpicetifyDot" Width="8" Height="8" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,2,0"/>
-                                            </Grid>
-                                            <TextBlock x:Name="SpicetifyStatus" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0"/>
-                                            <TextBlock x:Name="SpicetifyDetail" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="15"/>
+                                        <Ellipse x:Name="SpicetifyDot" Width="8" Height="8" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="SpicetifyLabel" Grid.Column="1" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,1,8,0"/>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock x:Name="SpicetifyStatus" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold"/>
+                                            <TextBlock x:Name="SpicetifyDetail" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0" LineHeight="15"/>
                                         </StackPanel>
                                     </Grid>
-                                </Border>
-
-                                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource CardBorder}" Padding="16" Margin="0,0,8,0">
-                                    <Grid>
+                                    <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="20,0"/>
+                                    <Grid Margin="20,14">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="20"/>
+                                            <ColumnDefinition Width="128"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Width="36" Height="36" CornerRadius="{DynamicResource RadiusSmall}" Background="{DynamicResource InsetBrush}" VerticalAlignment="Top" Margin="0,0,12,0">
-                                            <TextBlock Text="&#xE8EE;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        </Border>
-                                        <StackPanel Grid.Column="1">
-                                            <Grid>
-                                                <TextBlock x:Name="ExtensionLabel" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" FontWeight="Medium"/>
-                                                <Ellipse x:Name="ExtensionDot" Width="8" Height="8" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,2,0"/>
-                                            </Grid>
-                                            <TextBlock x:Name="ExtensionStatus" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0"/>
-                                            <TextBlock x:Name="ExtensionDetail" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="15"/>
+                                        <Ellipse x:Name="ExtensionDot" Width="8" Height="8" Fill="{DynamicResource AccentBrush}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="ExtensionLabel" Grid.Column="1" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,1,8,0"/>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock x:Name="ExtensionStatus" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold"/>
+                                            <TextBlock x:Name="ExtensionDetail" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0" LineHeight="15"/>
                                         </StackPanel>
                                     </Grid>
-                                </Border>
-
-                                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource CardBorder}" Padding="16" Margin="8,0,0,0">
-                                    <Grid>
+                                    <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="20,0"/>
+                                    <Grid Margin="20,14">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="20"/>
+                                            <ColumnDefinition Width="128"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Border Width="36" Height="36" CornerRadius="{DynamicResource RadiusMedium}" Background="{DynamicResource InsetBrush}" VerticalAlignment="Top" Margin="0,0,12,0">
-                                            <TextBlock Text="&#xE9E9;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        </Border>
-                                        <StackPanel Grid.Column="1">
-                                            <Grid>
-                                                <TextBlock x:Name="ConfigLabel" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" FontWeight="Medium"/>
-                                                <Ellipse x:Name="ConfigDot" Width="8" Height="8" Fill="{DynamicResource InfoBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,2,0"/>
-                                            </Grid>
-                                            <TextBlock x:Name="ConfigStatus" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0"/>
-                                            <TextBlock x:Name="ConfigDetail" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="15"/>
+                                        <Ellipse x:Name="ConfigDot" Width="8" Height="8" Fill="{DynamicResource InfoBrush}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="ConfigLabel" Grid.Column="1" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,1,8,0"/>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock x:Name="ConfigStatus" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="14" FontWeight="SemiBold"/>
+                                            <TextBlock x:Name="ConfigDetail" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0" LineHeight="15"/>
                                         </StackPanel>
                                     </Grid>
-                                </Border>
-                            </Grid>
+                                </StackPanel>
+                            </Border>
 
                             <Border Style="{StaticResource CardBorder}" Padding="20,16" Margin="0,12,0,0">
                                 <StackPanel>
@@ -340,10 +300,7 @@
                         </StackPanel>
 
                         <StackPanel x:Name="FeaturesPage" Visibility="Collapsed">
-                            <StackPanel Orientation="Horizontal">
-                                <Border Width="4" Height="24" CornerRadius="2" Background="{DynamicResource AccentGradientBrush}" Margin="0,0,12,0"/>
-                                <TextBlock x:Name="FeaturesTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="28" FontWeight="SemiBold"/>
-                            </StackPanel>
+                            <TextBlock x:Name="FeaturesTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="24" FontWeight="SemiBold"/>
                             <TextBlock x:Name="FeaturesSubtitle" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" LineHeight="19" MaxWidth="700" HorizontalAlignment="Left" Margin="0,8,0,0"/>
 
                             <Border Style="{StaticResource CardBorder}" Padding="20,16" Margin="0,20,0,0">
@@ -780,10 +737,7 @@
                         </StackPanel>
 
                         <StackPanel x:Name="ConfigPage" Visibility="Collapsed">
-                            <StackPanel Orientation="Horizontal">
-                                <Border Width="4" Height="24" CornerRadius="2" Background="{DynamicResource AccentGradientBrush}" Margin="0,0,12,0"/>
-                                <TextBlock x:Name="ConfigTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="28" FontWeight="SemiBold"/>
-                            </StackPanel>
+                            <TextBlock x:Name="ConfigTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="24" FontWeight="SemiBold"/>
                             <TextBlock x:Name="ConfigSubtitle" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" LineHeight="19" MaxWidth="700" HorizontalAlignment="Left" Margin="0,8,0,0"/>
 
                             <Border Style="{StaticResource CardBorder}" Padding="20" Margin="0,20,0,0">
@@ -824,10 +778,7 @@
                         </StackPanel>
 
                         <StackPanel x:Name="AboutPage" Visibility="Collapsed">
-                            <StackPanel Orientation="Horizontal">
-                                <Border Width="4" Height="24" CornerRadius="2" Background="{DynamicResource AccentGradientBrush}" Margin="0,0,12,0"/>
-                                <TextBlock x:Name="AboutTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="28" FontWeight="SemiBold"/>
-                            </StackPanel>
+                            <TextBlock x:Name="AboutTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="24" FontWeight="SemiBold"/>
                             <TextBlock x:Name="AboutSubtitle" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" LineHeight="19" MaxWidth="700" HorizontalAlignment="Left" Margin="0,8,0,0"/>
 
                             <Border Style="{StaticResource CardBorder}" Padding="20" Margin="0,20,0,0">
@@ -899,10 +850,7 @@
                         </StackPanel>
 
                         <StackPanel x:Name="ThemePage" Visibility="Collapsed">
-                            <StackPanel Orientation="Horizontal">
-                                <Border Width="4" Height="24" CornerRadius="2" Background="{DynamicResource AccentGradientBrush}" Margin="0,0,12,0"/>
-                                <TextBlock x:Name="ThemeTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="28" FontWeight="SemiBold"/>
-                            </StackPanel>
+                            <TextBlock x:Name="ThemeTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="24" FontWeight="SemiBold"/>
                             <TextBlock x:Name="ThemeSubtitle" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" LineHeight="19" MaxWidth="700" HorizontalAlignment="Left" Margin="0,8,0,0"/>
 
                             <Border Style="{StaticResource CardBorder}" Padding="20,16" Margin="0,20,0,0">
@@ -1381,10 +1329,7 @@
                         </StackPanel>
 
                         <StackPanel x:Name="ColorPage" Visibility="Collapsed">
-                            <StackPanel Orientation="Horizontal">
-                                <Border Width="4" Height="24" CornerRadius="2" Background="{DynamicResource AccentGradientBrush}" Margin="0,0,12,0"/>
-                                <TextBlock x:Name="ColorTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="28" FontWeight="SemiBold"/>
-                            </StackPanel>
+                            <TextBlock x:Name="ColorTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="24" FontWeight="SemiBold"/>
                             <TextBlock x:Name="ColorSubtitle" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" LineHeight="19" MaxWidth="700" HorizontalAlignment="Left" Margin="0,8,0,0"/>
 
                             <Border Style="{StaticResource CardBorder}" Padding="20" Margin="0,20,0,0">
@@ -1545,10 +1490,7 @@
                         </StackPanel>
 
                         <StackPanel x:Name="AnimationPage" Visibility="Collapsed">
-                            <StackPanel Orientation="Horizontal">
-                                <Border Width="4" Height="24" CornerRadius="2" Background="{DynamicResource AccentGradientBrush}" Margin="0,0,12,0"/>
-                                <TextBlock x:Name="AnimationTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="28" FontWeight="SemiBold"/>
-                            </StackPanel>
+                            <TextBlock x:Name="AnimationTitle" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="24" FontWeight="SemiBold"/>
                             <TextBlock x:Name="AnimationSubtitle" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" LineHeight="19" MaxWidth="700" HorizontalAlignment="Left" Margin="0,8,0,0"/>
 
                             <Border Style="{StaticResource CardBorder}" Padding="20,16" Margin="0,20,0,0">

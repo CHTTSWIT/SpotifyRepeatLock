@@ -20,9 +20,9 @@
 
 | 概览 | 功能设置 |
 | :---: | :---: |
-| ![简体中文 - 概览](assets/screenshot-zh.png?v=4) | ![简体中文 - 功能设置](assets/screenshot-features-zh.png?v=4) |
+| ![简体中文 - 概览](assets/screenshot-zh.png?v=5) | ![简体中文 - 功能设置](assets/screenshot-features-zh.png?v=5) |
 | **配置方案** | **关于软件** |
-| ![简体中文 - 配置方案](assets/screenshot-config-zh.png?v=4) | ![简体中文 - 关于软件](assets/screenshot-about-zh.png?v=4) |
+| ![简体中文 - 配置方案](assets/screenshot-config-zh.png?v=5) | ![简体中文 - 关于软件](assets/screenshot-about-zh.png?v=5) |
 
 在线功能展示: [SpotifyRepeatLock · 完整功能展示](https://chttswit.github.io/SpotifyRepeatLock/showcase.html?lang=zh&v=8)
 
@@ -38,7 +38,7 @@
 - 升级应用图标, 支持跟随主题色, 强调色, 经典 Spotify 绿色或自定义颜色.
 - 主题, 强调色, 应用图标, 圆角, 界面缩放与动画统一采用总开关加可折叠二级菜单.
 - 重构界面渲染与动画, 优化窗口尺寸变化, 页面切换与悬停性能.
-- 界面重做为中性石墨色阶与单一强调色体系: 去除渐变表面, 氛围光晕与按钮高光, 卡片与控件统一扁平化, 圆角按嵌套比例逐级收敛, 动画精简为短时过渡, 开场动画缩短为约 2 秒.
+- 界面重做为暖调石墨色阶与单一强调色体系: 主按钮改为浅色实体, 强调色只用于选中条, 开关与状态指示灯; 侧边栏改为紧凑导航栏加无边框底栏, 概览改为带指示灯的状态读数列表; 去除渐变表面, 氛围光晕与按钮高光, 圆角按嵌套比例逐级收敛, 动画精简为短时过渡, 开场动画缩短为约 2 秒.
 - 侧边栏与关于页面提供项目 GitHub 链接.
 
 ### 循环锁定与菜单
@@ -65,12 +65,12 @@
 
 ## 下载与版本选择
 
-前往 [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases) 下载 `v2.4.0`:
+前往 [Releases](https://github.com/CHTTSWIT/SpotifyRepeatLock/releases) 下载 `v2.5.0`:
 
 | 版本 | 文件名 | Spicetify 来源 | 安装时是否需要联网 |
 | --- | --- | --- | --- |
-| 简洁版 Lite | `SpotifyRepeatLock-v2.4.0-Lite.7z` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要; 否则需要联网下载 |
-| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.4.0-Offline-Full.7z` | 内嵌 Spicetify 2.46.7 官方 Windows x64 压缩包 | 完全不需要联网 |
+| 简洁版 Lite | `SpotifyRepeatLock-v2.5.0-Lite.7z` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要; 否则需要联网下载 |
+| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.5.0-Offline-Full.7z` | 内嵌 Spicetify 2.46.7 官方 Windows x64 压缩包 | 完全不需要联网 |
 
 两个版本均为自包含单文件程序 (`win-x64`), 无需单独安装 .NET 运行时. 压缩包使用 7-Zip LZMA2 最高压缩率打包, 解压后运行 `SpotifyRepeatLock.exe`.
 
