@@ -52,16 +52,16 @@
 ### 版本与隐私
 
 - 提供简洁版 Lite 与离线完整版 Offline Full 两种发布版本.
-- 无遥测, 无账号系统, 不上传用户数据, 设置仅保存在本地 `%APPDATA%\SpotifyRepeatLock\settings.json`.
+- 无遥测, 无账号系统, 不上传用户数据, 设置仅保存在本地 `%APPDATA%\SpotifyRepeatLock\settings.json`; 启动时自动在同目录生成 `SpotifyRepeatLock.exe.config`.
 
 ## 下载与版本选择
 
 | 版本 | 文件名 | Spicetify 来源 | 安装时是否需要联网 |
 | --- | --- | --- | --- |
-| 简洁版 Lite | `SpotifyRepeatLock-v2.4.1-Lite.7z` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要; 否则需要联网下载 |
-| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.4.1-Offline-Full.7z` | 内嵌 Spicetify 2.46.7 官方 Windows x64 压缩包 | 完全不需要联网 |
+| 简洁版 Lite | `SpotifyRepeatLock-v2.4.2-Lite.7z` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要; 否则需要联网下载 |
+| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.4.2-Offline-Full.7z` | 内嵌 Spicetify 2.46.7 官方 Windows x64 压缩包 | 完全不需要联网 |
 
-两个版本均为自包含单文件程序 (`win-x64`), 无需单独安装 .NET 运行时.
+两个版本均为单文件程序 (`win-x64`), 基于 .NET Framework 4.8 (Windows 10 1903+ 与 Windows 11 默认预装), 无需单独安装运行时.
 
 ## 使用方法
 
@@ -87,20 +87,20 @@
 
 ## 系统要求
 
-- Windows 10 / 11 x64.
+- Windows 10 (1903 及以上) / 11 x64, 使用系统自带 .NET Framework 4.8.
 - Windows 桌面版 Spotify, 需已安装并登录过一次.
 - 便捷版在缺少 Spicetify 时需要访问 GitHub; 离线完整版安装与卸载不需要网络.
 - 兼容保留原版 `install-spicetify.bat`, `install.bat`, `uninstall.bat`, `uninstall-spicetify.bat`.
 
 ## 从源码构建
 
-需要 [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (Windows x64) 与 [7-Zip](https://www.7-zip.org/) (`7z` 命令). 在仓库根目录运行:
+需要 [.NET SDK](https://dotnet.microsoft.com/download) (Windows x64, 已验证 .NET 8 SDK) 与 [7-Zip](https://www.7-zip.org/) (`7z` 命令). 在仓库根目录运行:
 
 ```powershell
 .\build-release.ps1 -DotNet dotnet
 ```
 
-构建脚本会检查或下载 `build\spicetify-2.46.7-windows-x64.zip`, 发布 Lite 与 Offline Full 两个自包含单文件版本, 并在 `dist\` 生成对应压缩包.
+构建脚本会检查或下载 `build\spicetify-2.46.7-windows-x64.zip`, 发布基于 .NET Framework 4.8 的 Lite 与 Offline Full 两个单文件版本, 并在 `dist\` 生成对应压缩包.
 
 Spicetify 离线包来源: <https://github.com/spicetify/cli/releases/tag/v2.46.7>. SHA-256: `C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E`.
 

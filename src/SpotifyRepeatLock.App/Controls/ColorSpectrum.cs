@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -58,8 +58,8 @@ public sealed class ColorSpectrum : FrameworkElement
     public void SetHsv(double hue, double saturation, double brightness)
     {
         _hue = NormalizeHue(hue);
-        _saturation = Math.Clamp(saturation, 0, 1);
-        _brightness = Math.Clamp(brightness, 0, 1);
+        _saturation = CompatMath.Clamp(saturation, 0, 1);
+        _brightness = CompatMath.Clamp(brightness, 0, 1);
         _selectedColor = ColorWheel.FromHsv(_hue, _saturation, _brightness);
         InvalidateVisual();
     }
@@ -141,13 +141,13 @@ public sealed class ColorSpectrum : FrameworkElement
         dc.Pop();
         dc.DrawRoundedRectangle(null, edgePen, new Rect(barRect.X + 0.6, 0.6, BarWidth - 1.2, SquareHeight - 1.2), BarWidth / 2 - 1, BarWidth / 2 - 1);
 
-        double mx = Math.Clamp(_hue / 359.999 * (SquareWidth - 1), 0, SquareWidth);
-        double my = Math.Clamp((1.0 - _saturation) * (SquareHeight - 1), 0, SquareHeight);
+        double mx = CompatMath.Clamp(_hue / 359.999 * (SquareWidth - 1), 0, SquareWidth);
+        double my = CompatMath.Clamp((1.0 - _saturation) * (SquareHeight - 1), 0, SquareHeight);
         var marker = new Point(mx, my);
         dc.DrawEllipse(null, new Pen(new SolidColorBrush(Color.FromArgb(140, 0, 0, 0)), 6), marker, 8.5, 8.5);
         dc.DrawEllipse(new SolidColorBrush(_selectedColor), new Pen(Brushes.White, 2.5), marker, 7.5, 7.5);
 
-        double by = Math.Clamp((1.0 - _brightness) * (SquareHeight - 1), 0, SquareHeight);
+        double by = CompatMath.Clamp((1.0 - _brightness) * (SquareHeight - 1), 0, SquareHeight);
         dc.DrawRoundedRectangle(new SolidColorBrush(Color.FromArgb(130, 0, 0, 0)), null, new Rect(barRect.X - 3, by - 4, BarWidth + 6, 8), 4, 4);
         dc.DrawRoundedRectangle(Brushes.White, null, new Rect(barRect.X - 1, by - 2, BarWidth + 2, 4), 2, 2);
         dc.DrawRoundedRectangle(new SolidColorBrush(_selectedColor), null, new Rect(barRect.X + 4, by - 1, BarWidth - 8, 2), 1, 1);
@@ -217,10 +217,10 @@ public sealed class ColorSpectrum : FrameworkElement
         {
             case Key.Left: _hue = NormalizeHue(_hue - step); changed = true; break;
             case Key.Right: _hue = NormalizeHue(_hue + step); changed = true; break;
-            case Key.Up: _saturation = Math.Clamp(_saturation + unit, 0, 1); changed = true; break;
-            case Key.Down: _saturation = Math.Clamp(_saturation - unit, 0, 1); changed = true; break;
-            case Key.PageUp: _brightness = Math.Clamp(_brightness + unit, 0, 1); changed = true; break;
-            case Key.PageDown: _brightness = Math.Clamp(_brightness - unit, 0, 1); changed = true; break;
+            case Key.Up: _saturation = CompatMath.Clamp(_saturation + unit, 0, 1); changed = true; break;
+            case Key.Down: _saturation = CompatMath.Clamp(_saturation - unit, 0, 1); changed = true; break;
+            case Key.PageUp: _brightness = CompatMath.Clamp(_brightness + unit, 0, 1); changed = true; break;
+            case Key.PageDown: _brightness = CompatMath.Clamp(_brightness - unit, 0, 1); changed = true; break;
             case Key.Home: _hue = 0; _saturation = 0; _brightness = 1; changed = true; break;
         }
         if (changed)
@@ -235,16 +235,16 @@ public sealed class ColorSpectrum : FrameworkElement
 
     private void UpdateFromPoint(Point point)
     {
-        double x = Math.Clamp(point.X, 0, TotalWidth);
-        double y = Math.Clamp(point.Y, 0, SquareHeight);
+        double x = CompatMath.Clamp(point.X, 0, TotalWidth);
+        double y = CompatMath.Clamp(point.Y, 0, SquareHeight);
         if (_dragArea == 2)
         {
-            _brightness = Math.Clamp(1.0 - y / (SquareHeight - 1), 0, 1);
+            _brightness = CompatMath.Clamp(1.0 - y / (SquareHeight - 1), 0, 1);
         }
         else
         {
             _hue = NormalizeHue(x / (SquareWidth - 1) * 359.999);
-            _saturation = Math.Clamp(1.0 - y / (SquareHeight - 1), 0, 1);
+            _saturation = CompatMath.Clamp(1.0 - y / (SquareHeight - 1), 0, 1);
         }
         _selectedColor = ColorWheel.FromHsv(_hue, _saturation, _brightness);
         InvalidateVisual();

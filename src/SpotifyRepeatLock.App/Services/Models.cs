@@ -1,6 +1,5 @@
 using System.IO;
 using System.Runtime.InteropServices;
-using System.Text.Json;
 
 namespace SpotifyRepeatLock.Services;
 
@@ -86,7 +85,7 @@ public static class SettingsStore
             if (File.Exists(Paths.SettingsFile))
             {
                 var json = File.ReadAllText(Paths.SettingsFile);
-                var data = JsonSerializer.Deserialize<AppSettings>(json);
+                var data = DecodeSettings(json);
                 if (data != null)
                 {
                     if (data.Language != "SZH" && data.Language != "TZH" && data.Language != "EN") data.Language = "";
@@ -129,12 +128,175 @@ public static class SettingsStore
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(Paths.SettingsFile)!);
-            var json = JsonSerializer.Serialize(settings, new JsonSerializerOptions { WriteIndented = true });
+            var json = EncodeSettings(settings);
             File.WriteAllText(Paths.SettingsFile, json);
         }
         catch
         {
         }
+    }
+
+    private static AppSettings DecodeSettings(string json)
+    {
+        var root = JsonCodec.Parse(json);
+        if (root.Kind == JsonNode.NodeKind.Null) return null;
+        if (root.Kind != JsonNode.NodeKind.Object) throw new FormatException("Settings root must be an object.");
+        var s = new AppSettings();
+        s.Language = ReadString(root, "Language", s.Language);
+        s.EnableControlMenu = ReadBool(root, "EnableControlMenu", s.EnableControlMenu);
+        s.EnableControlIcons = ReadBool(root, "EnableControlIcons", s.EnableControlIcons);
+        s.EnableNativeMenu = ReadBool(root, "EnableNativeMenu", s.EnableNativeMenu);
+        s.SpotifyPath = ReadString(root, "SpotifyPath", s.SpotifyPath);
+        s.MenuCustom = ReadMenuConfig(root, "MenuCustom") ?? new MenuConfig();
+        s.MenuProfiles = ReadMenuProfiles(root);
+        s.ActiveMenuProfile = ReadString(root, "ActiveMenuProfile", s.ActiveMenuProfile);
+        s.ThemeMode = ReadString(root, "ThemeMode", s.ThemeMode);
+        s.ThemeStandardMode = ReadString(root, "ThemeStandardMode", s.ThemeStandardMode);
+        s.AccentColor = ReadString(root, "AccentColor", s.AccentColor);
+        s.AccentCustomEnabled = ReadBool(root, "AccentCustomEnabled", s.AccentCustomEnabled);
+        s.AppIconColorMode = ReadString(root, "AppIconColorMode", s.AppIconColorMode);
+        s.AppIconCustomEnabled = ReadBool(root, "AppIconCustomEnabled", s.AppIconCustomEnabled);
+        s.CustomIconColor = ReadString(root, "CustomIconColor", s.CustomIconColor);
+        s.UiScale = ReadDouble(root, "UiScale", s.UiScale);
+        s.UiScaleEnabled = ReadBool(root, "UiScaleEnabled", s.UiScaleEnabled);
+        s.AnimationsEnabled = ReadBool(root, "AnimationsEnabled", s.AnimationsEnabled);
+        s.AnimationSpeed = ReadString(root, "AnimationSpeed", s.AnimationSpeed);
+        s.PageTransition = ReadString(root, "PageTransition", s.PageTransition);
+        s.StartupAnimation = ReadBool(root, "StartupAnimation", s.StartupAnimation);
+        s.ColorPickerMode = ReadString(root, "ColorPickerMode", s.ColorPickerMode);
+        s.SavedColors = ReadStringList(root, "SavedColors");
+        return s;
+    }
+
+    private static string EncodeSettings(AppSettings s)
+    {
+        var root = JsonNode.Obj();
+        root.Add("Language", s.Language ?? "");
+        root.Add("EnableControlMenu", s.EnableControlMenu);
+        root.Add("EnableControlIcons", s.EnableControlIcons);
+        root.Add("EnableNativeMenu", s.EnableNativeMenu);
+        root.Add("SpotifyPath", s.SpotifyPath ?? "");
+        root.Add("MenuCustom", EncodeMenuConfig(s.MenuCustom ?? new MenuConfig()));
+        var profiles = JsonNode.Arr();
+        foreach (var profile in s.MenuProfiles ?? new List<MenuProfile>())
+        {
+            if (profile == null) continue;
+            profiles.Items.Add(JsonNode.Obj().Add("Name", profile.Name ?? "").Add("Config", EncodeMenuConfig(profile.Config ?? new MenuConfig())));
+        }
+        root.Add("MenuProfiles", profiles);
+        root.Add("ActiveMenuProfile", s.ActiveMenuProfile ?? "");
+        root.Add("ThemeMode", s.ThemeMode ?? "");
+        root.Add("ThemeStandardMode", s.ThemeStandardMode ?? "");
+        root.Add("AccentColor", s.AccentColor ?? "");
+        root.Add("AccentCustomEnabled", s.AccentCustomEnabled);
+        root.Add("AppIconColorMode", s.AppIconColorMode ?? "");
+        root.Add("AppIconCustomEnabled", s.AppIconCustomEnabled);
+        root.Add("CustomIconColor", s.CustomIconColor ?? "");
+        root.Add("UiScale", s.UiScale);
+        root.Add("UiScaleEnabled", s.UiScaleEnabled);
+        root.Add("AnimationsEnabled", s.AnimationsEnabled);
+        root.Add("AnimationSpeed", s.AnimationSpeed ?? "");
+        root.Add("PageTransition", s.PageTransition ?? "");
+        root.Add("StartupAnimation", s.StartupAnimation);
+        root.Add("ColorPickerMode", s.ColorPickerMode ?? "");
+        var saved = JsonNode.Arr();
+        foreach (var color in s.SavedColors ?? new List<string>())
+        {
+            saved.Items.Add(color == null ? JsonNode.Null() : JsonNode.Str(color));
+        }
+        root.Add("SavedColors", saved);
+        return JsonCodec.Write(root, true);
+    }
+
+    private static JsonNode EncodeMenuConfig(MenuConfig c)
+    {
+        return JsonNode.Obj()
+            .Add("ControlTitle", c.ControlTitle ?? "")
+            .Add("ControlTitleIcon", c.ControlTitleIcon ?? "")
+            .Add("ControlOne", c.ControlOne ?? "")
+            .Add("ControlOneIcon", c.ControlOneIcon ?? "")
+            .Add("ControlContext", c.ControlContext ?? "")
+            .Add("ControlContextIcon", c.ControlContextIcon ?? "")
+            .Add("NativeTitle", c.NativeTitle ?? "")
+            .Add("NativeTitleIcon", c.NativeTitleIcon ?? "")
+            .Add("NativeOne", c.NativeOne ?? "")
+            .Add("NativeOneIcon", c.NativeOneIcon ?? "")
+            .Add("NativeContext", c.NativeContext ?? "")
+            .Add("NativeContextIcon", c.NativeContextIcon ?? "");
+    }
+
+    private static MenuConfig ReadMenuConfig(JsonNode root, string name)
+    {
+        if (!root.TryGet(name, StringComparison.OrdinalIgnoreCase, out var node) || node.Kind == JsonNode.NodeKind.Null) return null;
+        if (node.Kind != JsonNode.NodeKind.Object) throw new FormatException("Menu config must be an object.");
+        return new MenuConfig
+        {
+            ControlTitle = ReadString(node, "ControlTitle", ""),
+            ControlTitleIcon = ReadString(node, "ControlTitleIcon", ""),
+            ControlOne = ReadString(node, "ControlOne", ""),
+            ControlOneIcon = ReadString(node, "ControlOneIcon", ""),
+            ControlContext = ReadString(node, "ControlContext", ""),
+            ControlContextIcon = ReadString(node, "ControlContextIcon", ""),
+            NativeTitle = ReadString(node, "NativeTitle", ""),
+            NativeTitleIcon = ReadString(node, "NativeTitleIcon", ""),
+            NativeOne = ReadString(node, "NativeOne", ""),
+            NativeOneIcon = ReadString(node, "NativeOneIcon", ""),
+            NativeContext = ReadString(node, "NativeContext", ""),
+            NativeContextIcon = ReadString(node, "NativeContextIcon", "")
+        };
+    }
+
+    private static List<MenuProfile> ReadMenuProfiles(JsonNode root)
+    {
+        var profiles = new List<MenuProfile>();
+        if (!root.TryGet("MenuProfiles", StringComparison.OrdinalIgnoreCase, out var node) || node.Kind == JsonNode.NodeKind.Null) return profiles;
+        if (node.Kind != JsonNode.NodeKind.Array) throw new FormatException("Menu profiles must be an array.");
+        foreach (var item in node.Items)
+        {
+            if (item.Kind == JsonNode.NodeKind.Null) continue;
+            if (item.Kind != JsonNode.NodeKind.Object) throw new FormatException("Menu profile must be an object.");
+            profiles.Add(new MenuProfile
+            {
+                Name = ReadString(item, "Name", ""),
+                Config = ReadMenuConfig(item, "Config")
+            });
+        }
+        return profiles;
+    }
+
+    private static List<string> ReadStringList(JsonNode root, string name)
+    {
+        var list = new List<string>();
+        if (!root.TryGet(name, StringComparison.OrdinalIgnoreCase, out var node) || node.Kind == JsonNode.NodeKind.Null) return list;
+        if (node.Kind != JsonNode.NodeKind.Array) throw new FormatException("Expected string array.");
+        foreach (var item in node.Items)
+        {
+            if (item.Kind == JsonNode.NodeKind.Null) list.Add(null);
+            else if (item.Kind == JsonNode.NodeKind.String) list.Add(item.StringValue);
+            else throw new FormatException("Expected string array item.");
+        }
+        return list;
+    }
+
+    private static string ReadString(JsonNode obj, string name, string fallback)
+    {
+        if (!obj.TryGet(name, StringComparison.OrdinalIgnoreCase, out var node) || node.Kind == JsonNode.NodeKind.Null) return fallback;
+        if (node.Kind != JsonNode.NodeKind.String) throw new FormatException("Expected string property.");
+        return node.StringValue;
+    }
+
+    private static bool ReadBool(JsonNode obj, string name, bool fallback)
+    {
+        if (!obj.TryGet(name, StringComparison.OrdinalIgnoreCase, out var node)) return fallback;
+        if (node.Kind != JsonNode.NodeKind.Bool) throw new FormatException("Expected boolean property.");
+        return node.BoolValue;
+    }
+
+    private static double ReadDouble(JsonNode obj, string name, double fallback)
+    {
+        if (!obj.TryGet(name, StringComparison.OrdinalIgnoreCase, out var node)) return fallback;
+        if (node.Kind != JsonNode.NodeKind.Number) throw new FormatException("Expected number property.");
+        return node.NumberValue;
     }
 }
 

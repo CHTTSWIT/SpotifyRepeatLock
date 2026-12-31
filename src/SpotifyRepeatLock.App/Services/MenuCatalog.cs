@@ -1,7 +1,5 @@
 using System.Security.Cryptography;
 using System.Text;
-using System.Text.Encodings.Web;
-using System.Text.Json;
 using System.Windows.Media;
 
 namespace SpotifyRepeatLock.Services;
@@ -52,8 +50,6 @@ public static class MenuCatalog
 
     private static readonly Dictionary<string, SpotifyIconOption> IconMap = Icons.ToDictionary(i => i.Name, StringComparer.Ordinal);
     private static readonly Dictionary<string, Geometry> GeometryCache = new(StringComparer.Ordinal);
-    private static readonly JsonSerializerOptions JsonOptions = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
-    private static readonly JsonSerializerOptions ExportJsonOptions = new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
     public static string NormalizeLanguage(string? value)
     {
@@ -204,22 +200,20 @@ public static class MenuCatalog
     public static string PayloadJson(MenuConfig? config, string? lang)
     {
         var resolved = Resolve(config, lang);
-        var payload = new Dictionary<string, string>
-        {
-            ["controlTitle"] = resolved.ControlTitle,
-            ["controlTitleIcon"] = resolved.ControlTitleIcon,
-            ["controlOne"] = resolved.ControlOne,
-            ["controlOneIcon"] = resolved.ControlOneIcon,
-            ["controlContext"] = resolved.ControlContext,
-            ["controlContextIcon"] = resolved.ControlContextIcon,
-            ["nativeTitle"] = resolved.NativeTitle,
-            ["nativeTitleIcon"] = resolved.NativeTitleIcon,
-            ["nativeOne"] = resolved.NativeOne,
-            ["nativeOneIcon"] = resolved.NativeOneIcon,
-            ["nativeContext"] = resolved.NativeContext,
-            ["nativeContextIcon"] = resolved.NativeContextIcon
-        };
-        return JsonSerializer.Serialize(payload, JsonOptions);
+        var payload = JsonNode.Obj()
+            .Add("controlTitle", resolved.ControlTitle ?? "")
+            .Add("controlTitleIcon", resolved.ControlTitleIcon ?? "")
+            .Add("controlOne", resolved.ControlOne ?? "")
+            .Add("controlOneIcon", resolved.ControlOneIcon ?? "")
+            .Add("controlContext", resolved.ControlContext ?? "")
+            .Add("controlContextIcon", resolved.ControlContextIcon ?? "")
+            .Add("nativeTitle", resolved.NativeTitle ?? "")
+            .Add("nativeTitleIcon", resolved.NativeTitleIcon ?? "")
+            .Add("nativeOne", resolved.NativeOne ?? "")
+            .Add("nativeOneIcon", resolved.NativeOneIcon ?? "")
+            .Add("nativeContext", resolved.NativeContext ?? "")
+            .Add("nativeContextIcon", resolved.NativeContextIcon ?? "");
+        return JsonCodec.Write(payload, false);
     }
 
     public static string PayloadBase64(MenuConfig? config, string? lang)
@@ -234,26 +228,45 @@ public static class MenuCatalog
 
     public static string HashPayload(string json)
     {
-        byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(json));
-        return Convert.ToHexString(hash).ToLowerInvariant();
+        using var sha = SHA256.Create();
+        byte[] hash = sha.ComputeHash(Encoding.UTF8.GetBytes(json));
+        return BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
     }
 
     public static string ExportProfilePackage(IEnumerable<MenuProfile>? profiles, MenuConfig? current, string? language)
     {
         string lang = NormalizeLanguage(language);
-        var package = new MenuProfilePackage
+        var package = JsonNode.Obj()
+            .Add("Format", "SpotifyRepeatLock.Profiles")
+            .Add("Version", 1)
+            .Add("Language", lang)
+            .Add("ExportedAt", DateTimeOffset.Now.ToString("o"))
+            .Add("Current", EncodeMenuConfig(Resolve(current, lang)));
+        var profileArray = JsonNode.Arr();
+        foreach (var profile in profiles ?? Enumerable.Empty<MenuProfile>())
         {
-            Format = "SpotifyRepeatLock.Profiles",
-            Version = 1,
-            Language = lang,
-            ExportedAt = DateTimeOffset.Now.ToString("o"),
-            Current = Resolve(current, lang),
-            Profiles = (profiles ?? Enumerable.Empty<MenuProfile>())
-                .Where(p => p != null && !string.IsNullOrWhiteSpace(p.Name))
-                .Select(p => new MenuProfile { Name = p.Name.Trim(), Config = Resolve(p.Config, lang) })
-                .ToList()
-        };
-        return JsonSerializer.Serialize(package, ExportJsonOptions);
+            if (profile == null || string.IsNullOrWhiteSpace(profile.Name)) continue;
+            profileArray.Items.Add(JsonNode.Obj().Add("Name", profile.Name.Trim()).Add("Config", EncodeMenuConfig(Resolve(profile.Config, lang))));
+        }
+        package.Add("Profiles", profileArray);
+        return JsonCodec.Write(package, true);
+    }
+
+    private static JsonNode EncodeMenuConfig(MenuConfig config)
+    {
+        return JsonNode.Obj()
+            .Add("ControlTitle", config.ControlTitle ?? "")
+            .Add("ControlTitleIcon", config.ControlTitleIcon ?? "")
+            .Add("ControlOne", config.ControlOne ?? "")
+            .Add("ControlOneIcon", config.ControlOneIcon ?? "")
+            .Add("ControlContext", config.ControlContext ?? "")
+            .Add("ControlContextIcon", config.ControlContextIcon ?? "")
+            .Add("NativeTitle", config.NativeTitle ?? "")
+            .Add("NativeTitleIcon", config.NativeTitleIcon ?? "")
+            .Add("NativeOne", config.NativeOne ?? "")
+            .Add("NativeOneIcon", config.NativeOneIcon ?? "")
+            .Add("NativeContext", config.NativeContext ?? "")
+            .Add("NativeContextIcon", config.NativeContextIcon ?? "");
     }
 
     public static bool TryParseProfilePackage(string? json, string fallbackName, out List<MenuProfile> profiles, out MenuConfig? current)
@@ -263,23 +276,21 @@ public static class MenuCatalog
         if (string.IsNullOrWhiteSpace(json)) return false;
         try
         {
-            using var doc = JsonDocument.Parse(json);
-            var root = doc.RootElement;
-            if (root.ValueKind == JsonValueKind.Array)
+            var root = JsonCodec.Parse(json);
+            if (root.Kind == JsonNode.NodeKind.Array)
             {
-                foreach (var element in root.EnumerateArray())
+                foreach (var element in root.Items)
                 {
-                    if (element.ValueKind == JsonValueKind.Object) AddParsedProfile(element, fallbackName, profiles);
+                    if (element.Kind == JsonNode.NodeKind.Object) AddParsedProfile(element, fallbackName, profiles);
                 }
             }
-            else if (root.ValueKind == JsonValueKind.Object)
+            else if (root.Kind == JsonNode.NodeKind.Object)
             {
-                JsonElement profilesElement;
-                if ((TryGetProperty(root, "Profiles", out profilesElement) || TryGetProperty(root, "MenuProfiles", out profilesElement)) && profilesElement.ValueKind == JsonValueKind.Array)
+                if ((TryGetProperty(root, "Profiles", out var profilesElement) || TryGetProperty(root, "MenuProfiles", out profilesElement)) && profilesElement.Kind == JsonNode.NodeKind.Array)
                 {
-                    foreach (var element in profilesElement.EnumerateArray())
+                    foreach (var element in profilesElement.Items)
                     {
-                        if (element.ValueKind == JsonValueKind.Object) AddParsedProfile(element, fallbackName, profiles);
+                        if (element.Kind == JsonNode.NodeKind.Object) AddParsedProfile(element, fallbackName, profiles);
                     }
                 }
                 else if (HasConfigFields(root))
@@ -290,8 +301,7 @@ public static class MenuCatalog
                 {
                     return false;
                 }
-                JsonElement currentElement;
-                if ((TryGetProperty(root, "Current", out currentElement) || TryGetProperty(root, "MenuCustom", out currentElement)) && currentElement.ValueKind == JsonValueKind.Object)
+                if ((TryGetProperty(root, "Current", out var currentElement) || TryGetProperty(root, "MenuCustom", out currentElement)) && currentElement.Kind == JsonNode.NodeKind.Object)
                 {
                     current = ReadConfig(currentElement);
                 }
@@ -308,17 +318,17 @@ public static class MenuCatalog
         }
     }
 
-    private static void AddParsedProfile(JsonElement element, string fallbackName, List<MenuProfile> profiles)
+    private static void AddParsedProfile(JsonNode element, string fallbackName, List<MenuProfile> profiles)
     {
         string name = GetStringProperty(element, "Name").Trim();
-        JsonElement configElement = element;
-        if (TryGetProperty(element, "Config", out var nested) && nested.ValueKind == JsonValueKind.Object) configElement = nested;
-        if (configElement.ValueKind != JsonValueKind.Object || !HasConfigFields(configElement)) return;
+        JsonNode configElement = element;
+        if (TryGetProperty(element, "Config", out var nested) && nested.Kind == JsonNode.NodeKind.Object) configElement = nested;
+        if (configElement.Kind != JsonNode.NodeKind.Object || !HasConfigFields(configElement)) return;
         if (string.IsNullOrEmpty(name)) name = fallbackName;
         profiles.Add(new MenuProfile { Name = name, Config = ReadConfig(configElement) });
     }
 
-    private static bool HasConfigFields(JsonElement element)
+    private static bool HasConfigFields(JsonNode element)
     {
         foreach (var slot in Slots)
         {
@@ -327,7 +337,7 @@ public static class MenuCatalog
         return false;
     }
 
-    private static MenuConfig ReadConfig(JsonElement element)
+    private static MenuConfig ReadConfig(JsonNode element)
     {
         var config = new MenuConfig();
         foreach (var slot in Slots)
@@ -338,22 +348,25 @@ public static class MenuCatalog
         return config;
     }
 
-    private static string GetStringProperty(JsonElement element, string name)
+    private static string GetStringProperty(JsonNode element, string name)
     {
-        return TryGetProperty(element, name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() ?? "" : "";
+        return TryGetProperty(element, name, out var value) && value.Kind == JsonNode.NodeKind.String ? value.StringValue ?? "" : "";
     }
 
-    private static bool TryGetProperty(JsonElement element, string name, out JsonElement value)
+    private static bool TryGetProperty(JsonNode element, string name, out JsonNode value)
     {
-        foreach (var property in element.EnumerateObject())
+        if (element.Kind == JsonNode.NodeKind.Object)
         {
-            if (string.Equals(property.Name, name, StringComparison.OrdinalIgnoreCase))
+            foreach (var property in element.Members)
             {
-                value = property.Value;
-                return true;
+                if (string.Equals(property.Key, name, StringComparison.OrdinalIgnoreCase))
+                {
+                    value = property.Value;
+                    return true;
+                }
             }
         }
-        value = default;
+        value = null;
         return false;
     }
 }

@@ -5,6 +5,11 @@ namespace SpotifyRepeatLock;
 
 public partial class App : Application
 {
+    public App()
+    {
+        ConfigBootstrap.Apply();
+    }
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);

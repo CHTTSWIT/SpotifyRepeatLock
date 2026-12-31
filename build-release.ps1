@@ -1,11 +1,11 @@
-﻿param(
+param(
     [string]$DotNet = 'dotnet',
     [string]$Configuration = 'Release'
 )
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $MyInvocation.MyCommand.Path
-$version = '2.4.1'
+$version = '2.4.2'
 $spicetifyVersion = '2.46.7'
 $spicetifySha = 'C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E'
 $spicetifyUrl = "https://github.com/spicetify/cli/releases/download/v$spicetifyVersion/spicetify-$spicetifyVersion-windows-x64.zip"
@@ -56,12 +56,8 @@ function Build-Edition {
         'publish', $project,
         '-c', $Configuration,
         '-r', 'win-x64',
-        '--self-contained', 'true',
-        '-p:PublishSingleFile=true',
-        '-p:IncludeNativeLibrariesForSelfExtract=true',
-        '-p:EnableCompressionInSingleFile=false',
+        '--self-contained', 'false',
         '-p:DebugType=none',
-        '-p:SatelliteResourceLanguages=en',
         '-p:DebugSymbols=false',
         "-p:BundleSpicetify=$bundleValue",
         '-o', $stage,
@@ -71,22 +67,20 @@ function Build-Edition {
     if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed for $Name" }
     $exePath = Join-Path $stage 'SpotifyRepeatLock.exe'
     if (-not (Test-Path $exePath)) { throw "Published executable missing for $Name" }
-    $unwanted = @('SpotifyRepeatLock.pdb', 'SpotifyRepeatLock.xml', 'SpotifyRepeatLock.deps.json', 'SpotifyRepeatLock.runtimeconfig.json')
+    $unwanted = @('SpotifyRepeatLock.pdb', 'SpotifyRepeatLock.xml', 'SpotifyRepeatLock.exe.config', 'SpotifyRepeatLock.deps.json', 'SpotifyRepeatLock.runtimeconfig.json')
     foreach ($file in $unwanted) {
         $target = Join-Path $stage $file
         if (Test-Path $target) { Remove-Item -Force -LiteralPath $target }
     }
-    Copy-Item -LiteralPath (Join-Path $repo 'LICENSE') -Destination (Join-Path $stage 'LICENSE')
-    Copy-Item -LiteralPath (Join-Path $repo 'THIRD-PARTY-NOTICES.md') -Destination (Join-Path $stage 'THIRD-PARTY-NOTICES.md')
-    Copy-Item -LiteralPath (Join-Path $repo 'README.md') -Destination (Join-Path $stage 'README.md')
-    Copy-Item -LiteralPath (Join-Path $repo 'README.en.md') -Destination (Join-Path $stage 'README.en.md')
-    $licenseDir = Join-Path $stage 'licenses'
-    New-Item -ItemType Directory -Force -Path $licenseDir | Out-Null
-    Copy-Item -LiteralPath (Join-Path $repo 'third_party\Spicetify-LICENSE.txt') -Destination (Join-Path $licenseDir 'Spicetify-LICENSE.txt')
     $zipPath = Join-Path $distDir $ZipName
     if (Test-Path -LiteralPath $zipPath) { Remove-Item -Force -LiteralPath $zipPath }
-    & $sevenZip a -t7z -m0=lzma2 -mx=9 -mfb=273 -md=256m -ms=on $zipPath (Join-Path $stage '*') | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw "7-Zip failed for $Name" }
+    Push-Location $stage
+    try {
+        & $sevenZip a -t7z -m0=lzma2 -mx=9 -mfb=273 -md=256m -ms=on $zipPath 'SpotifyRepeatLock.exe' | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "7-Zip failed for $Name" }
+    } finally {
+        Pop-Location
+    }
     $size = (Get-Item -LiteralPath $zipPath).Length
     $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zipPath).Hash
     Write-Output "$EditionLabel $ZipName $size bytes SHA256=$hash"

@@ -5,7 +5,6 @@ using System.Net.Http;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 
 namespace SpotifyRepeatLock.Services;
@@ -39,7 +38,7 @@ public static class InstallerService
         bool configHasExtension = false;
         try
         {
-            configHasExtension = File.Exists(Paths.SpicetifyConfigFile) && File.ReadAllText(Paths.SpicetifyConfigFile).Contains("repeat-lock.js", StringComparison.OrdinalIgnoreCase);
+            configHasExtension = File.Exists(Paths.SpicetifyConfigFile) && File.ReadAllText(Paths.SpicetifyConfigFile).IndexOf("repeat-lock.js", StringComparison.OrdinalIgnoreCase) >= 0;
         }
         catch
         {
@@ -305,8 +304,8 @@ public static class InstallerService
             request.Headers.Accept.ParseAdd("application/vnd.github+json");
             using var response = await Http.SendAsync(request, ct);
             response.EnsureSuccessStatusCode();
-            using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
-            string tag = doc.RootElement.TryGetProperty("tag_name", out var tagProp) ? tagProp.GetString() ?? "" : "";
+            var doc = JsonCodec.Parse(await response.Content.ReadAsStringAsync());
+            string tag = doc.Kind == JsonNode.NodeKind.Object && doc.TryGet("tag_name", out var tagProp) && tagProp.Kind == JsonNode.NodeKind.String ? tagProp.StringValue : "";
             string version = tag.TrimStart('v', 'V');
             if (string.IsNullOrWhiteSpace(version))
             {
@@ -317,12 +316,12 @@ public static class InstallerService
             EmitLog(progress, "Downloading " + url);
             using var download = await Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct);
             download.EnsureSuccessStatusCode();
-            await using (var file = File.Create(zipPath))
+            using (var file = File.Create(zipPath))
             {
-                await download.Content.CopyToAsync(file, ct);
+                await download.Content.CopyToAsync(file);
             }
             Directory.CreateDirectory(Paths.SpicetifyDir);
-            ZipFile.ExtractToDirectory(zipPath, Paths.SpicetifyDir, true);
+            ExtractZipOverwrite(zipPath, Paths.SpicetifyDir);
             EmitLog(progress, "Spicetify " + version + " extracted to " + Paths.SpicetifyDir);
         }
         catch (InstallerException)
@@ -363,7 +362,7 @@ public static class InstallerService
                     resource.CopyTo(file);
                 }
                 Directory.CreateDirectory(Paths.SpicetifyDir);
-                ZipFile.ExtractToDirectory(zipPath, Paths.SpicetifyDir, true);
+                ExtractZipOverwrite(zipPath, Paths.SpicetifyDir);
             }
             catch (InstallerException)
             {
@@ -432,11 +431,85 @@ public static class InstallerService
 
     private sealed record ProcessResult(int ExitCode, string Output);
 
+    private static void ExtractZipOverwrite(string zipPath, string targetDir)
+    {
+        string tempDir = Path.Combine(Path.GetTempPath(), "srl-unzip-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            ZipFile.ExtractToDirectory(zipPath, tempDir);
+            CopyDirectoryOverwrite(tempDir, targetDir);
+        }
+        finally
+        {
+            try
+            {
+                if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true);
+            }
+            catch
+            {
+            }
+        }
+    }
+
+    private static void CopyDirectoryOverwrite(string sourceDir, string targetDir)
+    {
+        Directory.CreateDirectory(targetDir);
+        foreach (var file in Directory.GetFiles(sourceDir))
+        {
+            File.Copy(file, Path.Combine(targetDir, Path.GetFileName(file)), true);
+        }
+        foreach (var dir in Directory.GetDirectories(sourceDir))
+        {
+            CopyDirectoryOverwrite(dir, Path.Combine(targetDir, Path.GetFileName(dir)));
+        }
+    }
+
+    private static string QuoteArguments(IEnumerable<string> args)
+    {
+        var parts = new List<string>();
+        foreach (var arg in args) parts.Add(QuoteArgument(arg));
+        return string.Join(" ", parts);
+    }
+
+    private static string QuoteArgument(string arg)
+    {
+        if (string.IsNullOrEmpty(arg)) return "\"\"";
+        if (arg.IndexOfAny(new[] { ' ', '\t', '\n', '\v', '"' }) < 0) return arg;
+        var sb = new StringBuilder();
+        sb.Append('"');
+        int backslashes = 0;
+        foreach (char c in arg)
+        {
+            if (c == '\\')
+            {
+                backslashes++;
+                continue;
+            }
+            if (c == '"')
+            {
+                sb.Append('\\', backslashes * 2 + 1);
+                sb.Append('"');
+                backslashes = 0;
+                continue;
+            }
+            if (backslashes > 0)
+            {
+                sb.Append('\\', backslashes);
+                backslashes = 0;
+            }
+            sb.Append(c);
+        }
+        if (backslashes > 0) sb.Append('\\', backslashes * 2);
+        sb.Append('"');
+        return sb.ToString();
+    }
+
     private static ProcessResult RunProcess(string fileName, IEnumerable<string> args, int timeoutMs)
     {
         var startInfo = new ProcessStartInfo
         {
             FileName = fileName,
+            Arguments = QuoteArguments(args),
             UseShellExecute = false,
             CreateNoWindow = true,
             RedirectStandardOutput = true,
@@ -444,7 +517,6 @@ public static class InstallerService
             StandardOutputEncoding = Encoding.UTF8,
             StandardErrorEncoding = Encoding.UTF8
         };
-        foreach (var arg in args) startInfo.ArgumentList.Add(arg);
         using var process = new Process { StartInfo = startInfo };
         process.Start();
         var outTask = process.StandardOutput.ReadToEndAsync();
@@ -453,7 +525,7 @@ public static class InstallerService
         {
             try
             {
-                process.Kill(true);
+                process.Kill();
             }
             catch
             {
@@ -475,14 +547,12 @@ public static class InstallerService
             var startInfo = new ProcessStartInfo
             {
                 FileName = "taskkill",
+                Arguments = "/IM Spotify.exe /F",
                 UseShellExecute = false,
                 CreateNoWindow = true,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true
             };
-            startInfo.ArgumentList.Add("/IM");
-            startInfo.ArgumentList.Add("Spotify.exe");
-            startInfo.ArgumentList.Add("/F");
             using var process = Process.Start(startInfo);
             process?.WaitForExit(5000);
         }

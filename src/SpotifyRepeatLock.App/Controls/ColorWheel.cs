@@ -25,7 +25,7 @@ public sealed class ColorWheel : FrameworkElement
         get => _brightness;
         set
         {
-            double v = Math.Clamp(value, 0, 1);
+            double v = CompatMath.Clamp(value, 0, 1);
             if (Math.Abs(v - _brightness) < 0.0005) return;
             _brightness = v;
             _selectedColor = FromHsv(_hue, _sat, _brightness);
@@ -138,8 +138,8 @@ public sealed class ColorWheel : FrameworkElement
         {
             case Key.Left: _hue = ((_hue - step) % 360 + 360) % 360; changed = true; break;
             case Key.Right: _hue = ((_hue + step) % 360 + 360) % 360; changed = true; break;
-            case Key.Up: _sat = Math.Clamp(_sat + satStep, 0, 1); changed = true; break;
-            case Key.Down: _sat = Math.Clamp(_sat - satStep, 0, 1); changed = true; break;
+            case Key.Up: _sat = CompatMath.Clamp(_sat + satStep, 0, 1); changed = true; break;
+            case Key.Down: _sat = CompatMath.Clamp(_sat - satStep, 0, 1); changed = true; break;
             case Key.Home: _hue = 0; _sat = 1; changed = true; break;
         }
         if (changed)
@@ -162,7 +162,7 @@ public sealed class ColorWheel : FrameworkElement
         double dx = point.X - centerX;
         double dy = point.Y - centerY;
         double dist = Math.Sqrt(dx * dx + dy * dy);
-        double sat = Math.Clamp(dist / Math.Max(radius - 9, 1), 0, 1);
+        double sat = CompatMath.Clamp(dist / Math.Max(radius - 9, 1), 0, 1);
         double hue = Math.Atan2(dy, dx) * 180.0 / Math.PI;
         if (hue < 0) hue += 360;
         _hue = hue;
@@ -216,8 +216,8 @@ public sealed class ColorWheel : FrameworkElement
     public static Color FromHsv(double hue, double saturation, double value)
     {
         hue = ((hue % 360) + 360) % 360;
-        saturation = Math.Clamp(saturation, 0, 1);
-        value = Math.Clamp(value, 0, 1);
+        saturation = CompatMath.Clamp(saturation, 0, 1);
+        value = CompatMath.Clamp(value, 0, 1);
         double c = value * saturation;
         double x = c * (1 - Math.Abs((hue / 60.0) % 2 - 1));
         double m = value - c;

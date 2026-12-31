@@ -1,5 +1,4 @@
 using System.Net.Http;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 
 namespace SpotifyRepeatLock.Services;
@@ -34,27 +33,30 @@ public static class UpdateService
             using var request = new HttpRequestMessage(HttpMethod.Get, endpoint);
             using var response = await Http.SendAsync(request, ct);
             response.EnsureSuccessStatusCode();
-            using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
+            var root = JsonCodec.Parse(await response.Content.ReadAsStringAsync());
             string tag = "";
             string url = "";
             if (includePrereleases)
             {
-                foreach (var release in doc.RootElement.EnumerateArray())
+                if (root.Kind != JsonNode.NodeKind.Array) throw new InvalidOperationException("Unexpected update response.");
+                foreach (var release in root.Items)
                 {
-                    if (release.TryGetProperty("draft", out var draftProp) && draftProp.GetBoolean()) continue;
-                    string candidateTag = release.TryGetProperty("tag_name", out var tagProp) ? tagProp.GetString() ?? "" : "";
+                    if (release.Kind != JsonNode.NodeKind.Object) continue;
+                    if (release.TryGet("draft", out var draftProp) && draftProp.Kind == JsonNode.NodeKind.Bool && draftProp.BoolValue) continue;
+                    string candidateTag = release.TryGet("tag_name", out var tagProp) && tagProp.Kind == JsonNode.NodeKind.String ? tagProp.StringValue : "";
                     if (string.IsNullOrWhiteSpace(candidateTag)) continue;
                     if (string.IsNullOrWhiteSpace(tag) || IsNewer(candidateTag, tag))
                     {
                         tag = candidateTag.Trim();
-                        url = release.TryGetProperty("html_url", out var urlProp) ? urlProp.GetString() ?? "" : "";
+                        url = release.TryGet("html_url", out var urlProp) && urlProp.Kind == JsonNode.NodeKind.String ? urlProp.StringValue : "";
                     }
                 }
             }
             else
             {
-                tag = doc.RootElement.TryGetProperty("tag_name", out var tagProp) ? tagProp.GetString() ?? "" : "";
-                url = doc.RootElement.TryGetProperty("html_url", out var urlProp) ? urlProp.GetString() ?? "" : "";
+                if (root.Kind != JsonNode.NodeKind.Object) throw new InvalidOperationException("Unexpected update response.");
+                tag = root.TryGet("tag_name", out var tagProp) && tagProp.Kind == JsonNode.NodeKind.String ? tagProp.StringValue : "";
+                url = root.TryGet("html_url", out var urlProp) && urlProp.Kind == JsonNode.NodeKind.String ? urlProp.StringValue : "";
             }
             if (string.IsNullOrWhiteSpace(tag))
             {

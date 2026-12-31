@@ -37,7 +37,7 @@ public partial class MainWindow : Window
         public bool Expanded { get; set; }
     }
 
-    private const string AppVersion = "v2.4.1";
+    private const string AppVersion = "v2.4.2";
     private static readonly string[] MenuControlKeys = { "controlTitle", "controlOne", "controlContext" };
     private static readonly string[] MenuNativeKeys = { "nativeTitle", "nativeOne", "nativeContext" };
     private static readonly IEasingFunction EaseOutCubic = CreateFrozenEase(EasingMode.EaseOut);
@@ -1902,7 +1902,7 @@ private Style? _cardBorderStyle;
     {
         if (IconBrightnessValue != null) IconBrightnessValue.Text = $"{(int)Math.Round(e.NewValue)}%";
         if (IconWheel == null || _iconWheelSynced || _iconColorSynced) return;
-        IconWheel.Brightness = Math.Clamp(e.NewValue / 100.0, 0, 1);
+        IconWheel.Brightness = CompatMath.Clamp(e.NewValue / 100.0, 0, 1);
     }
 
     private void IconHexBox_TextChanged(object sender, TextChangedEventArgs e)
@@ -2208,7 +2208,7 @@ private Style? _cardBorderStyle;
     {
         if (ColorBrightnessValue != null) ColorBrightnessValue.Text = $"{(int)Math.Round(e.NewValue)}%";
         if (_wheelSynced || Wheel == null || !IsLoaded) return;
-        Wheel.Brightness = Math.Clamp(e.NewValue / 100.0, 0, 1);
+        Wheel.Brightness = CompatMath.Clamp(e.NewValue / 100.0, 0, 1);
     }
 
     private void BuildSavedColorButtons()

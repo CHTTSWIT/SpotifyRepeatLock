@@ -52,16 +52,16 @@ Interactive demo: [SpotifyRepeatLock · Interactive Demo](https://chttswit.githu
 ### Editions and Privacy
 
 - Provides Lite and Offline Full editions.
-- No telemetry, no accounts, no user data upload. Settings are stored only locally at `%APPDATA%\SpotifyRepeatLock\settings.json`.
+- No telemetry, no accounts, no user data upload. Settings are stored only locally at `%APPDATA%\SpotifyRepeatLock\settings.json`; on startup the app creates `SpotifyRepeatLock.exe.config` in the same directory.
 
 ## Download and Edition Comparison
 
 | Edition | File | Spicetify source | Network needed during install |
 | --- | --- | --- | --- |
-| Lite | `SpotifyRepeatLock-v2.4.1-Lite.7z` | Downloads from the official Spicetify GitHub repository when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
-| Offline Full | `SpotifyRepeatLock-v2.4.1-Offline-Full.7z` | Embeds the official Spicetify 2.46.7 Windows x64 archive | Not needed at all |
+| Lite | `SpotifyRepeatLock-v2.4.2-Lite.7z` | Downloads from the official Spicetify GitHub repository when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
+| Offline Full | `SpotifyRepeatLock-v2.4.2-Offline-Full.7z` | Embeds the official Spicetify 2.46.7 Windows x64 archive | Not needed at all |
 
-Both editions are self-contained single-file applications (`win-x64`) and do not require a separate .NET runtime.
+Both editions are single-file applications (`win-x64`) built on .NET Framework 4.8, which is preinstalled on Windows 10 1903+ and Windows 11, so no separate runtime installation is required.
 
 ## Usage
 
@@ -87,20 +87,20 @@ Both editions are self-contained single-file applications (`win-x64`) and do not
 
 ## Requirements
 
-- Windows 10 / 11 x64.
+- Windows 10 (1903+) / 11 x64 with the built-in .NET Framework 4.8.
 - Spotify for Windows desktop, installed and signed in once.
 - Lite requires GitHub access when Spicetify is missing. Offline Full requires no network for install or uninstall.
 - The original `install-spicetify.bat`, `install.bat`, `uninstall.bat`, and `uninstall-spicetify.bat` scripts remain compatible.
 
 ## Build from Source
 
-Requires the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (Windows x64) and [7-Zip](https://www.7-zip.org/) (`7z` command). Run from the repository root:
+Requires the [.NET SDK](https://dotnet.microsoft.com/download) (Windows x64; verified with .NET 8 SDK) and [7-Zip](https://www.7-zip.org/) (`7z` command). Run from the repository root:
 
 ```powershell
 .\build-release.ps1 -DotNet dotnet
 ```
 
-The script checks or downloads `build\spicetify-2.46.7-windows-x64.zip`, publishes self-contained single-file builds for Lite and Offline Full, and creates the release archives in `dist\`.
+The script checks or downloads `build\spicetify-2.46.7-windows-x64.zip`, publishes .NET Framework 4.8 single-file builds for Lite and Offline Full, and creates the release archives in `dist\`.
 
 Offline Spicetify source: <https://github.com/spicetify/cli/releases/tag/v2.46.7>. SHA-256: `C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E`.
 
