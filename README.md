@@ -12,8 +12,6 @@
 
 现代化的 Windows 桌面工具, 用于锁定 Spotify 的单曲循环与列表循环状态. 软件集成循环锁定插件, Spicetify 部署与三语言配置, 支持一键安装和一键卸载.
 
-> 项目仓库: <https://github.com/CHTTSWIT/SpotifyRepeatLock>
-
 ## 预览
 
 | 概览 | 功能设置 |
