@@ -518,7 +518,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <Border x:Name="ApplyBar" Background="{DynamicResource ApplyBarBg}" BorderBrush="{DynamicResource ApplyBarBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusMedium}" Padding="16,11" Margin="0,12,0,0">
+                            <Border x:Name="ApplyBar" Background="{DynamicResource ApplyBarBg}" BorderBrush="Transparent" BorderThickness="1" CornerRadius="{DynamicResource RadiusMedium}" Effect="{DynamicResource CardGlowEffect}" Padding="16,11" Margin="0,12,0,0">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
@@ -771,7 +771,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <Border x:Name="ConfigApplyBar" Background="{DynamicResource ApplyBarBg}" BorderBrush="{DynamicResource ApplyBarBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusMedium}" Padding="16,11" Margin="0,12,0,0">
+                            <Border x:Name="ConfigApplyBar" Background="{DynamicResource ApplyBarBg}" BorderBrush="Transparent" BorderThickness="1" CornerRadius="{DynamicResource RadiusMedium}" Effect="{DynamicResource CardGlowEffect}" Padding="16,11" Margin="0,12,0,0">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
@@ -1469,9 +1469,9 @@
         </Grid>
             </Grid>
         </Border>
-        <Border x:Name="WindowEdge" Visibility="Collapsed" IsHitTestVisible="False" Background="Transparent" CornerRadius="8" BorderThickness="2" BorderBrush="#FFFFFF">
+        <Border x:Name="WindowEdge" Visibility="Collapsed" IsHitTestVisible="False" Background="Transparent" CornerRadius="8" BorderThickness="1" BorderBrush="{DynamicResource WindowEdgeBrush}">
             <Border.Effect>
-                <BlurEffect Radius="3" RenderingBias="Quality"/>
+                <BlurEffect Radius="2" RenderingBias="Quality"/>
             </Border.Effect>
         </Border>
     <Popup x:Name="IconPickerPopup" Placement="Bottom" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">

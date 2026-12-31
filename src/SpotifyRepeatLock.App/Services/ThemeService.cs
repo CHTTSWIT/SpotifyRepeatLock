@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Media;
+using System.Windows.Media.Effects;
 
 namespace SpotifyRepeatLock.Services;
 
@@ -226,7 +227,21 @@ public static class ThemeService
         if (RelativeLuminance(iconColor) < 0.22) iconColor = LightenUntil(iconColor, 0.34);
         resources["IconForegroundBrush"] = new SolidColorBrush(iconColor);
         resources["IconBackgroundBrush"] = new SolidColorBrush(_isLight ? Color.FromRgb(24, 26, 32) : Color.FromRgb(15, 17, 23));
-        resources["WindowEdgeBrush"] = new SolidColorBrush(_isLight ? Color.FromArgb(0x22, 0, 0, 0) : Color.FromArgb(0x1F, 255, 255, 255));
+        Color edgeBase = _isCustom ? themeColor : accent;
+        Color edgeTint = _isLight ? DarkenUntil(edgeBase, 0.24) : LightenUntil(edgeBase, 0.60);
+        Color edgeColor = Mix(ActiveColors["BgBrush"], edgeTint, _isLight ? 0.60 : 0.84);
+        resources["WindowEdgeBrush"] = new SolidColorBrush(Color.FromArgb((byte)(_isLight ? 0xB4 : 0xE4), edgeColor.R, edgeColor.G, edgeColor.B));
+        var cardGlow = new DropShadowEffect
+        {
+            ShadowDepth = 0,
+            Direction = 0,
+            BlurRadius = 8,
+            Color = _isLight ? Colors.White : Colors.Black,
+            Opacity = _isLight ? 0.95 : 0.55,
+            RenderingBias = RenderingBias.Quality
+        };
+        cardGlow.Freeze();
+        resources["CardGlowEffect"] = cardGlow;
 
         ApplyCornerRadius();
         ThemeChanged?.Invoke();

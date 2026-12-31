@@ -10,6 +10,7 @@
         <SolidColorBrush x:Key="SidebarBrush" Color="#131312"/>
         <SolidColorBrush x:Key="CardBrush" Color="#1B1B19"/>
         <SolidColorBrush x:Key="CardBorderBrush" Color="#2D2C28"/>
+        <DropShadowEffect x:Key="CardGlowEffect" Color="#000000" ShadowDepth="0" Direction="0" BlurRadius="8" Opacity="0.55" RenderingBias="Quality"/>
         <SolidColorBrush x:Key="AccentBrush" Color="#1ED760"/>
         <SolidColorBrush x:Key="AccentTextBrush" Color="#1ED760"/>
         <SolidColorBrush x:Key="AccentHoverBrush" Color="#3BE477"/>
@@ -103,10 +104,11 @@
 
         <Style x:Key="CardBorder" TargetType="Border">
             <Setter Property="Background" Value="{DynamicResource CardBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="{DynamicResource RadiusLarge}"/>
             <Setter Property="Padding" Value="20"/>
+            <Setter Property="Effect" Value="{DynamicResource CardGlowEffect}"/>
             <Setter Property="SnapsToDevicePixels" Value="True"/>
         </Style>
 
@@ -653,7 +655,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="Root" Background="{DynamicResource LangCardBg}" BorderBrush="{DynamicResource LangCardBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusLarge}" SnapsToDevicePixels="True">
+                        <Border x:Name="Root" Background="{DynamicResource LangCardBg}" BorderBrush="Transparent" BorderThickness="1" CornerRadius="{DynamicResource RadiusLarge}" Effect="{DynamicResource CardGlowEffect}" SnapsToDevicePixels="True">
                             <Grid>
                                 <ContentPresenter/>
                                 <Border x:Name="Badge" Width="24" Height="24" CornerRadius="12" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,14,0" Visibility="Collapsed">
@@ -663,12 +665,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource LangCardHoverBorder}"/>
                                 <Setter TargetName="Root" Property="Background" Value="{DynamicResource LangCardHoverBg}"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="Root" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
-                                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                                 <Setter TargetName="Badge" Property="Visibility" Value="Visible"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -685,7 +685,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="Root" Background="{DynamicResource LangCardBg}" BorderBrush="{DynamicResource LangCardBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusLarge}" Padding="13,12" SnapsToDevicePixels="True">
+                        <Border x:Name="Root" Background="{DynamicResource LangCardBg}" BorderBrush="Transparent" BorderThickness="1" CornerRadius="{DynamicResource RadiusLarge}" Effect="{DynamicResource CardGlowEffect}" Padding="13,12" SnapsToDevicePixels="True">
                             <Grid>
                                 <ContentPresenter/>
                                 <Border x:Name="CheckBadge" Width="20" Height="20" CornerRadius="10" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0" Visibility="Collapsed">
@@ -695,12 +695,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource LangCardHoverBorder}"/>
                                 <Setter TargetName="Root" Property="Background" Value="{DynamicResource LangCardHoverBg}"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="Root" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
-                                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                                 <Setter TargetName="CheckBadge" Property="Visibility" Value="Visible"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">

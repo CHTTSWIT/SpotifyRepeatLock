@@ -276,8 +276,7 @@ public partial class MainWindow : Window
         {
             WindowEdge.Visibility = rounded ? Visibility.Visible : Visibility.Collapsed;
             WindowEdge.CornerRadius = new CornerRadius(rounded ? FallbackCornerRadius : 0);
-            WindowEdge.BorderBrush = ThemeService.IsLight ? Brushes.Black : Brushes.White;
-            WindowEdge.Opacity = ThemeService.IsLight ? 0.18 : 0.55;
+
         }
         WindowSurface.Clip = null;
         WindowSurface.OpacityMask = null;
