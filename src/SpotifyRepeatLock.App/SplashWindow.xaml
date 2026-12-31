@@ -2,145 +2,20 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:SpotifyRepeatLock.Controls"
-        Title="SpotifyRepeatLock" Width="960" Height="540"
+        Title="SpotifyRepeatLock" Width="420" Height="248"
         WindowStyle="None" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
-        ShowInTaskbar="False" Topmost="True" Background="#020403"
+        ShowInTaskbar="False" Topmost="True" Background="{DynamicResource BgBrush}"
         UseLayoutRounding="True" SnapsToDevicePixels="True"
         MouseLeftButtonDown="Splash_MouseLeftButtonDown" KeyDown="Splash_KeyDown" Focusable="True">
     <Grid x:Name="Root" ClipToBounds="True">
-        <Border BorderBrush="#1D2C24" BorderThickness="1">
-            <Border.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#07110B" Offset="0"/>
-                    <GradientStop Color="#020403" Offset="0.55"/>
-                    <GradientStop Color="#08130C" Offset="1"/>
-                </LinearGradientBrush>
-            </Border.Background>
-        </Border>
-
-        <Ellipse x:Name="AmbientGlow" Width="640" Height="640" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="{DynamicResource GlowTopBrush}" Opacity="0" RenderTransformOrigin="0.5,0.5">
-            <Ellipse.RenderTransform>
-                <ScaleTransform x:Name="AmbientScale" ScaleX="1.05" ScaleY="1.05"/>
-            </Ellipse.RenderTransform>
-        </Ellipse>
-        <Ellipse x:Name="AmbientGlowLow" Width="840" Height="400" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,-170" Fill="{DynamicResource GlowBottomBrush}" Opacity="0" RenderTransformOrigin="0.5,0.5"/>
-
-        <Border x:Name="Sweep1" Width="210" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.9" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5">
-            <Border.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                    <GradientStop Color="#00FFFFFF" Offset="0"/>
-                    <GradientStop Color="#26FFFFFF" Offset="0.5"/>
-                    <GradientStop Color="#00FFFFFF" Offset="1"/>
-                </LinearGradientBrush>
-            </Border.Background>
-            <Border.RenderTransform>
-                <TransformGroup>
-                    <RotateTransform Angle="18"/>
-                    <TranslateTransform x:Name="Sweep1Shift" X="-1000"/>
-                </TransformGroup>
-            </Border.RenderTransform>
-        </Border>
-        <Border x:Name="Sweep2" Width="140" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.55" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5">
-            <Border.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                    <GradientStop Color="#00FFFFFF" Offset="0"/>
-                    <GradientStop Color="#33FFFFFF" Offset="0.5"/>
-                    <GradientStop Color="#00FFFFFF" Offset="1"/>
-                </LinearGradientBrush>
-            </Border.Background>
-            <Border.RenderTransform>
-                <TransformGroup>
-                    <RotateTransform Angle="18"/>
-                    <TranslateTransform x:Name="Sweep2Shift" X="-1000"/>
-                </TransformGroup>
-            </Border.RenderTransform>
-        </Border>
-
-        <Grid x:Name="ParticleCanvasHost" Width="960" Height="540" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
-            <Canvas x:Name="ParticleCanvas" Width="960" Height="540"/>
-        </Grid>
-
-        <Rectangle IsHitTestVisible="False">
-            <Rectangle.Fill>
-                <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.72" RadiusY="0.72">
-                    <GradientStop Color="#00000000" Offset="0"/>
-                    <GradientStop Color="#00000000" Offset="0.62"/>
-                    <GradientStop Color="#B2010302" Offset="1"/>
-                </RadialGradientBrush>
-            </Rectangle.Fill>
-        </Rectangle>
-
-        <Grid x:Name="Stage" Width="340" Height="340" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5" Opacity="0">
-            <Grid.RenderTransform>
-                <TransformGroup>
-                    <ScaleTransform x:Name="StageScale" ScaleX="1" ScaleY="1"/>
-                    <TranslateTransform x:Name="StageShift" Y="10"/>
-                </TransformGroup>
-            </Grid.RenderTransform>
-
-            <Ellipse x:Name="Anamorphic" Width="560" Height="16" Fill="{DynamicResource AccentGlowBrush}" Opacity="0" IsHitTestVisible="False"/>
-
-            <Ellipse x:Name="Orbit" Width="286" Height="286" StrokeThickness="1.4" Stroke="{DynamicResource AccentBrush}" StrokeDashArray="1 5" Opacity="0" RenderTransformOrigin="0.5,0.5">
-                <Ellipse.RenderTransform>
-                    <RotateTransform x:Name="OrbitRotate" Angle="0"/>
-                </Ellipse.RenderTransform>
-            </Ellipse>
-            <Ellipse x:Name="Arc" Width="318" Height="318" StrokeThickness="1.2" Stroke="{DynamicResource AccentBrush}" StrokeDashArray="0.4 2.2 1.6 2.6" Opacity="0" RenderTransformOrigin="0.5,0.5">
-                <Ellipse.RenderTransform>
-                    <RotateTransform x:Name="ArcRotate" Angle="40"/>
-                </Ellipse.RenderTransform>
-            </Ellipse>
-
-            <Ellipse x:Name="Ring1" Width="224" Height="224" StrokeThickness="2" Stroke="{DynamicResource AccentBrush}" Opacity="0" RenderTransformOrigin="0.5,0.5">
-                <Ellipse.RenderTransform>
-                    <ScaleTransform x:Name="Ring1Scale" ScaleX="0.5" ScaleY="0.5"/>
-                </Ellipse.RenderTransform>
-            </Ellipse>
-            <Ellipse x:Name="Ring2" Width="272" Height="272" StrokeThickness="1.5" Stroke="{DynamicResource AccentBrush}" Opacity="0" RenderTransformOrigin="0.5,0.5">
-                <Ellipse.RenderTransform>
-                    <ScaleTransform x:Name="Ring2Scale" ScaleX="0.5" ScaleY="0.5"/>
-                </Ellipse.RenderTransform>
-            </Ellipse>
-            <Ellipse x:Name="Ring3" Width="304" Height="304" StrokeThickness="1" Stroke="{DynamicResource AccentBrush}" Opacity="0" RenderTransformOrigin="0.5,0.5">
-                <Ellipse.RenderTransform>
-                    <ScaleTransform x:Name="Ring3Scale" ScaleX="0.55" ScaleY="0.55"/>
-                </Ellipse.RenderTransform>
-            </Ellipse>
-
-            <Border x:Name="IconGlow" Width="250" Height="250" CornerRadius="125" Background="{DynamicResource AccentGlowBrush}" Opacity="0" RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False">
-                <Border.RenderTransform>
-                    <ScaleTransform x:Name="IconGlowScale" ScaleX="0.68" ScaleY="0.68"/>
-                </Border.RenderTransform>
-            </Border>
-
-            <Border x:Name="IconHalo" Width="184" Height="184" CornerRadius="46" BorderBrush="#24FFFFFF" BorderThickness="1" Background="#14000000" Opacity="0" Visibility="Collapsed" RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False">
-                <Border.RenderTransform>
-                    <ScaleTransform x:Name="IconHaloScale" ScaleX="0.8" ScaleY="0.8"/>
-                </Border.RenderTransform>
-            </Border>
-
-            <Border x:Name="IconCard" Width="170" Height="170" CornerRadius="0" Background="Transparent" BorderThickness="0" RenderTransformOrigin="0.5,0.5">
-                <Border.RenderTransform>
-                    <TransformGroup>
-                        <RotateTransform x:Name="IconTilt" Angle="0"/>
-                        <ScaleTransform x:Name="IconScale" ScaleX="0.55" ScaleY="0.55"/>
-                    </TransformGroup>
-                </Border.RenderTransform>
-                <Grid>
-                    <Ellipse x:Name="Highlight" Width="154" Height="154" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0" Visibility="Collapsed" IsHitTestVisible="False">
-                        <Ellipse.Fill>
-                            <RadialGradientBrush>
-                                <GradientStop Color="#70FFFFFF" Offset="0"/>
-                                <GradientStop Color="#00FFFFFF" Offset="1"/>
-                            </RadialGradientBrush>
-                        </Ellipse.Fill>
-                        <Ellipse.RenderTransform>
-                            <TranslateTransform x:Name="HighlightShift" X="-160"/>
-                        </Ellipse.RenderTransform>
-                    </Ellipse>
-                    <controls:BrandIcon x:Name="IconImage" Margin="0" ShowBadge="False"/>
-                </Grid>
-            </Border>
-        </Grid>
+        <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1"/>
+        <StackPanel x:Name="Stage" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0">
+            <StackPanel.RenderTransform>
+                <TranslateTransform x:Name="StageShift" Y="8"/>
+            </StackPanel.RenderTransform>
+            <controls:BrandIcon x:Name="IconImage" Width="72" Height="72" HorizontalAlignment="Center"/>
+            <TextBlock Text="SpotifyRepeatLock" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,0"/>
+            <TextBlock x:Name="SplashTagline" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+        </StackPanel>
     </Grid>
 </Window>

@@ -316,7 +316,7 @@ public static class L
         Add("anim.transition.zoom", "缩放", "縮放", "Zoom");
         Add("anim.transition.none", "无", "無", "None");
         Add("anim.startup.title", "启动动画", "啟動動畫", "Startup animation");
-        Add("anim.startup.desc", "启动软件时播放约 4 秒的无文字、无声音开场动画，点击或按任意键可跳过。", "啟動軟體時播放約 4 秒的無文字、無聲音開場動畫，點擊或按任意鍵可跳過。", "Plays a roughly 4-second intro with no text or sound on launch. Click or press any key to skip.");
+        Add("anim.startup.desc", "启动软件时播放约 2 秒的开场动画，居中显示图标与名称，点击或按任意键可跳过。", "啟動軟體時播放約 2 秒的開場動畫，居中顯示圖示與名稱，點擊或按任意鍵可跳過。", "Plays a roughly 2-second intro with the mark and name centered on launch. Click or press any key to skip.");
 
         Add("color.wheel.title", "调色轮盘", "調色輪盤", "Color wheel");
         Add("color.wheel.desc", "拖动圆盘选择色相与饱和度，再用明度滑块调整明暗。", "拖動圓盤選擇色相與飽和度，再用明度滑桿調整明暗。", "Drag the wheel to pick hue and saturation, then adjust brightness with the slider.");

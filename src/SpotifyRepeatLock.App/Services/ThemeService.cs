@@ -9,73 +9,73 @@ public static class ThemeService
 
     private static readonly Dictionary<string, string[]> Palette = new()
     {
-        ["BgBrush"] = new[] { "#0B0E11", "#F3F5F8" },
-        ["TitleBarBrush"] = new[] { "#0D1014", "#FFFFFF" },
-        ["SidebarBrush"] = new[] { "#0E1216", "#F7F9FB" },
-        ["CardBrush"] = new[] { "#14191F", "#FFFFFF" },
-        ["CardBorderBrush"] = new[] { "#232C36", "#E2E8EF" },
-        ["TextPrimaryBrush"] = new[] { "#F5F8FB", "#111922" },
-        ["TextSecondaryBrush"] = new[] { "#A3B0BD", "#4A5A6A" },
-        ["TextMutedBrush"] = new[] { "#8492A1", "#6D7C8C" },
-        ["DangerBrush"] = new[] { "#FF7B7B", "#D14343" },
-        ["WarningBrush"] = new[] { "#FFB86B", "#B45309" },
-        ["BorderSubtleBrush"] = new[] { "#1A2027", "#E4E9EF" },
-        ["PanelBrush"] = new[] { "#12171D", "#FFFFFF" },
-        ["PanelBorderBrush"] = new[] { "#202831", "#E1E7ED" },
-        ["InsetBrush"] = new[] { "#10151A", "#F2F5F8" },
-        ["InsetBorderBrush"] = new[] { "#1F2832", "#E1E7EE" },
-        ["InsetDeepBrush"] = new[] { "#0C1014", "#F5F7FA" },
-        ["InsetDeepBorderBrush"] = new[] { "#1C242D", "#E1E7EE" },
-        ["InputBgBrush"] = new[] { "#11171D", "#FFFFFF" },
-        ["InputBorderBrush"] = new[] { "#26313D", "#D3DBE4" },
-        ["InputHoverBorderBrush"] = new[] { "#3B4B5C", "#A5B3C2" },
-        ["NeutralBgBrush"] = new[] { "#1A2129", "#EDF1F5" },
-        ["NeutralBorderBrush"] = new[] { "#2B3541", "#D6DEE7" },
-        ["PopupBorderBrush"] = new[] { "#354250", "#C9D4DF" },
+        ["BgBrush"] = new[] { "#101114", "#F3F4F6" },
+        ["TitleBarBrush"] = new[] { "#15161A", "#FAFAFB" },
+        ["SidebarBrush"] = new[] { "#15161A", "#F7F7F9" },
+        ["CardBrush"] = new[] { "#1A1B1F", "#FFFFFF" },
+        ["CardBorderBrush"] = new[] { "#2A2C31", "#E4E6EA" },
+        ["TextPrimaryBrush"] = new[] { "#F3F4F6", "#17191D" },
+        ["TextSecondaryBrush"] = new[] { "#A2A7B0", "#565C66" },
+        ["TextMutedBrush"] = new[] { "#7B818B", "#7A818C" },
+        ["DangerBrush"] = new[] { "#F28B82", "#C94A43" },
+        ["WarningBrush"] = new[] { "#E8B26A", "#A8620A" },
+        ["BorderSubtleBrush"] = new[] { "#25272C", "#E8EAED" },
+        ["PanelBrush"] = new[] { "#17181C", "#FFFFFF" },
+        ["PanelBorderBrush"] = new[] { "#26282D", "#E4E6EA" },
+        ["InsetBrush"] = new[] { "#121316", "#F0F1F4" },
+        ["InsetBorderBrush"] = new[] { "#24262B", "#E3E5E9" },
+        ["InsetDeepBrush"] = new[] { "#0D0E10", "#E9EBEF" },
+        ["InsetDeepBorderBrush"] = new[] { "#1F2125", "#DDE0E4" },
+        ["InputBgBrush"] = new[] { "#121316", "#FFFFFF" },
+        ["InputBorderBrush"] = new[] { "#2B2D33", "#D5D8DE" },
+        ["InputHoverBorderBrush"] = new[] { "#3E4148", "#A7AEB9" },
+        ["NeutralBgBrush"] = new[] { "#1F2126", "#ECEEF1" },
+        ["NeutralBorderBrush"] = new[] { "#2E3137", "#D9DCE2" },
+        ["PopupBorderBrush"] = new[] { "#3A3D44", "#C8CCD4" },
         ["InfoBrush"] = new[] { "#8FD7FF", "#1E6FD9" },
         ["InfoSoftBrush"] = new[] { "#1A2430", "#E7F0FC" },
-        ["ApplyBarBg"] = new[] { "#101B15", "#F0FAF4" },
-        ["ApplyBarBorder"] = new[] { "#1E3A2A", "#BEE5CF" },
-        ["ApplyHintBrush"] = new[] { "#A7D7B9", "#256B45" },
-        ["SubButtonForeground"] = new[] { "#E7EDF3", "#1C2733" },
-        ["SubButtonBg"] = new[] { "#1A2129", "#FFFFFF" },
-        ["SubButtonBorder"] = new[] { "#2D3743", "#D2DBE5" },
-        ["SubButtonHoverBg"] = new[] { "#222B35", "#EEF3F8" },
-        ["SubButtonHoverBorder"] = new[] { "#3A4756", "#A9B7C6" },
-        ["SubButtonPressedBg"] = new[] { "#141A20", "#E2E9F0" },
-        ["GhostHoverBg"] = new[] { "#1A2129", "#E8EEF5" },
-        ["GhostPressedBg"] = new[] { "#12171D", "#DDE6EE" },
-        ["IconButtonForeground"] = new[] { "#AAB5C0", "#536273" },
-        ["IconButtonHoverBg"] = new[] { "#1A2028", "#E8EEF5" },
-        ["IconButtonPressedBg"] = new[] { "#12171D", "#DCE5ED" },
-        ["NavHoverBg"] = new[] { "#151B22", "#EAF0F6" },
-        ["SegmentBg"] = new[] { "#161C23", "#F5F7FA" },
-        ["SegmentBorder"] = new[] { "#2A333E", "#D4DCE5" },
-        ["SegmentHoverBorder"] = new[] { "#3B4958", "#A5B3C2" },
-        ["SegmentCheckedFg"] = new[] { "#F4F7FA", "#121A22" },
-        ["LangCardBg"] = new[] { "#13181E", "#FFFFFF" },
-        ["LangCardBorder"] = new[] { "#252E38", "#DCE3EB" },
-        ["LangCardHoverBg"] = new[] { "#161C23", "#F7FAFC" },
-        ["LangCardHoverBorder"] = new[] { "#3D4B5A", "#A5B3C2" },
-        ["SwitchTrackOff"] = new[] { "#28313B", "#C9D3DE" },
+        ["ApplyBarBg"] = new[] { "#14171A", "#F0F2F4" },
+        ["ApplyBarBorder"] = new[] { "#262A2F", "#DCE0E5" },
+        ["ApplyHintBrush"] = new[] { "#A2A7B0", "#565C66" },
+        ["SubButtonForeground"] = new[] { "#EDEFF2", "#1B1F26" },
+        ["SubButtonBg"] = new[] { "#22242A", "#FFFFFF" },
+        ["SubButtonBorder"] = new[] { "#34373E", "#D5D8DE" },
+        ["SubButtonHoverBg"] = new[] { "#2A2D34", "#F1F3F6" },
+        ["SubButtonHoverBorder"] = new[] { "#454952", "#A7AEB9" },
+        ["SubButtonPressedBg"] = new[] { "#1B1D21", "#E7EAEE" },
+        ["GhostHoverBg"] = new[] { "#22242A", "#EAEDF1" },
+        ["GhostPressedBg"] = new[] { "#1B1D21", "#DEE2E7" },
+        ["IconButtonForeground"] = new[] { "#A2A7B0", "#565C66" },
+        ["IconButtonHoverBg"] = new[] { "#22242A", "#EAEDF1" },
+        ["IconButtonPressedBg"] = new[] { "#1A1C20", "#DEE2E7" },
+        ["NavHoverBg"] = new[] { "#1B1D22", "#ECEEF2" },
+        ["SegmentBg"] = new[] { "#17181C", "#F5F6F8" },
+        ["SegmentBorder"] = new[] { "#2B2D33", "#D9DCE2" },
+        ["SegmentHoverBorder"] = new[] { "#454952", "#A7AEB9" },
+        ["SegmentCheckedFg"] = new[] { "#F3F4F6", "#17191D" },
+        ["LangCardBg"] = new[] { "#1A1B1F", "#FFFFFF" },
+        ["LangCardBorder"] = new[] { "#2A2C31", "#E4E6EA" },
+        ["LangCardHoverBg"] = new[] { "#1F2126", "#FAFBFC" },
+        ["LangCardHoverBorder"] = new[] { "#3A3D44", "#A7AEB9" },
+        ["SwitchTrackOff"] = new[] { "#33363D", "#C7CCD4" },
         ["SwitchThumb"] = new[] { "#FFFFFF", "#FFFFFF" },
-        ["ScrollThumbBrush"] = new[] { "#313C49", "#C2CDD9" },
-        ["ListBg"] = new[] { "#0D1217", "#FFFFFF" },
-        ["ListItemHoverBg"] = new[] { "#18212B", "#EEF3F8" },
-        ["PickerTileBg"] = new[] { "#141A21", "#FFFFFF" },
-        ["PickerTileBorder"] = new[] { "#222C36", "#DBE2EA" },
-        ["PickerTileHoverBg"] = new[] { "#1D2731", "#EEF3F8" },
-        ["PickerTileHoverBorder"] = new[] { "#3D4D5E", "#A5B3C2" },
-        ["PickerTilePressedBg"] = new[] { "#0F141A", "#E7EDF4" },
-        ["PickerButtonHoverBg"] = new[] { "#151D25", "#EEF3F8" },
-        ["PickerButtonPressedBg"] = new[] { "#0E141A", "#E6EDF4" },
-        ["LogTextBrush"] = new[] { "#9FB0C0", "#47586A" },
-        ["DangerTextBrush"] = new[] { "#FF9A9A", "#C53A3A" },
-        ["DangerButtonBg"] = new[] { "#29171A", "#FDEDED" },
-        ["DangerButtonBorder"] = new[] { "#4B252B", "#F2C4C4" },
-        ["DangerButtonHoverBg"] = new[] { "#3A1D22", "#FBDDDD" },
-        ["DangerButtonHoverBorder"] = new[] { "#6A323B", "#E8A6A6" },
-        ["DangerButtonPressedBg"] = new[] { "#221215", "#F6D2D2" }
+        ["ScrollThumbBrush"] = new[] { "#3A3D44", "#C2C7D0" },
+        ["ListBg"] = new[] { "#121316", "#FFFFFF" },
+        ["ListItemHoverBg"] = new[] { "#22242A", "#F0F2F5" },
+        ["PickerTileBg"] = new[] { "#1A1B1F", "#FFFFFF" },
+        ["PickerTileBorder"] = new[] { "#2A2C31", "#E0E3E8" },
+        ["PickerTileHoverBg"] = new[] { "#24262C", "#F4F5F7" },
+        ["PickerTileHoverBorder"] = new[] { "#42464E", "#A7AEB9" },
+        ["PickerTilePressedBg"] = new[] { "#15161A", "#E9EBEF" },
+        ["PickerButtonHoverBg"] = new[] { "#1F2126", "#F4F5F7" },
+        ["PickerButtonPressedBg"] = new[] { "#15161A", "#E9EBEF" },
+        ["LogTextBrush"] = new[] { "#9AA0AA", "#4E5560" },
+        ["DangerTextBrush"] = new[] { "#F5A6A0", "#B43A34" },
+        ["DangerButtonBg"] = new[] { "#2A1A1B", "#FCEEED" },
+        ["DangerButtonBorder"] = new[] { "#4A2C2E", "#F0C6C3" },
+        ["DangerButtonHoverBg"] = new[] { "#35201F", "#F9E1DF" },
+        ["DangerButtonHoverBorder"] = new[] { "#5E3638", "#E3A9A5" },
+        ["DangerButtonPressedBg"] = new[] { "#221516", "#F3D3D0" }
     };
 
     private static readonly Dictionary<string, double> CustomSurfaceTints = new()
@@ -195,41 +195,22 @@ public static class ThemeService
         Color textOnAccent = RelativeLuminance(accent) > 0.42 ? Color.FromRgb(6, 20, 12) : Colors.White;
         Color accentText = _isLight ? DarkenUntil(accent, 0.30) : LightenUntil(accent, 0.34);
 
-        resources["BgBrush"] = MakeLinear(new Point(0, 0), new Point(1, 1),
-            _isLight ? Mix(bg, Colors.White, 0.35) : Mix(bg, Colors.White, 0.035),
-            _isLight ? Mix(bg, Colors.Black, 0.025) : Mix(bg, Colors.Black, 0.14));
-        resources["TitleBarBrush"] = MakeLinear(new Point(0, 0), new Point(1, 0),
-            _isLight ? Mix(ActiveColors["TitleBarBrush"], Colors.White, 0.4) : Mix(ActiveColors["TitleBarBrush"], Colors.White, 0.04),
-            _isLight ? Mix(ActiveColors["TitleBarBrush"], Colors.Black, 0.01) : Mix(ActiveColors["TitleBarBrush"], Colors.Black, 0.10));
-        resources["SidebarBrush"] = MakeLinear(new Point(0, 0), new Point(0, 1),
-            _isLight ? Mix(ActiveColors["SidebarBrush"], Colors.White, 0.5) : Mix(ActiveColors["SidebarBrush"], Colors.White, 0.03),
-            _isLight ? Mix(ActiveColors["SidebarBrush"], Colors.Black, 0.03) : Mix(ActiveColors["SidebarBrush"], Colors.Black, 0.14));
-        resources["CardBrush"] = MakeLinear(new Point(0, 0), new Point(0, 1),
-            _isLight ? Mix(ActiveColors["CardBrush"], Colors.White, 0.6) : Mix(ActiveColors["CardBrush"], Colors.White, 0.035),
-            _isLight ? Mix(ActiveColors["CardBrush"], Colors.Black, 0.015) : Mix(ActiveColors["CardBrush"], Colors.Black, 0.08));
-        resources["CardBorderBrush"] = MakeLinear(new Point(0, 0), new Point(1, 1),
-            _isLight ? Mix(ActiveColors["CardBorderBrush"], Colors.White, 0.65) : Mix(ActiveColors["CardBorderBrush"], Colors.White, 0.10),
-            _isLight ? Mix(ActiveColors["CardBorderBrush"], Colors.Black, 0.02) : Mix(ActiveColors["CardBorderBrush"], Colors.Black, 0.12));
-        resources["PanelBrush"] = MakeLinear(new Point(0, 0), new Point(0, 1),
-            _isLight ? Mix(ActiveColors["PanelBrush"], Colors.White, 0.5) : Mix(ActiveColors["PanelBrush"], Colors.White, 0.03),
-            _isLight ? Mix(ActiveColors["PanelBrush"], Colors.Black, 0.025) : Mix(ActiveColors["PanelBrush"], Colors.Black, 0.07));
-        resources["InsetBrush"] = MakeLinear(new Point(0, 0), new Point(0, 1),
-            _isLight ? Mix(ActiveColors["InsetBrush"], Colors.White, 0.4) : Mix(ActiveColors["InsetBrush"], Colors.White, 0.02),
-            _isLight ? Mix(ActiveColors["InsetBrush"], Colors.Black, 0.015) : Mix(ActiveColors["InsetBrush"], Colors.Black, 0.06));
-        resources["InsetDeepBrush"] = MakeLinear(new Point(0, 0), new Point(0, 1),
-            _isLight ? Mix(ActiveColors["InsetDeepBrush"], Colors.White, 0.3) : Mix(ActiveColors["InsetDeepBrush"], Colors.White, 0.015),
-            _isLight ? Mix(ActiveColors["InsetDeepBrush"], Colors.Black, 0.02) : Mix(ActiveColors["InsetDeepBrush"], Colors.Black, 0.08));
-
         resources["AccentBrush"] = new SolidColorBrush(accent);
         resources["AccentTextBrush"] = new SolidColorBrush(accentText);
-        resources["AccentGradientBrush"] = MakeLinear(new Point(0, 0), new Point(0, 1), Mix(accent, Colors.White, _isLight ? 0.14 : 0.16), Mix(accent, Colors.Black, _isLight ? 0.04 : 0.10));
+        resources["AccentGradientBrush"] = new SolidColorBrush(accent);
         resources["AccentHoverBrush"] = new SolidColorBrush(Mix(accent, _isLight ? Colors.Black : Colors.White, 0.16));
         resources["AccentPressedBrush"] = new SolidColorBrush(Mix(accent, Colors.Black, 0.22));
         resources["AccentForegroundBrush"] = new SolidColorBrush(textOnAccent);
-        resources["AccentSoftBrush"] = new SolidColorBrush(Mix(card, accent, _isLight ? 0.14 : 0.18));
-        resources["AccentBorderBrush"] = new SolidColorBrush(Mix(card, accent, _isLight ? 0.44 : 0.50));
-        resources["AccentGlowBrush"] = MakeGlow(accent, (byte)(_isLight ? 0x5C : 0x80));
-        resources["AccentGlowSoftBrush"] = MakeGlow(accent, (byte)(_isLight ? 0x33 : 0x4D));
+        resources["AccentSoftBrush"] = new SolidColorBrush(Mix(card, accent, _isLight ? 0.12 : 0.16));
+        resources["AccentBorderBrush"] = new SolidColorBrush(Mix(card, accent, _isLight ? 0.42 : 0.48));
+        var clear = new SolidColorBrush(Colors.Transparent);
+        clear.Freeze();
+        resources["AccentGlowBrush"] = clear;
+        resources["AccentGlowSoftBrush"] = clear;
+        resources["GlowTopBrush"] = clear;
+        resources["GlowBottomBrush"] = clear;
+        resources["WindowGlowTopBrush"] = clear;
+        resources["WindowGlowBottomBrush"] = clear;
         resources["InfoBrush"] = new SolidColorBrush(accentText);
         resources["InfoSoftBrush"] = resources["AccentSoftBrush"];
         resources["SuccessBrush"] = new SolidColorBrush(accentText);
@@ -237,14 +218,6 @@ public static class ThemeService
         resources["NavCheckedBg"] = resources["AccentSoftBrush"];
         resources["ListItemSelectedBg"] = resources["AccentSoftBrush"];
         resources["ListItemSelectedBorder"] = resources["AccentBorderBrush"];
-
-        byte glowAlpha = (byte)(_isLight ? 0x22 : 0x3A);
-        byte glowAlpha2 = (byte)(_isLight ? 0x15 : 0x22);
-        Color ambient = _isCustom ? themeColor : accent;
-        resources["GlowTopBrush"] = MakeGlow(ambient, glowAlpha);
-        resources["GlowBottomBrush"] = MakeGlow(ambient, glowAlpha2);
-        resources["WindowGlowTopBrush"] = MakeWindowGlow(ambient, glowAlpha, new Point(0.92, -0.04), 0.48, 0.72);
-        resources["WindowGlowBottomBrush"] = MakeWindowGlow(ambient, glowAlpha2, new Point(0.06, 1.06), 0.42, 0.62);
 
         Color iconColor = !settings.AppIconCustomEnabled
             ? Parse(DefaultAccent)
@@ -258,7 +231,7 @@ public static class ThemeService
         if (RelativeLuminance(iconColor) < 0.22) iconColor = LightenUntil(iconColor, 0.34);
         resources["IconForegroundBrush"] = new SolidColorBrush(iconColor);
         resources["IconBackgroundBrush"] = new SolidColorBrush(_isLight ? Color.FromRgb(24, 26, 32) : Color.FromRgb(15, 17, 23));
-        resources["WindowEdgeBrush"] = new SolidColorBrush(_isLight ? Color.FromArgb(0x30, 0, 0, 0) : Color.FromArgb(0x38, 255, 255, 255));
+        resources["WindowEdgeBrush"] = new SolidColorBrush(_isLight ? Color.FromArgb(0x22, 0, 0, 0) : Color.FromArgb(0x1F, 255, 255, 255));
 
         ApplyCornerRadius(settings.CornerRadius, settings.WindowCornerEnabled, settings.CardRoundingEnabled);
         ThemeChanged?.Invoke();
@@ -273,9 +246,12 @@ public static class ThemeService
         if (resources == null) return;
         resources["RadiusWindow"] = new CornerRadius(_windowCornerEnabled ? _cornerRadius : 0);
         int cardBase = _windowCornerEnabled && _cardRoundingEnabled ? _cornerRadius : 0;
-        resources["RadiusLarge"] = new CornerRadius(cardBase);
-        resources["RadiusMedium"] = new CornerRadius(Math.Round(cardBase * 0.70));
-        resources["RadiusSmall"] = new CornerRadius(Math.Round(cardBase * 0.50));
+        int large = cardBase > 0 ? Math.Max(4, (int)Math.Round(cardBase * 0.5)) : 0;
+        int medium = large > 0 ? Math.Max(4, (int)Math.Round(large * 0.72)) : 0;
+        int small = large >= 12 ? 8 : (large > 0 ? 4 : 0);
+        resources["RadiusLarge"] = new CornerRadius(large);
+        resources["RadiusMedium"] = new CornerRadius(medium);
+        resources["RadiusSmall"] = new CornerRadius(small);
     }
 
     public static Color Blend(Color a, Color b, double t) => Mix(a, b, t);
@@ -360,44 +336,6 @@ public static class ThemeService
             current = Mix(current, Colors.White, 0.1);
         }
         return current;
-    }
-
-    private static LinearGradientBrush MakeLinear(Point start, Point end, string startHex, string endHex)
-    {
-        return MakeLinear(start, end, Parse(startHex), Parse(endHex));
-    }
-
-    private static LinearGradientBrush MakeLinear(Point start, Point end, Color startColor, Color endColor)
-    {
-        var brush = new LinearGradientBrush
-        {
-            StartPoint = start,
-            EndPoint = end
-        };
-        brush.GradientStops.Add(new GradientStop(startColor, 0));
-        brush.GradientStops.Add(new GradientStop(endColor, 1));
-        brush.Freeze();
-        return brush;
-    }
-
-    private static RadialGradientBrush MakeGlow(Color color, byte alpha)
-    {
-        return MakeWindowGlow(color, alpha, new Point(0.5, 0.5), 0.5, 0.5);
-    }
-
-    private static RadialGradientBrush MakeWindowGlow(Color color, byte alpha, Point center, double radiusX, double radiusY)
-    {
-        var brush = new RadialGradientBrush
-        {
-            Center = center,
-            GradientOrigin = center,
-            RadiusX = radiusX,
-            RadiusY = radiusY
-        };
-        brush.GradientStops.Add(new GradientStop(Color.FromArgb(alpha, color.R, color.G, color.B), 0));
-        brush.GradientStops.Add(new GradientStop(Color.FromArgb(0, color.R, color.G, color.B), 1));
-        brush.Freeze();
-        return brush;
     }
 }
 

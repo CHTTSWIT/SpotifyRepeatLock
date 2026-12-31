@@ -36,7 +36,7 @@ public partial class MainWindow : Window
         public bool Expanded { get; set; }
     }
 
-    private const string AppVersion = "v2.3.1";
+    private const string AppVersion = "v2.4.0";
     private static readonly string[] MenuControlKeys = { "controlTitle", "controlOne", "controlContext" };
     private static readonly string[] MenuNativeKeys = { "nativeTitle", "nativeOne", "nativeContext" };
     private static readonly IEasingFunction EaseOutCubic = CreateFrozenEase(EasingMode.EaseOut);
@@ -245,7 +245,7 @@ public partial class MainWindow : Window
         WindowShadow2.CornerRadius = new CornerRadius(radius > 0 ? radius + 3 : 0);
         WindowShadow3.CornerRadius = new CornerRadius(radius > 0 ? radius + 2 : 0);
         WindowShadow4.CornerRadius = new CornerRadius(radius > 0 ? radius + 1 : 0);
-        WindowSurface.BorderThickness = new Thickness(0);
+        WindowSurface.BorderThickness = new Thickness(maximized ? 0 : 1);
         double scale = _uiScale > 0 ? _uiScale : 1.0;
         double inner = radius > 0 ? radius / scale : 0;
         WindowSurface.Clip = null;
@@ -254,8 +254,6 @@ public partial class MainWindow : Window
         RootGrid.OpacityMask = null;
         if (TitleBarBorder != null) TitleBarBorder.CornerRadius = new CornerRadius(inner, inner, 0, 0);
         if (SidebarBorder != null) SidebarBorder.CornerRadius = new CornerRadius(0, 0, 0, inner);
-        if (GlowTop != null) GlowTop.CornerRadius = new CornerRadius(inner);
-        if (GlowBottom != null) GlowBottom.CornerRadius = new CornerRadius(inner);
     }
 
     private void UpdateWindowIcon()
@@ -1806,35 +1804,17 @@ private Style? _cardBorderStyle;
         foreach (var preset in ThemeColorPresets.Curated)
         {
             Color presetColor = ThemeService.Parse(preset.Hex);
-            var gradient = new LinearGradientBrush
-            {
-                StartPoint = new Point(0, 0),
-                EndPoint = new Point(1, 1)
-            };
-            gradient.GradientStops.Add(new GradientStop(ThemeService.Blend(presetColor, Colors.White, 0.26), 0));
-            gradient.GradientStops.Add(new GradientStop(presetColor, 0.46));
-            gradient.GradientStops.Add(new GradientStop(ThemeService.Blend(presetColor, Colors.Black, 0.34), 1));
-            gradient.Freeze();
+            var edge = Color.FromArgb(ThemeService.IsLight ? (byte)0x22 : (byte)0x2E, 255, 255, 255);
             var dot = new Border
             {
                 Width = 32,
-                Height = 30,
-                CornerRadius = new CornerRadius(9),
-                Background = gradient,
-                BorderBrush = new SolidColorBrush(ThemeService.Blend(presetColor, Colors.White, 0.35)),
+                Height = 32,
+                CornerRadius = new CornerRadius(8),
+                Background = new SolidColorBrush(presetColor),
+                BorderBrush = new SolidColorBrush(edge),
                 BorderThickness = new Thickness(1),
                 VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(0, 0, 9, 0),
-                Child = new Border
-                {
-                    Width = 10,
-                    Height = 10,
-                    CornerRadius = new CornerRadius(3),
-                    Background = new SolidColorBrush(Color.FromArgb(200, 255, 255, 255)),
-                    HorizontalAlignment = HorizontalAlignment.Left,
-                    VerticalAlignment = VerticalAlignment.Top,
-                    Margin = new Thickness(4, 4, 0, 0)
-                }
+                Margin = new Thickness(0, 0, 9, 0)
             };
             var name = new TextBlock
             {
@@ -3273,23 +3253,11 @@ private Style? _cardBorderStyle;
 
     private void StartGlowAnimation()
     {
-        if (GlowTop == null || GlowBottom == null) return;
-        GlowTop.BeginAnimation(OpacityProperty, null);
-        GlowBottom.BeginAnimation(OpacityProperty, null);
-        double max = ThemeService.IsLight ? 0.55 : 0.95;
-        GlowTop.Opacity = max * 0.9;
-        GlowBottom.Opacity = max * 0.9;
         StopStatusPulse();
     }
 
     private void StopGlowAnimation()
     {
-        if (GlowTop == null || GlowBottom == null) return;
-        GlowTop.BeginAnimation(OpacityProperty, null);
-        GlowBottom.BeginAnimation(OpacityProperty, null);
-        double max = ThemeService.IsLight ? 0.55 : 0.95;
-        GlowTop.Opacity = max;
-        GlowBottom.Opacity = max;
         StopStatusPulse();
     }
 
