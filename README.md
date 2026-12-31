@@ -20,7 +20,7 @@
 | **配置方案** | **关于软件** |
 | ![简体中文 - 配置方案](assets/screenshot-config-zh.png?v=7) | ![简体中文 - 关于软件](assets/screenshot-about-zh.png?v=7) |
 
-在线功能展示: [SpotifyRepeatLock · 完整功能展示](https://chttswit.github.io/SpotifyRepeatLock/showcase.html?lang=zh&v=9)
+在线交互体验: [SpotifyRepeatLock · 在线交互体验](https://chttswit.github.io/SpotifyRepeatLock/showcase.html?lang=zh&v=10)
 
 ## 主要修改与新增功能
 
