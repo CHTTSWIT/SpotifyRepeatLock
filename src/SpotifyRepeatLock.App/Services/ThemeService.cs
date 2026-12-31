@@ -137,29 +137,18 @@ public static class ThemeService
         ["TextMutedBrush"] = 0.08
     };
 
-    public const int DefaultCornerRadius = 16;
-    public const int MinCornerRadius = 4;
-    public const int MaxCornerRadius = 28;
-
     private static readonly Dictionary<string, Color> ActiveColors = new();
     private static bool _isLight;
     private static bool _isCustom;
     private static string _accentHex = DefaultAccent;
     private static string _mode = "dark";
     private static string _themeColorHex = ThemeColorPresets.DefaultHex;
-    private static int _cornerRadius = DefaultCornerRadius;
-    private static bool _windowCornerEnabled = true;
-    private static bool _cardRoundingEnabled;
 
     public static bool IsLight => _isLight;
     public static bool IsCustomMode => _isCustom;
     public static string CurrentAccentHex => _accentHex;
     public static string CurrentThemeColorHex => _themeColorHex;
     public static string CurrentMode => _mode;
-    public static int CurrentCornerRadius => _cornerRadius;
-    public static bool CurrentWindowCornerEnabled => _windowCornerEnabled;
-    public static bool CurrentCardRoundingEnabled => _cardRoundingEnabled;
-    public static int CurrentWindowRadius => _windowCornerEnabled ? _cornerRadius : 0;
 
     public static event Action? ThemeChanged;
 
@@ -239,26 +228,19 @@ public static class ThemeService
         resources["IconBackgroundBrush"] = new SolidColorBrush(_isLight ? Color.FromRgb(24, 26, 32) : Color.FromRgb(15, 17, 23));
         resources["WindowEdgeBrush"] = new SolidColorBrush(_isLight ? Color.FromArgb(0x22, 0, 0, 0) : Color.FromArgb(0x1F, 255, 255, 255));
 
-        ApplyCornerRadius(settings.CornerRadius, settings.WindowCornerEnabled, settings.CardRoundingEnabled);
+        ApplyCornerRadius();
         ThemeChanged?.Invoke();
     }
 
-    public static void ApplyCornerRadius(int radius, bool windowEnabled, bool cardRoundingEnabled)
+    public static void ApplyCornerRadius()
     {
-        _cornerRadius = Math.Clamp(radius, MinCornerRadius, MaxCornerRadius);
-        _windowCornerEnabled = windowEnabled;
-        _cardRoundingEnabled = windowEnabled && cardRoundingEnabled;
         var resources = Application.Current?.Resources;
         if (resources == null) return;
-        resources["RadiusWindow"] = new CornerRadius(_windowCornerEnabled ? _cornerRadius : 0);
-        int cardBase = _windowCornerEnabled && _cardRoundingEnabled ? _cornerRadius : 0;
-        int large = cardBase > 0 ? Math.Max(4, (int)Math.Round(cardBase * 0.5)) : 0;
-        int medium = large > 0 ? Math.Max(4, (int)Math.Round(large * 0.72)) : 0;
-        int small = large >= 12 ? 8 : (large > 0 ? 4 : 0);
-        resources["RadiusLarge"] = new CornerRadius(large);
-        resources["RadiusMedium"] = new CornerRadius(medium);
-        resources["RadiusSmall"] = new CornerRadius(small);
+        resources["RadiusLarge"] = new CornerRadius(8);
+        resources["RadiusMedium"] = new CornerRadius(4);
+        resources["RadiusSmall"] = new CornerRadius(4);
     }
+
 
     public static Color Blend(Color a, Color b, double t) => Mix(a, b, t);
 

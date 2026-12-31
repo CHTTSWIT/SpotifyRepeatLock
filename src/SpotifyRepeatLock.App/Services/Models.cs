@@ -27,9 +27,6 @@ public sealed class AppSettings
     public string CustomIconColor { get; set; } = "#1ED760";
     public double UiScale { get; set; } = 0.85;
     public bool UiScaleEnabled { get; set; } = true;
-    public bool WindowCornerEnabled { get; set; } = true;
-    public bool CardRoundingEnabled { get; set; } = true;
-    public int CornerRadius { get; set; } = 28;
     public bool AnimationsEnabled { get; set; } = true;
     public string AnimationSpeed { get; set; } = "normal";
     public string PageTransition { get; set; } = "slide";
@@ -129,8 +126,6 @@ public static class SettingsStore
                     double[] scales = { 0.5, 0.75, 0.85, 0.95, 1.0 };
                     if (double.IsNaN(data.UiScale) || double.IsInfinity(data.UiScale)) data.UiScale = 1.0;
                     data.UiScale = scales.OrderBy(s => Math.Abs(s - data.UiScale)).First();
-                    if (data.CornerRadius < ThemeService.MinCornerRadius || data.CornerRadius > ThemeService.MaxCornerRadius) data.CornerRadius = ThemeService.DefaultCornerRadius;
-                    if (!data.WindowCornerEnabled) data.CardRoundingEnabled = false;
                     if (data.AnimationSpeed is not ("slow" or "normal" or "fast")) data.AnimationSpeed = "normal";
                     if (data.PageTransition is not ("slide" or "fade" or "zoom" or "none")) data.PageTransition = "slide";
                     if (data.ColorPickerMode is not ("wheel" or "classic")) data.ColorPickerMode = "classic";

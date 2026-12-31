@@ -64,10 +64,8 @@ public partial class MainWindow : Window
     private bool _themeWheelSynced;
     private bool _themeWheelHooked;
     private bool _themeClassicSynced;
-    private bool _cardCornerExpanded;
     private bool _customThemeExpanded;
     private bool _appIconExpanded;
-    private bool _cornerExpanded;
     private bool _uiScaleExpanded;
     private bool _accentExpanded;
     private bool _animationExpanded;
@@ -198,6 +196,8 @@ public partial class MainWindow : Window
             IntPtr handle = new WindowInteropHelper(this).Handle;
             int dark = ThemeService.IsLight ? 0 : 1;
             DwmSetWindowAttribute(handle, 20, ref dark, sizeof(int));
+            int cornerPreference = 2;
+            DwmSetWindowAttribute(handle, 33, ref cornerPreference, sizeof(int));
         }
         catch
         {
@@ -233,27 +233,14 @@ public partial class MainWindow : Window
 
     private void UpdateWindowShape()
     {
-        if (WindowFrame == null || WindowSurface == null || WindowShadow == null || WindowShadow1 == null || WindowShadow2 == null || WindowShadow3 == null || WindowShadow4 == null || RootGrid == null) return;
-        bool maximized = WindowState == WindowState.Maximized;
-        WindowFrame.Margin = new Thickness(maximized ? 0 : 12);
-        WindowShadow.Visibility = maximized ? Visibility.Collapsed : Visibility.Visible;
-        int radius = !maximized && _settings != null && _settings.WindowCornerEnabled
-            ? Math.Clamp(_settings.CornerRadius, ThemeService.MinCornerRadius, ThemeService.MaxCornerRadius)
-            : 0;
-        WindowSurface.CornerRadius = new CornerRadius(radius);
-        WindowShadow1.CornerRadius = new CornerRadius(radius > 0 ? radius + 4 : 0);
-        WindowShadow2.CornerRadius = new CornerRadius(radius > 0 ? radius + 3 : 0);
-        WindowShadow3.CornerRadius = new CornerRadius(radius > 0 ? radius + 2 : 0);
-        WindowShadow4.CornerRadius = new CornerRadius(radius > 0 ? radius + 1 : 0);
-        WindowSurface.BorderThickness = new Thickness(maximized ? 0 : 1);
-        double scale = _uiScale > 0 ? _uiScale : 1.0;
-        double inner = radius > 0 ? radius / scale : 0;
+        if (WindowSurface == null) return;
+        WindowSurface.CornerRadius = new CornerRadius(0);
+        WindowSurface.BorderThickness = new Thickness(0);
         WindowSurface.Clip = null;
         WindowSurface.OpacityMask = null;
+        if (RootGrid == null) return;
         RootGrid.Clip = null;
         RootGrid.OpacityMask = null;
-        if (TitleBarBorder != null) TitleBarBorder.CornerRadius = new CornerRadius(inner, inner, 0, 0);
-        if (SidebarBorder != null) SidebarBorder.CornerRadius = new CornerRadius(0, 0, 0, inner);
     }
 
     private void UpdateWindowIcon()
@@ -461,8 +448,6 @@ public partial class MainWindow : Window
         System.Windows.Automation.AutomationProperties.SetName(AppIconExpandButton, L.T("theme.icon.title"));
         System.Windows.Automation.AutomationProperties.SetName(CustomThemeToggle, L.T("theme.custom.title"));
         System.Windows.Automation.AutomationProperties.SetName(CustomThemeExpandButton, L.T("theme.custom.title"));
-        System.Windows.Automation.AutomationProperties.SetName(WindowCornerToggle, L.T("theme.corner.title"));
-        System.Windows.Automation.AutomationProperties.SetName(CornerExpandButton, L.T("theme.corner.title"));
         System.Windows.Automation.AutomationProperties.SetName(UiScaleToggle, L.T("theme.scale.title"));
         System.Windows.Automation.AutomationProperties.SetName(UiScaleExpandButton, L.T("theme.scale.title"));
         UiScale50.Content = "50%";
@@ -472,20 +457,6 @@ public partial class MainWindow : Window
         UiScale95.Content = "95%";
         UiScaleTitle.Text = L.T("theme.scale.title");
         UiScaleDesc.Text = L.T("theme.scale.desc");
-        ThemeCornerTitle.Text = L.T("theme.corner.title");
-        ThemeCornerDesc.Text = L.T("theme.corner.desc");
-        ThemeCornerSharp.Text = L.T("theme.corner.sharp");
-        ThemeCornerRound.Text = L.T("theme.corner.round");
-        ThemeCornerPreviewText.Text = L.T("theme.corner.preview");
-        ThemeCornerPreviewHint.Text = L.T("theme.corner.previewHint");
-        ThemeCornerPreviewButtonText.Text = L.T("theme.corner.previewButton");
-        ThemeCornerValue.Text = _settings.CornerRadius + " px";
-        CardCornerMenuTitle.Text = L.T("theme.corner.menuTitle");
-        CardCornerToggleTitle.Text = L.T("theme.corner.cardTitle");
-        CardCornerToggleDesc.Text = L.T("theme.corner.cardDesc");
-        System.Windows.Automation.AutomationProperties.SetName(WindowCornerToggle, L.T("theme.corner.title"));
-        System.Windows.Automation.AutomationProperties.SetName(CardCornerExpandButton, L.T("theme.corner.menuTitle"));
-        System.Windows.Automation.AutomationProperties.SetName(CardCornerToggle, L.T("theme.corner.cardTitle"));
 
         ColorTitle.Text = L.T("color.title");
         ColorSubtitle.Text = L.T("color.subtitle");
@@ -1971,7 +1942,6 @@ private Style? _cardBorderStyle;
         ApplyColorPickerMode(pickerMode, false);
         ApplyThemeColorPickerMode(themePickerMode, false);
         ThemePreviewMode.Text = L.T(ThemeService.IsCustomMode ? "theme.mode.customShort" : (ThemeService.IsLight ? "theme.mode.light" : "theme.mode.dark"));
-        SyncCornerUi();
         SyncFoldUi();
         UpdateThemeSelection();
         UpdateColorPreview();
@@ -1982,7 +1952,6 @@ private Style? _cardBorderStyle;
         if (CustomThemeBody == null) return;
         bool customTheme = _settings.CustomThemeEnabled;
         bool icon = _settings.AppIconCustomEnabled;
-        bool corner = _settings.WindowCornerEnabled;
         bool scale = _settings.UiScaleEnabled;
         bool accent = _settings.AccentCustomEnabled;
         bool anim = _settings.AnimationsEnabled;
@@ -1993,7 +1962,6 @@ private Style? _cardBorderStyle;
         AnimationToggleState.Text = L.T(anim ? "state.on" : "state.off");
         SetFold(CustomThemeBody, CustomThemeExpandButton, CustomThemeChevronRotate, customTheme, _customThemeExpanded);
         SetFold(AppIconBody, AppIconExpandButton, AppIconChevronRotate, icon, _appIconExpanded);
-        SetFold(CornerBody, CornerExpandButton, CornerChevronRotate, corner, _cornerExpanded);
         SetFold(UiScaleBody, UiScaleExpandButton, UiScaleChevronRotate, scale, _uiScaleExpanded);
         SetFold(AccentCustomBody, AccentExpandButton, AccentChevronRotate, accent, _accentExpanded);
         SetFold(AnimationBody, AnimationExpandButton, AnimationChevronRotate, anim, _animationExpanded);
@@ -2197,7 +2165,6 @@ private Style? _cardBorderStyle;
         }
         UpdateThemePickerPreview(editHex);
         SyncThemePickersFromHex(editHex);
-        SyncCornerUi();
     }
 
     private void UpdateThemePickerPreview(string hex)
@@ -2901,94 +2868,6 @@ private Style? _cardBorderStyle;
             }
             e.Handled = true;
         }
-    }
-
-    private void SyncCornerUi()
-    {
-        if (WindowCornerToggle == null) return;
-        bool win = _settings.WindowCornerEnabled;
-        bool card = win && _settings.CardRoundingEnabled;
-        int radius = Math.Clamp(_settings.CornerRadius, ThemeService.MinCornerRadius, ThemeService.MaxCornerRadius);
-        bool prev = _suppressEvents;
-        _suppressEvents = true;
-        WindowCornerToggle.IsChecked = win;
-        CardCornerToggle.IsChecked = card;
-        ThemeCornerSlider.Value = radius;
-        if (!win) _cardCornerExpanded = false;
-        CardCornerSection.Visibility = win ? Visibility.Visible : Visibility.Collapsed;
-        CardCornerBody.Visibility = _cardCornerExpanded ? Visibility.Visible : Visibility.Collapsed;
-        CardCornerChevronRotate.BeginAnimation(RotateTransform.AngleProperty, null);
-        CardCornerChevronRotate.Angle = _cardCornerExpanded ? 0 : -90;
-        _suppressEvents = prev;
-        WindowCornerToggleState.Text = L.T(win ? "state.on" : "state.off");
-        ThemeCornerValue.Text = radius + " px";
-        WindowCornerSliderRow.IsEnabled = win;
-        ThemeCornerSlider.IsEnabled = win;
-        WindowCornerSliderRow.Opacity = win ? 1 : 0.45;
-    }
-
-    private void WindowCornerToggle_Changed(object sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents || !IsLoaded || _settings == null || WindowCornerToggle == null) return;
-        bool value = WindowCornerToggle.IsChecked == true;
-        if (_settings.WindowCornerEnabled == value) return;
-        _settings.WindowCornerEnabled = value;
-        if (!value)
-        {
-            _settings.CardRoundingEnabled = false;
-            _cardCornerExpanded = false;
-            _cornerExpanded = false;
-        }
-        SettingsStore.Save(_settings);
-        ThemeService.ApplyCornerRadius(_settings.CornerRadius, _settings.WindowCornerEnabled, _settings.CardRoundingEnabled);
-        SyncCornerUi();
-        SyncFoldUi();
-        UpdateWindowShape();
-    }
-
-    private void CardCornerToggle_Changed(object sender, RoutedEventArgs e)
-    {
-        if (_suppressEvents || !IsLoaded || _settings == null || CardCornerToggle == null) return;
-        bool value = CardCornerToggle.IsChecked == true;
-        if (!_settings.WindowCornerEnabled)
-        {
-            if (value) SyncCornerUi();
-            return;
-        }
-        if (_settings.CardRoundingEnabled == value) return;
-        _settings.CardRoundingEnabled = value;
-        SettingsStore.Save(_settings);
-        ThemeService.ApplyCornerRadius(_settings.CornerRadius, _settings.WindowCornerEnabled, _settings.CardRoundingEnabled);
-        SyncCornerUi();
-    }
-
-    private void CardCornerExpandButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (_settings == null || !_settings.WindowCornerEnabled) return;
-        _cardCornerExpanded = !_cardCornerExpanded;
-        CardCornerBody.Visibility = _cardCornerExpanded ? Visibility.Visible : Visibility.Collapsed;
-        AnimateChevron(CardCornerChevronRotate, _cardCornerExpanded, _settings.AnimationsEnabled && IsLoaded);
-    }
-
-    private void CornerExpandButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (_settings == null || !_settings.WindowCornerEnabled) return;
-        _cornerExpanded = !_cornerExpanded;
-        SyncFoldUi();
-        AnimateChevron(CornerChevronRotate, _cornerExpanded, _settings.AnimationsEnabled && IsLoaded);
-    }
-
-    private void ThemeCornerSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
-    {
-        if (ThemeCornerValue != null) ThemeCornerValue.Text = $"{(int)Math.Round(e.NewValue)} px";
-        if (_suppressEvents || !IsLoaded || _settings == null) return;
-        if (!_settings.WindowCornerEnabled) return;
-        int value = Math.Clamp((int)Math.Round(e.NewValue), ThemeService.MinCornerRadius, ThemeService.MaxCornerRadius);
-        if (_settings.CornerRadius == value) return;
-        _settings.CornerRadius = value;
-        SettingsStore.Save(_settings);
-        ThemeService.ApplyCornerRadius(value, _settings.WindowCornerEnabled, _settings.CardRoundingEnabled);
-        UpdateWindowShape();
     }
 
     private void ThemeMode_Checked(object sender, RoutedEventArgs e)

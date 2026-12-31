@@ -97,9 +97,8 @@
         <SolidColorBrush x:Key="WindowGlowTopBrush" Color="#00000000"/>
         <SolidColorBrush x:Key="WindowGlowBottomBrush" Color="#00000000"/>
 
-        <CornerRadius x:Key="RadiusWindow">16</CornerRadius>
-    <CornerRadius x:Key="RadiusLarge">8</CornerRadius>
-        <CornerRadius x:Key="RadiusMedium">6</CornerRadius>
+        <CornerRadius x:Key="RadiusLarge">8</CornerRadius>
+        <CornerRadius x:Key="RadiusMedium">4</CornerRadius>
         <CornerRadius x:Key="RadiusSmall">4</CornerRadius>
 
         <Style x:Key="CardBorder" TargetType="Border">

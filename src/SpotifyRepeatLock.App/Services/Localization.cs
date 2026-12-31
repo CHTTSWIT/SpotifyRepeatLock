@@ -218,7 +218,7 @@ public static class L
         Add("nav.about.animation", "动画", "動畫", "Animations");
 
         Add("theme.title", "主题", "主題", "Theme");
-        Add("theme.subtitle", "主题是软件的整体颜色。可在浅色、深色与跟随系统之间切换，或选择整套主题色彩、在下方单独自定义主题颜色；也可开启窗口边缘圆角并调整圆润度。强调色请在「颜色」页单独设置。", "主題是軟體的整體顏色。可在淺色、深色與跟隨系統之間切換，或選擇整套主題色彩、在下方單獨自訂主題顏色；也可開啟視窗邊緣圓角並調整圓潤度。強調色請在「顏色」頁單獨設定。", "Theme means the overall color of the app. Switch between Light, Dark and System, or choose a full theme color and customize your own theme color below. You can also enable window edge rounding and tune it. Accent colors are configured separately on the Colors page.");
+        Add("theme.subtitle", "主题是软件的整体颜色。可在浅色、深色与跟随系统之间切换，或选择整套主题色彩、在下方单独自定义主题颜色。强调色请在「颜色」页单独设置。", "主題是軟體的整體顏色。可在淺色、深色與跟隨系統之間切換，或選擇整套主題色彩、在下方單獨自訂主題顏色。強調色請在「顏色」頁單獨設定。", "Theme means the overall color of the app. Switch between Light, Dark and System, or choose a full theme color and customize your own theme color below. Accent colors are configured separately on the Colors page.");
         Add("theme.mode.title", "标准主题", "標準主題", "Standard theme");
         Add("theme.mode.desc", "选择深色、浅色，或让界面跟随 Windows 系统外观自动切换；套用自定义主题色时会自动取消这里的选项。", "選擇深色、淺色，或讓介面跟隨 Windows 系統外觀自動切換；套用自訂主題色時會自動取消這裡的選項。", "Choose dark, light, or let the app follow your Windows appearance. Applying a custom theme color clears these options automatically.");
         Add("theme.mode.dark", "深色", "深色", "Dark");
