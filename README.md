@@ -58,8 +58,8 @@
 
 | 版本 | 文件名 | Spicetify 来源 | 安装时是否需要联网 |
 | --- | --- | --- | --- |
-| 简洁版 Lite | `SpotifyRepeatLock-v2.4.2-Lite.7z` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要; 否则需要联网下载 |
-| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.4.2-Offline-Full.7z` | 内嵌 Spicetify 2.46.7 官方 Windows x64 压缩包 | 完全不需要联网 |
+| 简洁版 Lite | `SpotifyRepeatLock-v2.4.3-Lite.7z` | 本机缺少时从 Spicetify 官方 GitHub 仓库下载 | 已安装 Spicetify 时不需要; 否则需要联网下载 |
+| 离线完整版 Offline Full | `SpotifyRepeatLock-v2.4.3-Offline-Full.7z` | 内嵌 Spicetify 2.47.0 官方 Windows x64 压缩包 | 完全不需要联网 |
 
 两个版本均为单文件程序 (`win-x64`), 基于 .NET Framework 4.8 (Windows 10 1903+ 与 Windows 11 默认预装), 无需单独安装运行时.
 
@@ -100,9 +100,9 @@
 .\build-release.ps1 -DotNet dotnet
 ```
 
-构建脚本会检查或下载 `build\spicetify-2.46.7-windows-x64.zip`, 发布基于 .NET Framework 4.8 的 Lite 与 Offline Full 两个单文件版本, 并在 `dist\` 生成对应压缩包.
+构建脚本会检查或下载 `build\spicetify-2.47.0-windows-x64.zip`, 发布基于 .NET Framework 4.8 的 Lite 与 Offline Full 两个单文件版本, 并在 `dist\` 生成对应压缩包.
 
-Spicetify 离线包来源: <https://github.com/spicetify/cli/releases/tag/v2.46.7>. SHA-256: `C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E`.
+Spicetify 离线包来源: <https://github.com/spicetify/cli/releases/tag/v2.47.0>. SHA-256: `061FE0FE3A40EC60D75B2236BC410D7129460A8FEE41247826609CF9B97C8830`.
 
 ## 隐私与安全
 
@@ -115,9 +115,9 @@ Spicetify 离线包来源: <https://github.com/spicetify/cli/releases/tag/v2.46.
 
 ## 第三方组件与风险说明
 
-- **Spicetify**: 社区开源第三方 Spotify 客户端定制工具, 并非 Spotify 官方产品. 官方仓库: <https://github.com/spicetify/cli>, 官方发布页: <https://github.com/spicetify/cli/releases>. 使用第三方工具修改 Spotify 客户端可能违反 Spotify 服务条款, 并可能带来账号或客户端稳定性风险, 请自行判断并承担使用风险. 离线完整版内嵌的 Spicetify CLI 2.46.7 采用 LGPL-2.1 许可证, 副本见 `third_party/Spicetify-LICENSE.txt`.
+- **Spicetify**: 社区开源第三方 Spotify 客户端定制工具, 并非 Spotify 官方产品. 官方仓库: <https://github.com/spicetify/cli>, 官方发布页: <https://github.com/spicetify/cli/releases>. 使用第三方工具修改 Spotify 客户端可能违反 Spotify 服务条款, 并可能带来账号或客户端稳定性风险, 请自行判断并承担使用风险. 离线完整版内嵌的 Spicetify CLI 2.47.0 采用 LGPL-2.1 许可证, 副本见 `third_party/Spicetify-LICENSE.txt`.
 - **Spotify** 是 Spotify AB 的商标, 本项目与 Spotify AB 无任何关联.
-- 已在 Windows 10, Spotify 1.3.14.3042 与 Spicetify 2.46.7 上验证.
+- 目标环境: Windows 10, Spotify 1.3.14.3042 与 Spicetify 2.47.0.
 
 ## 许可
 

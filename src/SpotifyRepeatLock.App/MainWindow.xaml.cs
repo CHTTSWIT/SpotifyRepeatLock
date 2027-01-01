@@ -37,7 +37,7 @@ public partial class MainWindow : Window
         public bool Expanded { get; set; }
     }
 
-    private const string AppVersion = "v2.4.2";
+    private const string AppVersion = "v2.4.3";
     private static readonly string[] MenuControlKeys = { "controlTitle", "controlOne", "controlContext" };
     private static readonly string[] MenuNativeKeys = { "nativeTitle", "nativeOne", "nativeContext" };
     private static readonly IEasingFunction EaseOutCubic = CreateFrozenEase(EasingMode.EaseOut);

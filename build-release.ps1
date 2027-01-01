@@ -5,9 +5,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $MyInvocation.MyCommand.Path
-$version = '2.4.2'
-$spicetifyVersion = '2.46.7'
-$spicetifySha = 'C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E'
+$version = '2.4.3'
+$spicetifyVersion = '2.47.0'
+$spicetifySha = '061FE0FE3A40EC60D75B2236BC410D7129460A8FEE41247826609CF9B97C8830'
 $spicetifyUrl = "https://github.com/spicetify/cli/releases/download/v$spicetifyVersion/spicetify-$spicetifyVersion-windows-x64.zip"
 $buildDir = Join-Path $repo 'build'
 $distDir = Join-Path $repo 'dist'

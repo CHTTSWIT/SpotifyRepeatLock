@@ -58,8 +58,8 @@ Interactive demo: [SpotifyRepeatLock · Interactive Demo](https://chttswit.githu
 
 | Edition | File | Spicetify source | Network needed during install |
 | --- | --- | --- | --- |
-| Lite | `SpotifyRepeatLock-v2.4.2-Lite.7z` | Downloads from the official Spicetify GitHub repository when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
-| Offline Full | `SpotifyRepeatLock-v2.4.2-Offline-Full.7z` | Embeds the official Spicetify 2.46.7 Windows x64 archive | Not needed at all |
+| Lite | `SpotifyRepeatLock-v2.4.3-Lite.7z` | Downloads from the official Spicetify GitHub repository when missing locally | Not needed if Spicetify is already installed; otherwise needed to download Spicetify |
+| Offline Full | `SpotifyRepeatLock-v2.4.3-Offline-Full.7z` | Embeds the official Spicetify 2.47.0 Windows x64 archive | Not needed at all |
 
 Both editions are single-file applications (`win-x64`) built on .NET Framework 4.8, which is preinstalled on Windows 10 1903+ and Windows 11, so no separate runtime installation is required.
 
@@ -100,9 +100,9 @@ Requires the [.NET SDK](https://dotnet.microsoft.com/download) (Windows x64; ver
 .\build-release.ps1 -DotNet dotnet
 ```
 
-The script checks or downloads `build\spicetify-2.46.7-windows-x64.zip`, publishes .NET Framework 4.8 single-file builds for Lite and Offline Full, and creates the release archives in `dist\`.
+The script checks or downloads `build\spicetify-2.47.0-windows-x64.zip`, publishes .NET Framework 4.8 single-file builds for Lite and Offline Full, and creates the release archives in `dist\`.
 
-Offline Spicetify source: <https://github.com/spicetify/cli/releases/tag/v2.46.7>. SHA-256: `C5A723D31EAE529BA13F6922A7A027124238C7F3DA7EDD182A73EAB03C447E9E`.
+Offline Spicetify source: <https://github.com/spicetify/cli/releases/tag/v2.47.0>. SHA-256: `061FE0FE3A40EC60D75B2236BC410D7129460A8FEE41247826609CF9B97C8830`.
 
 ## Privacy and Security
 
@@ -115,9 +115,9 @@ Offline Spicetify source: <https://github.com/spicetify/cli/releases/tag/v2.46.7
 
 ## Third-party Components and Risk Notice
 
-- **Spicetify**: a community open-source third-party Spotify customization tool and not an official Spotify product. Official repository: <https://github.com/spicetify/cli>. Official releases: <https://github.com/spicetify/cli/releases>. Modifying the Spotify client with third-party tools may violate Spotify's Terms of Service and may introduce account or client stability risks. Use at your own discretion and risk. Spicetify CLI 2.46.7 bundled with Offline Full is licensed under LGPL-2.1; see `third_party/Spicetify-LICENSE.txt`.
+- **Spicetify**: a community open-source third-party Spotify customization tool and not an official Spotify product. Official repository: <https://github.com/spicetify/cli>. Official releases: <https://github.com/spicetify/cli/releases>. Modifying the Spotify client with third-party tools may violate Spotify's Terms of Service and may introduce account or client stability risks. Use at your own discretion and risk. Spicetify CLI 2.47.0 bundled with Offline Full is licensed under LGPL-2.1; see `third_party/Spicetify-LICENSE.txt`.
 - **Spotify** is a trademark of Spotify AB. This project is not affiliated with Spotify AB.
-- Verified on Windows 10, Spotify 1.3.14.3042, and Spicetify 2.46.7.
+- Target environment: Windows 10, Spotify 1.3.14.3042, and Spicetify 2.47.0.
 
 ## License
 

@@ -119,7 +119,7 @@ public static class InstallerService
             {
 #if OFFLINE_EDITION
                 progress.Report(new ProgressUpdate { StatusKey = "step.spicetify.bundled" });
-                EmitLog(progress, "Spicetify not found. Extracting the bundled offline Spicetify 2.46.7 package.");
+                EmitLog(progress, "Spicetify not found. Extracting the bundled offline Spicetify 2.47.0 package.");
                 await ExtractBundledSpicetifyAsync(ct);
 #else
                 progress.Report(new ProgressUpdate { StatusKey = "step.spicetify.download" });

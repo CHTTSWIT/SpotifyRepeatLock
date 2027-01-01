@@ -10,9 +10,9 @@
     <RootNamespace>SpotifyRepeatLock</RootNamespace>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>2.4.2</Version>
-    <AssemblyVersion>2.4.2.0</AssemblyVersion>
-    <FileVersion>2.4.2.0</FileVersion>
+    <Version>2.4.3</Version>
+    <AssemblyVersion>2.4.3.0</AssemblyVersion>
+    <FileVersion>2.4.3.0</FileVersion>
     <Product>SpotifyRepeatLock</Product>
     <Company>CHTTSWIT</Company>
     <Copyright>MIT License</Copyright>
@@ -31,7 +31,7 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="..\..\extension\repeat-lock.js" LogicalName="repeat-lock.js" />
-    <EmbeddedResource Include="..\..\build\spicetify-2.46.7-windows-x64.zip" LogicalName="spicetify.zip" Condition="'$(BundleSpicetify)' == 'true'" />
+    <EmbeddedResource Include="..\..\build\spicetify-2.47.0-windows-x64.zip" LogicalName="spicetify.zip" Condition="'$(BundleSpicetify)' == 'true'" />
     <Resource Include="Assets\app.ico" />
     <Resource Include="Assets\app.png" />
   </ItemGroup>
